@@ -2,7 +2,12 @@
 
 ## What exists
 
-- **Design only.** No code, no Forge install, no decklists yet.
+- **Design only.** No code, no Forge install.
+- **Decklists** in `decks/`, raw Moxfield text exports, one file per deck.
+  Test deck: `the-council-of-four.txt` (Azorius, The Council of Four).
+  Gauntlet opponents: `animar-soul-of-elements.txt` (Temur),
+  `pantlaza-sun-favored.txt` (Naya dinosaurs), `giada-font-of-hope.txt`
+  (mono-white angels).
   - `docs/commander-deck-testing-plan.md`: the plan of record (engine
     choice, module architecture, pairing design, log reduction, analysis,
     LLM use, risks, build phases).
@@ -48,6 +53,9 @@
   cards' library slots; the harness must pin library order at the
   game-started event.
 - Forge's text log omits draws; record engine events instead.
+- Moxfield's text export lists the 99, then an optional `SIDEBOARD:`
+  block (the maybeboard, not in the deck), then the commander alone after
+  a blank line. `deck` must take the trailing block as the command zone.
 - Forge is GPL-3: fine for personal use; distributing the harness needs a
   GPL-compatible licence.
 

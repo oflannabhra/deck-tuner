@@ -1,0 +1,69 @@
+# deck-tuner tasks. Status lives only here.
+# blocked is derived from blocked_by and waiting; never write it as a status.
+# group: keeps the build-phase number from docs/commander-deck-testing-plan.md
+# ("Build phases"). Each phase gets its own dated plan in plans/ before it starts.
+tasks:
+  # ---------------------------------------------------------------- Ben's hands
+  - id: decklists
+    title: "Export your Commander decks and the gauntlet opponents (Moxfield or Archidekt text export) into decks/, one file per deck; name the deck to test first"
+    status: ready
+    owner: ben
+    notes: |
+      2026-12-12 phase 1's pilot audit needs one test deck and three gauntlet opponents; phase 2's exit is "all test and gauntlet decks pass preflight". The gauntlet is 3 to 5 fixed pods built from your other decks and comparable (AI-friendly) precons (design: "Seats and opponents")
+
+  # ---------------------------------------------------------------- build phases
+  - id: prove-repeatability
+    title: "Phase 1: install Forge 2.0.16+, run `sim -d a b c d -f Commander -n 1 -s 42 -c 600` twice and diff, then 50 seeds, then across the three minis; benchmark 4, 5 and 6 concurrent workers on one i5-10500T; exit: same seed gives the same log in >=99% of pairs, seconds per game, log size and safe workers per mini measured"
+    status: ready
+    group: phase-1
+    notes: |
+      2026-12-12 runs before any code (design: "Build phases"). Smoke test on the Mac first; Forge's Commander precons will do if decks/ is still empty. Measure the A-vs-A mismatch rate both idle and under normal homelab load, and watch for thermal throttling tripping `AI_TIMEOUT` (docs/2026-12-12-hosting-evaluation.md "Suggested order"). If it fails: diagnose (AI_TIMEOUT most likely, findings §2) or plan on unpaired batches. Record the numbers in STATE.md.
+  - id: pilot-audit
+    title: "Phase 1: hand-convert one test deck and three gauntlet opponents to .dck, read 3 to 5 full stock `sim` logs (or hand them to an LLM) for commander use, mulligans, instant-speed interaction and core synergies; exit: Forge pilots the test deck and gauntlet without fatal blind spots, or the decks it cannot pilot are swapped out"
+    status: ready
+    group: phase-1
+    blocked_by: [decklists]
+  - id: deck-preflight
+    title: "Phase 2: `deck` (list -> deck.json with Scryfall IDs, slot, role tag; Forge .dck; MDFCs, split cards, partners, basics) and `preflight` in the Java harness (Forge's loader: unresolved names, AI:RemoveDeck:All cards); exit: every test and gauntlet deck passes preflight or has a known problem-card list"
+    status: ready
+    group: phase-2
+    blocked_by: [prove-repeatability, pilot-audit]
+    notes: |
+      2026-12-12 `odds` moved to phase 6 (design: "Build phases")
+  - id: sim-harness
+    title: "Phase 3: `sim` Java harness: reseed inside the game thread before every game, library pinning plus post-setup reseed at GameEventGameStarted, deterministic turn limit alongside `-c 600`, event recorder with live Game snapshots (turn, mana, targets), JVM recycled every 50-100 games, pilot seam default off; exit: A-vs-A event hashes match on fresh JVMs and cross-position (game #1 vs #50), an A-vs-B pair is identical up to the turn the swapped card is seen, events within 30 KB/game uncompressed"
+    status: ready
+    group: phase-3
+    blocked_by: [deck-preflight]
+  - id: plan-reduce
+    title: "Phase 4: `plan` (experiment.yaml -> jobs.jsonl, reusing stored Arm A baseline seeds for package runs), workers on the three minis, sharded events (events/<exp>/<shard>.jsonl.gz), `reduce` (events -> results.sqlite games/game_cards/turns); exit: a 5,000-game baseline for one deck completes overnight and its deck-health numbers look like the deck"
+    status: ready
+    group: phase-4
+    blocked_by: [sim-harness]
+    notes: |
+      2026-12-12 where the workers run: docs/2026-12-12-hosting-evaluation.md recommends pinned worker LXCs on the homelab (an `area: cluster` task in homelab), with GCP T2D Spot as burst only if phase 1 measures >60 s/game or load-induced mismatches. Decide from phase 1's numbers.
+  - id: stats-digest
+    title: "Phase 5: `stats` (McNemar package verdict, Wilcoxon on place, (pod, seat)-stratified permutation signal check, 17Lands-style card table led by in-hand-by-turn-6 lift, duplicate/basic aggregation, Empirical Bayes shrinkage, role pooling, forced placement with delivery rate, validity checks -> report.json) and `digest`; exit: the known-answer tests in the design pass"
+    status: ready
+    group: phase-5
+    blocked_by: [plan-reduce]
+    notes: |
+      2026-12-12 open question for the phase plan: `stats` in Go or in Python (uv + scipy) to avoid hand-rolling exact McNemar, tied Wilcoxon, permutation tests and EB shrinkage (design: "Languages")
+  - id: narrate-suggest
+    title: "Phase 6: `narrate` (the one LLM call, plus the automated digest-based pilot audit per deck), `suggest` (EDHREC, DeckCheck, Commander Spellbook adapters, each optional) and `odds` (exact draw odds); exit: a report reads correctly for a swap whose answer Ben already knows"
+    status: ready
+    group: phase-6
+    blocked_by: [stats-digest]
+    notes: |
+      2026-12-12 DeckCheck's terms allow read-only use of your own public decks; ask them for a key before doing more (design: "Limits on using DeckCheck's API")
+
+  # ---------------------------------------------------------------- ideas
+  - id: goldfish-sim
+    title: Custom goldfish simulator (no opponents, thousands of games a second) for mana-base questions only
+    status: idea
+  - id: real-game-log
+    title: Log real table games into the `games` table (free to do, but not a calibration source; dozens of games a year carry ±15-20 point intervals)
+    status: idea
+  - id: cloud-burst
+    title: GCP T2D Spot burst target behind the same OCI image and job file, if homelab overnight runs get too slow (docs/2026-12-12-hosting-evaluation.md "Cloud burst")
+    status: idea

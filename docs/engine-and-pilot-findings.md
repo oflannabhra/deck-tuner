@@ -17,12 +17,12 @@ Verification labels used below:
 ## 1. Decisions for the implementer
 
 1. The `sim` backend is **Forge**, called directly from a small Java harness. No other engine met all four needs: 4-player Commander, AI in every seat, a seed, and near-complete card coverage.
-2. The JVM is confined to two modules, `sim` and `preflight`. Everything else stays outside the JVM.
-3. Keep the engine behind the file contract: `jobs.jsonl` in, event JSONL out. No Forge types, class names or log wording may leak into `reduce`, `stats`, `digest` or `narrate`. A second backend later should mean rewriting `sim` and `preflight` only.
+2. The JVM is confined to one Java harness binary exposing `sim` and `preflight` subcommands. Everything else stays outside the JVM (one Go CLI, with `stats` optionally in Python via `uv` + `scipy` so statistical tests do not have to be hand-rolled).
+3. Keep the engine behind the file contract: `jobs.jsonl` in, sharded event JSONL out. No Forge types, class names or log wording may leak into `reduce`, `stats`, `digest` or `narrate`. A second backend later should mean rewriting the Java harness (`sim` and `preflight`) only.
 4. Leave a **pilot seam** in the harness (section 3), default off. The default pilot is Forge's own AI.
 5. Do not depend on Manabrew, gorge, phase.rs, Ironsmith, DeepScry, Moxgate or Endstep.
 6. Do not build importers for the user's own game logs from online play sites. The user ruled this out.
-7. Run one JVM per worker process. Do not run concurrent games in one JVM (section 2, static state).
+7. Run one JVM per worker process, and recycle each worker JVM every 50 to 100 games. Do not run concurrent games in one JVM (section 2, static state), and verify cross-position repeatability (game #1 vs game #50 in a looping JVM) in Phase 3 to catch static-counter drift or memory leaks.
 
 ---
 
@@ -34,18 +34,18 @@ All **[source]**. Paths are relative to the Forge repository root.
 | --- | --- | --- |
 | Reference for a headless match | `forge-gui-desktop/src/main/java/forge/view/SimulateMatch.java` | The stock `sim` command. Copy its setup sequence. |
 | Boot | `FModel.initialize(null, null)` | Loads the card database once. Third-party measurement: about 7 s with JVM start. |
-| Rules | `new GameRules(GameType.Commander)`, `rules.setAppliedVariants(EnumSet.of(type))`, `rules.setSimTimeout(seconds)` | Default sim timeout is 120 s per game. A timed-out game is scored a draw. |
+| Rules | `new GameRules(GameType.Commander)`, `rules.setAppliedVariants(EnumSet.of(type))`, `rules.setSimTimeout(seconds)` | Default sim timeout is 120 s per game; a timed-out game is scored a draw. Add a deterministic turn limit (e.g., 30 full turn cycles) in the harness alongside `-c 600` to avoid wall-clock censoring bias against slower strategies. |
 | Seats | `RegisteredPlayer.forCommander(deck)`, then `rp.setPlayer(GamePlayerUtil.createAiPlayer(name, index, profile))` | `GamePlayerUtil` is in `forge-gui/src/main/java/forge/player/`. Seat order follows list order. |
 | AI profiles | `forge-gui/res/ai/*.ai` | Files present: Default, Cautious, Reckless, Experimental, Hard, Hardest. Selected per player. |
-| Match and game | `new Match(rules, players, "Test")`, `match.createGame()`, `game.setNoGUIUser()`, `match.startGame(game)` | The stock code wraps `startGame` in `TimeLimitedCodeBlock.runWithTimeout`. |
-| Seed | `MyRandom.setRandom(new Random(seed))` in `forge-core/src/main/java/forge/util/MyRandom.java` | Call before every game. Per-thread on master; one shared static stream in 2.0.16. Shuffles, first-player choice and AI dice all draw from it. |
-| Events | `game.subscribeToEvents(Object)` in `forge-game/src/main/java/forge/game/Game.java` | Guava `EventBus`. Event classes are in `forge-game/src/main/java/forge/game/event/`. |
-| Hook for pinning library order | `GameEventGameStarted`, fired in `GameAction.startGameLocked` | Fires after the opening shuffle and before opening hands are drawn. |
+| Match and game | `new Match(rules, players, "Test")`, `match.createGame()`, `game.setNoGUIUser()`, `match.startGame(game)` | The stock code wraps `startGame` in `TimeLimitedCodeBlock.runWithTimeout` (which runs on a worker thread). |
+| Seed | `MyRandom.setRandom(new Random(seed))` in `forge-core/src/main/java/forge/util/MyRandom.java` | Per-thread on `master`; one shared static stream in 2.0.16. On `master`, call it **inside** the runnable passed to `runWithTimeout` (on the game thread), not on the caller thread, and re-seed deterministically inside `GameEventGameStarted` after pinning libraries. Shuffles, first-player choice and AI dice all draw from it. |
+| Events | `game.subscribeToEvents(Object)` in `forge-game/src/main/java/forge/game/Game.java` | Guava `EventBus`. Event classes are in `forge-game/src/main/java/forge/game/event/`. Raw payloads omit board totals, mana available, and draw source, so the listener must snapshot live `Game` state at turn hooks and capture mana paid + targets on cast/activation events. |
+| Hook for pinning library order | `GameEventGameStarted`, fired in `GameAction.startGameLocked` | Fires after the opening shuffle and before opening hands are drawn. Re-seed `MyRandom` deterministically after pinning so single-commander vs partner decks do not shift the RNG stream. |
 | Why pinning is needed | `Match.preparePlayerZone` | Sorts the deck by card before shuffling, so a swap shifts other cards' slots. |
 | First player | `Aggregates.random(game.getPlayers())` | Drawn from the seeded stream. |
-| AI decision timeout | `Game.AI_TIMEOUT = 5` (seconds), used in `forge-ai/.../AiController.java` | Wall-clock. Can break repeatability under CPU load. |
+| AI decision timeout | `Game.AI_TIMEOUT = 5` (seconds), used in `forge-ai/.../AiController.java` | Wall-clock. Can break repeatability under CPU load or thermal throttling on 35W minis; consider raising or patching if Phase 1 traces mismatches to it. |
 | Monte Carlo AI option | `-mc` flag, `forge-ai/.../simulation/FlatMonteCarloPicker.java` | Budgets by elapsed time. Leave off for paired runs. |
-| Static state | `Trigger.maxId` in `forge-game/src/main/java/forge/game/trigger/Trigger.java` | Shared across threads. Reason for one JVM per worker. |
+| Static state | `Trigger.maxId` in `forge-game/src/main/java/forge/game/trigger/Trigger.java` | Shared across threads and increments across games in a looping JVM. Reason for one JVM per worker, periodic JVM recycling (every 50–100 games), and cross-position repeatability checks. |
 | Cards the AI cannot play | Card scripts flagged `AI:RemoveDeck:All` | Source comments say the AI's play loop drops them. `preflight` must report them. |
 | Game-state files | `forge-game/src/main/java/forge/game/GameState.java` | Address only a `human` and an `ai` player. Not usable to set up a 4-player pod. |
 
@@ -100,7 +100,7 @@ Response, pilot to engine:
 Rules:
 
 1. **Fallback.** On timeout, malformed output or an out-of-range index, the harness calls the inherited Forge AI method and records that it did.
-2. **Scope.** Start with two decision types: mulligan, and which spell or ability to play at priority. Everything else stays with Forge's AI. The exact `PlayerControllerAi` method names to override were not mapped; read the class before designing the overrides.
+2. **Scope.** Start with two decision types: mulligan, and which spell or ability to play at priority. Everything else stays with Forge's AI. The exact `PlayerControllerAi` method names to override were not mapped; read the class before designing the overrides, noting that `AiController.chooseSpellAbilityToPlay()` often bundles target and mode choices with spell selection, so cleanly isolating `play_or_pass` from targeting may require extra care.
 3. **Hidden information.** The observation contains only what that seat can legally see. Never include other hands or any library order.
 4. **Determinism.** A pilot must give the same answer for the same request, or same-seed pairing breaks. For a language model that means temperature zero and a fixed seed. Record the pilot's name and version in the `games` table.
 5. **Wall clock.** A slow pilot must not interact with Forge's own 5-second AI timeout. Give the pilot call its own deadline and keep it outside the inherited AI code path.
@@ -191,11 +191,12 @@ Re-open the engine decision if any of these becomes true:
 
 ## 9. Not verified
 
-- That Forge reproduces a game exactly under a fixed seed. Read from source only. This is the first test in the main plan.
-- Seconds per game and memory per JVM on the target hardware. Third-party figures only.
+- That Forge reproduces a game exactly under a fixed seed — both across fresh processes and across positions in a looping JVM (game #1 vs game #50), and across machines. Read from source only. This is the first test in the main plan.
+- Seconds per game, memory growth over 50–100 games, and safe worker count per 35W mini PC (4–5 vs 6 workers) without triggering `Game.AI_TIMEOUT`. Third-party figures only.
+- Exact `EventBus` event fields and `Game` state snapshot hooks needed to populate all Layer 2 columns (`mana available`, `mana spent`, `how drawn`, `times targeted by opponents`).
 - XMage: seed option, batch AI-vs-AI command.
 - DeepScry: multiplayer, coverage, licence, source visibility.
-- The exact `PlayerControllerAi` methods for mulligan and play-or-pass decisions.
+- The exact `PlayerControllerAi` methods for mulligan and play-or-pass decisions (and how tightly spell selection is coupled to targeting).
 - The successor to gorge.
 - Moxgate's Developer API.
 

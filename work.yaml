@@ -26,6 +26,8 @@ tasks:
     status: ready
     group: phase-1
     blocked_by: [decklists]
+    notes: |
+      2026-12-12 pod to convert and audit: the-council-of-four, animar-soul-of-elements, pantlaza-sun-favored, extus-oriq-overlord (STATE.md "Decisions"). Giada is held back; it is the first spare if one of these can't be piloted
   - id: deck-preflight
     title: "Phase 2: `deck` (list -> deck.json with Scryfall IDs, slot, role tag; Forge .dck; MDFCs, split cards, partners, basics) and `preflight` in the Java harness (Forge's loader: unresolved names, AI:RemoveDeck:All cards); exit: every test and gauntlet deck passes preflight or has a known problem-card list"
     status: ready

@@ -42,6 +42,10 @@
   pairs are dropped only on wall-clock timeouts.
 - 2026-12-12 Paper-game win rates are not a calibration source; pilot
   audits (phase 1 by hand, phase 6 automated) and paired digests are.
+- 2026-12-12 Initial testing uses one four-player pod: the test deck
+  (`the-council-of-four`) with `animar-soul-of-elements`,
+  `pantlaza-sun-favored` and `extus-oriq-overlord`. `giada-font-of-hope`
+  stays in `decks/` but is out of the pod for now.
 - 2026-12-12 Design docs live in `docs/`, not `plans/`, so per-phase plans
   can follow the plans/ lifecycle.
 

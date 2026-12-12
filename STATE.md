@@ -7,7 +7,7 @@
   Test deck: `the-council-of-four.txt` (Azorius, The Council of Four).
   Gauntlet opponents: `animar-soul-of-elements.txt` (Temur),
   `pantlaza-sun-favored.txt` (Naya dinosaurs), `giada-font-of-hope.txt`
-  (mono-white angels).
+  (mono-white angels), `extus-oriq-overlord.txt` (Mardu aristocrats).
   - `docs/commander-deck-testing-plan.md`: the plan of record (engine
     choice, module architecture, pairing design, log reduction, analysis,
     LLM use, risks, build phases).
@@ -56,6 +56,9 @@
 - Moxfield's text export lists the 99, then an optional `SIDEBOARD:`
   block (the maybeboard, not in the deck), then the commander alone after
   a blank line. `deck` must take the trailing block as the command zone.
+  Multi-face cards come either as the front face only (MDFCs such as
+  Extus, Oriq Overlord) or as both faces joined by a single `/`
+  (`Funeral Room/Awakening Hall`), not Scryfall's ` // `.
 - Forge is GPL-3: fine for personal use; distributing the harness needs a
   GPL-compatible licence.
 

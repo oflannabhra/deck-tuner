@@ -10,6 +10,7 @@ tasks:
     owner: ben
     done: 2026-12-12
     notes: |
+      2026-12-12 fourth opponent added: decks/extus-oriq-overlord.txt (99 + commander, checked)
       2026-12-12 done: test deck the-council-of-four.txt plus three opponents (animar-soul-of-elements, pantlaza-sun-favored, giada-font-of-hope), each checked at 99 + commander. More opponents or precons can be added to decks/ any time
       2026-12-12 phase 1's pilot audit needs one test deck and three gauntlet opponents; phase 2's exit is "all test and gauntlet decks pass preflight". The gauntlet is 3 to 5 fixed pods built from your other decks and comparable (AI-friendly) precons (design: "Seats and opponents")
 

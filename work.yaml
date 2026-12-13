@@ -19,8 +19,9 @@ tasks:
     title: "Phase 1: install Forge 2.0.16+, run `sim -d a b c d -f Commander -n 1 -s 42 -c 600` twice and diff, then 50 seeds, on the Mac; exit: same seed gives the same log in >=99% of pairs, seconds per game and log size measured"
     status: done
     group: phase-1
-    plan: plans/2026-12-12-phase-1.md
+    plan: plans/done/2026-12-12-phase-1.md
     notes: |
+      2026-12-12 homelab-bench moved to the homelab repo (its plans/2026-12-12-homelab-bench.md); phase 1 plan archived
       2026-12-12 done, merged d3be71b. Probe probe-j4-t300 (AI_TIMEOUT=300, -j 4): 48/50 byte-identical, seed 13 label only, seed 45 hit a wall clock (one AI decision >5 min) -> 49/49 comparable pairs play the same game; 98 games/h. Results docs/2026-12-12-phase-1-results.md; raw logs at ~/.local/share/deck-tuner/runs/phase1-2026-12-12/ (not in git). Plan stays in plans/ until homelab-bench closes
       2026-12-12 mac-j4 (-j 4): 38/50 identical (76%); 6 timeout seeds diverged, plus 4 timeout-free seeds (17, 19, 35, 39) because AiController drops to partial results silently on AITimeoutTracker.Expired; every AI deadline is game.getAITimeout(). Game median 74 s, p90 273 s, 2 clock draws at 600 s. Wrote tools/phase1/probe/SimProbe.java (stock single-game path + game.AI_TIMEOUT from argv, GuiBase.setInterface(new GuiDesktop()) and no Sentry); compiled to scratchpad; at AI_TIMEOUT=5 it reproduces stock seed 42 line for line. repeat.py has --probe-classes/--ai-timeout. next: probe seeds 1-50 x2 at -j 4 with --ai-timeout 300 (label probe-j4-t300), rotated-seat runs rot-s2..s4 in flight
       2026-12-12 mac-j2 (seeds 1-50 x2, -j 2): 41/50 game logs identical (82%). All 6 seeds with an AI decision timeout (`java.util.concurrent.TimeoutException`, 9 of 100 runs) diverged; of 44 timeout-free pairs 41 identical, 2 differ only in a "Protection from white/black" label (seeds 13, 44), 1 has an Oblation cast one priority window later then reconverges (seed 19). `Game.AI_TIMEOUT` is a public mutable instance field (Game.java:102), so phase 3 can raise it per game. Game time median 42 s, p90 140 s, max 366 s; log median 126 KB. repeat.py now compares only the game log (from first `Mulligan:`), blanks Match Duration. Committed 2054858 on the branch. Running mac-j4 (-j 4); next: rotated-seat audit runs, results doc
@@ -34,22 +35,13 @@ tasks:
     status: done
     group: phase-1
     blocked_by: [decklists]
-    plan: plans/2026-12-12-phase-1.md
+    plan: plans/done/2026-12-12-phase-1.md
     notes: |
       2026-12-12 done: docs/2026-12-12-pilot-audit.md. All four decks pilotable (Pantlaza clean; Council, Animar, Extus with caveats); no swap, Giada stays spare. Optional for Ben: AI-playable replacements for the dead cards in the Extus and Animar gauntlet copies
       2026-12-12 rotated runs rot-s2..s4 (seeds 101-110, Council in seats 2-4) done; over 80 games Pantlaza 50%, Extus 24%, Council 16% (10% seat 1, 27% seats 2-4), Animar 10%. Draft docs/2026-12-12-pilot-audit.md written in the worktree with verdicts: all four pilotable (Pantlaza clean; Council, Animar, Extus with caveats), no swap, Giada stays spare. next: commit it with the results doc once the probe finishes
       2026-12-12 runs on main (--no-branch); its artifacts (decks/forge/*.dck, tools/phase1/tally.py, the audit doc) land through task/prove-repeatability. Tally over mac-j2 run a (50 games, fixed seats): commanders cast in 92-96% of games; wins Pantlaza 54%, Extus 26%, Council 10%, Animar 10%. Never cast and held/discarded: Extus Viscera Seer, Goblin Bombardment, Toxic Deluge, Call the Coppercoats (all AI:RemoveDeck:All) plus Agadeem's Awakening, Blood for the Blood God!, Grim Haruspex, Seize the Spotlight; Council Misleading Signpost, Psychosis Crawler, Reins of Power (flagged), Comeuppance, March of Swirling Mist, The One Ring (never cast); Animar Peregrine Drake (discarded 4x, unflagged), Mutational Advantage, Repulsive Mutation. Phyrexian Tower sac ability is used (43x). next: rotated-seat runs, read 4 logs, write docs/2026-12-12-pilot-audit.md
       2026-12-12 pod to convert and audit: the-council-of-four, animar-soul-of-elements, pantlaza-sun-favored, extus-oriq-overlord (STATE.md "Decisions"). Giada is held back; it is the first spare if one of these can't be piloted
     done: 2026-12-12
-  - id: homelab-bench
-    title: "Phase 1: same Java and Forge pins on meph, rivendell and minas-tirith; the 50 Mac seeds on each node, logs compared across nodes; 4, 5 and 6 concurrent workers on one i5-10500T under normal load; exit: cross-node mismatch rate, seconds per game per concurrency, safe workers per mini"
-    status: ready
-    group: phase-1
-    needs: approval
-    plan: plans/2026-12-12-phase-1.md
-    blocked_by: [prove-repeatability]
-    notes: |
-      2026-12-12 installs software on live homelab nodes, hence needs approval (plan step 6)
   - id: deck-preflight
     title: "Phase 2: `deck` (list -> deck.json with Scryfall IDs, slot, role tag; Forge .dck; MDFCs, split cards, partners, basics) and `preflight` in the Java harness (Forge's loader: unresolved names, AI:RemoveDeck:All cards); exit: every test and gauntlet deck passes preflight or has a known problem-card list"
     status: ready
@@ -69,8 +61,10 @@ tasks:
     title: "Phase 4: `plan` (experiment.yaml -> jobs.jsonl, reusing stored Arm A baseline seeds for package runs), workers on the three minis, sharded events (events/<exp>/<shard>.jsonl.gz), `reduce` (events -> results.sqlite games/game_cards/turns); exit: a 5,000-game baseline for one deck completes overnight and its deck-health numbers look like the deck"
     status: ready
     group: phase-4
-    blocked_by: [sim-harness, homelab-bench]
+    blocked_by: [sim-harness]
+    waiting: "homelab-bench in the homelab repo: cross-node mismatch rate and safe workers per mini"
     notes: |
+      2026-12-12 homelab-bench moved to the homelab repo; blocked_by became `waiting:`, drop it when that task closes
       2026-12-12 where the workers run: docs/2026-12-12-hosting-evaluation.md recommends pinned worker LXCs on the homelab (an `area: cluster` task in homelab), with GCP T2D Spot as burst only if phase 1 measures >60 s/game or load-induced mismatches. Decide from phase 1's numbers.
   - id: stats-digest
     title: "Phase 5: `stats` (McNemar package verdict, Wilcoxon on place, (pod, seat)-stratified permutation signal check, 17Lands-style card table led by in-hand-by-turn-6 lift, duplicate/basic aggregation, Empirical Bayes shrinkage, role pooling, forced placement with delivery rate, validity checks -> report.json) and `digest`; exit: the known-answer tests in the design pass"

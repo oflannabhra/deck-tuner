@@ -10,7 +10,7 @@
 - **Forge on the Mac**: 2.0.16 at `~/.local/share/deck-tuner/forge-2.0.16/`
   (release tarball, sha256 checked), Java Homebrew `openjdk@17` 17.0.21.1
   at `/opt/homebrew/opt/openjdk@17/bin/java`. Not on the homelab yet
-  (`homelab-bench`).
+  (`homelab-bench`, in the homelab repo).
 - **Decklists** in `decks/`, raw Moxfield text exports, one file per deck.
   Test deck: `the-council-of-four.txt` (Azorius, The Council of Four).
   Gauntlet opponents: `animar-soul-of-elements.txt` (Temur),
@@ -69,7 +69,7 @@
 
 - Phase 1 numbers (M1 Mac, this pod): about 100 games an hour at 2 to 4
   workers; game time median 42 to 74 s, p90 140 to 273 s; 126 KB of
-  text log per game. Mini numbers pending (`homelab-bench`).
+  text log per game. Mini numbers pending (`homelab-bench`, homelab repo).
 - Forge's AI decision deadline (`Game.AI_TIMEOUT`, 5 s wall clock) breaks
   repeatability under load and can expire silently (`AiController`
   catches `AITimeoutTracker.Expired`). It is a public field per `Game`.

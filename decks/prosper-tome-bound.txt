@@ -1,0 +1,96 @@
+1 Academy Manufactor
+1 Arcane Signet
+1 Atsushi, the Blazing Sky
+1 Bedevil
+1 Birgi, God of Storytelling
+1 Black Market Connections
+1 Blasphemous Act
+1 Blightstep Pathway
+1 Bojuka Bog
+1 Bolas's Citadel
+1 Braids, Arisen Nightmare
+1 Chandra, Torch of Defiance
+1 Chaos Warp
+1 Command Tower
+1 Commune with Lava
+1 Crackle with Power
+1 Cut/Ribbons
+1 Dauthi Voidwalker
+1 Deadly Dispute
+1 Delayed Blast Fireball
+1 Disciple of the Vault
+1 Dragonskull Summit
+1 Dream Devourer
+1 Etali, Primal Storm
+1 Exotic Orchard
+1 Feed the Swarm
+1 Fellwar Stone
+1 Foreboding Ruins
+1 Goldspan Dragon
+1 Gonti, Lord of Luxury
+1 Grim Hireling
+1 Haunted Ridge
+1 Hurl Through Hell
+1 Ignite the Future
+1 Inspired Tinkering
+1 Inspiring Statuary
+1 Jeska's Will
+1 Juri, Master of the Revue
+1 Laelia, the Blade Reforged
+1 Light Up the Stage
+1 Lightning Greaves
+1 Liquimetal Torque
+1 Luxury Suite
+1 Malakir Rebirth
+1 Marionette Master
+1 Mayhem Devil
+1 Mirkwood Bats
+1 Mortuary Mire
+9 Mountain
+1 Murderous Rider
+1 Nadier's Nightblade
+1 Outpost Siege
+1 Poison the Cup
+1 Profane Tutor
+1 Professional Face-Breaker
+1 Rain of Riches
+1 Rakdos Carnarium
+1 Rakdos Charm
+1 Rakdos Signet
+1 Reckless Fireweaver
+1 Reckless Impulse
+1 Revel in Riches
+1 Shadowblood Ridge
+1 Shatterskull Smashing
+1 Smoldering Marsh
+1 Sol Ring
+1 Spinerock Knoll
+1 Sulfurous Mire
+7 Swamp
+1 Swiftfoot Boots
+1 Tainted Peak
+1 Takenuma, Abandoned Mire
+1 Talisman of Indulgence
+1 Terminate
+1 Theater of Horrors
+1 Throes of Chaos
+1 Treasure Vault
+1 Urabrask, Heretic Praetor
+1 Valakut Exploration
+1 Valki, God of Lies
+1 Vandalblast
+1 Volcanic Torrent
+1 Wild-Magic Sorcerer
+1 Xorn
+1 You Find Some Prisoners
+
+SIDEBOARD:
+1 Bloodsoaked Insight
+1 Cori Mountain Monastery
+1 Crime Novelist
+1 Decadent Dragon
+1 Dire Fleet Daredevil
+1 Fell the Profane
+1 Ob Nixilis, Captive Kingpin
+
+1 Prosper, Tome-Bound

@@ -1,10 +1,9 @@
 # Game plan: Prosper, Tome-Bound. Draft format (schema_version 0); see
 # the-council-of-four.yaml for the pointer to the check vocabulary.
-# No decklist in decks/ yet (task prosper-decklist): groups are roles, not
-# card names, until it lands.
+# Card names are exactly as in decks/prosper-tome-bound.txt. Not in the pod.
 schema_version: 0
 deck: prosper-tome-bound
-commander: Prosper, Tome-Bound   # 2BR 1/4 deathtouch. Your end step: exile the top card of your library, playable until the end of your next turn. Whenever you play a card from exile, create a Treasure.
+commander: "Prosper, Tome-Bound"   # 2BR 1/4 deathtouch. Your end step: exile the top card of your library, playable until the end of your next turn. Whenever you play a card from exile, create a Treasure.
 
 summary: |
   A value engine that exiles cards from its own library or opponents' and
@@ -13,44 +12,86 @@ summary: |
   sacrificing artifacts (Treasures) to ping or drain players, by a big
   drain spell such as Cut // Ribbons, or by an overwhelming board.
 
-  Added in review: Prosper is a 1/4 deathtouch, a good early blocker, and
-  every card played from exile pays for itself with a Treasure. So Treasures
-  created measures both the engine and the fuel for the artifact-sacrifice
-  finish.
+  Added in review:
+  - Prosper is a 1/4 deathtouch, a good early blocker.
+  - "From exile" covers more than impulse draw. Cascade (Throes of Chaos,
+    Volcanic Torrent, Wild-Magic Sorcerer, Rain of Riches), foretold cards
+    (Dream Devourer, Poison the Cup), adventures (Murderous Rider) and cards
+    taken from opponents (Gonti, Hurl Through Hell, You Find Some
+    Prisoners, Dauthi Voidwalker) are all played from exile, so each one
+    makes a Treasure with Prosper out. Delayed Blast Fireball does 5
+    instead of 2 when cast from exile.
+  - Every Treasure spent on mana is an artifact going to the graveyard. So
+    with Disciple of the Vault, Marionette Master, Mayhem Devil, Mirkwood
+    Bats or Nadier's Nightblade out, spending mana drains opponents. The
+    engine and the finish are the same loop.
+  - Ribbons (the aftermath half of Cut // Ribbons) is cast from the
+    graveyard, not from exile: it makes no Treasure, and Cut has to be cast
+    first.
+  - Revel in Riches is an alternate win (ten Treasures at your upkeep), and
+    Xorn and Academy Manufactor push toward it.
 
-groups:   # fill with card names from the list
-  ramp: []
-  exile_play: []        # cards that exile from any library and let you play them
-  treasure_payoffs: []  # sacrificing an artifact pings or drains
-  finishers: []         # Cut // Ribbons and similar X drains
-  protect_commander: []
+groups:
+  ramp: [Sol Ring, Arcane Signet, Fellwar Stone, Rakdos Signet, Talisman of Indulgence, Liquimetal Torque,
+         "Birgi, God of Storytelling", Inspiring Statuary, Black Market Connections]
+  exile_play: [Commune with Lava, Light Up the Stage, Reckless Impulse, Ignite the Future, Inspired Tinkering,
+               Jeska's Will, Outpost Siege, Valakut Exploration, Theater of Horrors, "Urabrask, Heretic Praetor",
+               "Laelia, the Blade Reforged", "Chandra, Torch of Defiance", Professional Face-Breaker,
+               "Atsushi, the Blazing Sky", "Etali, Primal Storm"]
+  steal_from_opponents: ["Gonti, Lord of Luxury", Hurl Through Hell, You Find Some Prisoners, Dauthi Voidwalker]
+  cascade: [Throes of Chaos, Volcanic Torrent, Wild-Magic Sorcerer, Rain of Riches]
+  foretell: [Dream Devourer, Poison the Cup]
+  treasure_makers: [Black Market Connections, Deadly Dispute, Goldspan Dragon, Grim Hireling, Inspired Tinkering,
+                    Professional Face-Breaker, Rain of Riches, Revel in Riches, Xorn, Academy Manufactor]
+  artifact_drain: [Disciple of the Vault, Marionette Master, Mayhem Devil, Mirkwood Bats, Nadier's Nightblade,
+                   Reckless Fireweaver, "Juri, Master of the Revue"]
+  finishers: [Cut, Crackle with Power, Delayed Blast Fireball, Revel in Riches, Marionette Master]
+  removal: [Bedevil, Terminate, Feed the Swarm, Murderous Rider, Poison the Cup, Hurl Through Hell, Chaos Warp,
+            Cut, Shatterskull Smashing, Vandalblast, You Find Some Prisoners, Rakdos Charm, "Valki, God of Lies"]
+  wipes: [Blasphemous Act, Volcanic Torrent, Delayed Blast Fireball]
+  protect_commander: [Lightning Greaves, Swiftfoot Boots, Malakir Rebirth]
+  tutors: [Profane Tutor]
 
 milestones:
   - id: commander-early
-    what: Prosper cast by own turn 4
+    what: Prosper cast by own turn 4 (turn 3 off a two-mana rock)
     check: {cast: commander, by_turn: 4}
+    opportunity: 4 mana including B and R by own turn 4
   - id: exile-engine
     what: cards played from exile per round, with Prosper out and without
     check: {rate: cast_from_exile, per: round, split_by: commander_on_battlefield}
   - id: treasure-flow
     what: Treasures created and artifacts sacrificed per round
     check: {rate: [token_created_treasure, sacrifice_artifact], per: round}
+  - id: drain-engine
+    what: an artifact-drain payoff and Prosper or a Treasure maker out together
+    check: {together: [artifact_drain, [commander, treasure_makers]], by_turn: 6}
+  - id: big-turn
+    what: a turn with four or more spells cast (Birgi mana, Volcanic Torrent damage)
+    check: {spells_cast_in_one_own_turn: 4}
   - id: commander-stays
     what: Prosper's rounds on the battlefield, and rounds to recast after removal
     check: {survives: commander, rounds: 2}
   - id: finish
-    what: a finisher cast with two or fewer opponents left, and the drain it dealt
-    check: {cast: finishers, when: {opponents_left_at_most: 2}}
+    what: a finisher cast with two or fewer opponents left (Ribbons counted with its X), or ten Treasures with Revel in Riches out
+    check: {cast: [finishers, Ribbons], when: {opponents_left_at_most: 2}}
+    also: {treasures_on_battlefield: 10, while: Revel in Riches}
 
 win_routes:
-  intended: [drain_artifact_sacrifice, drain_spell]
+  intended: [drain_artifact_sacrifice, drain_spell, alt_win]
   fallback: [combat]
 
 weaknesses:
   - id: commander-dependence
     signal: cards played from exile per round without Prosper against with it; win rate in games where Prosper is removed twice or more
   - id: big-turn-interaction
-    signal: finisher or big spell countered or answered; opponent instants cast during our turn
+    signal: on big-turn turns, opponent spells cast during our turn and our spells countered or answered
 
 pilot_limits:
-  never_cast: []   # unknown until Prosper is converted and audited
+  flagged: [Commune with Lava, Rakdos Charm, Throes of Chaos]   # AI:RemoveDeck:All in Forge's card scripts: predicted never cast
+  flagged_random: [Liquimetal Torque, Wild-Magic Sorcerer, Xorn]  # AI:RemoveDeck:Random; Council's Mystic Remora carries it and is cast
+  never_cast: []   # unknown until Prosper is audited under Forge
+  note: |
+    Not audited yet. Commune with Lava and Throes of Chaos are two of the
+    exile-play and cascade cards. Ribbons depends on Forge choosing to cast
+    an aftermath half from the graveyard, which needs checking in an audit.

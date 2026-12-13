@@ -2,6 +2,19 @@
 
 ## What exists
 
+- **Phase 3 done: `sim`.** In the Java harness: `harness sim --jobs
+  JOBS.jsonl --events FILE[.gz] --results FILE [--deck-dir DIR]
+  [--max-games N]` plays the jobs not yet in the results file, at most N
+  (default 100) per JVM, and exits 3 while jobs remain; `make sim JOBS=...
+  EVENTS=... RESULTS=...` loops over the recycles. Contracts:
+  `docs/jobs-jsonl.md` (seed derivation, library pinning),
+  `docs/events-jsonl.md` (records by deck-slot ref, the result line, the
+  event-name table for the game plans). Go: `deck-tuner events
+  check|hash|diff [--slot S]`. Exit runs: `tools/phase3/exit.sh`; results
+  `docs/2026-12-13-phase-3-results.md`; raw files
+  `~/.local/share/deck-tuner/runs/phase3-2026-12-13/` (not in git).
+  `-Ddecktuner.gamelog=DIR` also saves Forge's text log per job (audit
+  only).
 - **Phase 2 done: `deck` and `preflight`.** Go CLI `deck-tuner`
   (`cmd/deck-tuner`, `internal/`; Go 1.27, stdlib plus `go.yaml.in/yaml/v3`)
   with `deck` (Moxfield list -> `decks/json/<deck>.deck.json` and
@@ -32,7 +45,7 @@
   `prosper-tome-bound.txt` (Rakdos exile and Treasures; not in the pod).
   Forge copies in `decks/forge/*.dck`, now written by `deck-tuner deck`
   (byte-identical to phase 1's `txt2dck.py` output).
-  Game plans (schema 1) in `decks/gameplans/`, one per deck except Animar.
+  Game plans (schema 1) in `decks/gameplans/`, one per deck.
   - `docs/commander-deck-testing-plan.md`: the plan of record (engine
     choice, module architecture, pairing design, log reduction, analysis,
     LLM use, risks, build phases).
@@ -91,6 +104,12 @@
   removal, wipe, counter, protection, threat, engine, utility_land). Only
   `land` is inferred, from the type line. Groups stay deck-specific beside
   the tags in `deck.json`.
+- 2026-12-13 Event size budget is 100 KB per game uncompressed, 15 KB
+  gzipped (Ben; the design's 30 KB was set before measurement, phase 3
+  measured a 58 KB median, ~8 KB gzipped).
+- 2026-12-13 An event hash covers a game's lines after `game_start`, so
+  two jobs replaying a seed hash the same; a game is censored on a clock
+  stop, an AI decision within 10% of `AI_TIMEOUT`, or a recorder error.
 - 2026-12-12 A `deck.json` slot (1 to 99, list order) is a card's identity
   for pairing; rebuild a changed list with `deck --base old.deck.json` so
   surviving cards keep their slots. `deck.json` holds Scryfall names only;
@@ -101,7 +120,19 @@
 
 - Phase 1 numbers (M1 Mac, this pod): about 100 games an hour at 2 to 4
   workers; game time median 42 to 74 s, p90 140 to 273 s; 126 KB of
-  text log per game. Mini numbers pending (`homelab-bench`, homelab repo).
+  text log per game. Phase 3 harness: 116 games an hour at 4 JVMs, median
+  56 s, p90 137 s, max 492 s; events median 58 KB (max 100.7 KB), ~8 KB
+  gzipped. Mini numbers pending (`homelab-bench`, homelab repo).
+- Forge's event bus (Guava) logs and drops exceptions thrown by a
+  listener; the recorder catches its own and fails the game instead.
+- Forge raises a player's per-turn draw count only after posting the
+  library-to-hand move, posts `GameEventSpellResolved` before removing the
+  spell from the stack, and keeps `isResolving()` true while the stack is
+  already empty (so `peekAbility()` can throw).
+- `AITimeoutTracker` slots are a static map keyed by
+  `key(game.getId(), player.getId())`, readable from any thread
+  (`getRemainingFraction`); that is how the harness sees deadline
+  near-misses Forge would hide.
 - Forge's AI decision deadline (`Game.AI_TIMEOUT`, 5 s wall clock) breaks
   repeatability under load and can expire silently (`AiController`
   catches `AITimeoutTracker.Expired`). It is a public field per `Game`.

@@ -1,0 +1,14 @@
+1 Arcane Signet
+1 Command Tower
+1 Fire/Ice
+1 Wear // Tear
+30 Island
+32 Swamp
+32 Forest
+
+SIDEBOARD:
+1 Demonic Tutor
+1 Vampiric Tutor
+
+1 Thrasios, Triton Hero
+1 Tymna the Weaver

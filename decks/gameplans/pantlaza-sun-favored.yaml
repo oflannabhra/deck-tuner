@@ -2,7 +2,7 @@
 # the-council-of-four.yaml for the pointer to the check vocabulary.
 schema_version: 0
 deck: pantlaza-sun-favored
-commander: Pantlaza, Sun-Favored   # 2RGW 4/4. When it or another Dinosaur you control enters, discover X (X = that creature's toughness), once each turn.
+commander: Pantlaza, Sun-Favored   # 2RGW 4/4. When it or another Dinosaur you control enters, discover X (X = that creature's toughness; hits a nonland card of mana value X or less), once each turn.
 
 summary: |
   A very aggressive deck in which Pantlaza overwhelms the board through
@@ -12,8 +12,10 @@ summary: |
 
   Added in review: the deck's "cascade" is discover (Pantlaza), Etali's
   free casts from the top of each library, Lurking Predators, Descendants'
-  Path and Monster Manual. Discover keys off toughness, so high-toughness
-  dinosaurs are the best triggers. The deck can protect its board from
+  Path and Monster Manual. Discover hits a nonland card of mana value X or
+  less, and Pantlaza sets X to the entering Dinosaur's toughness (not its
+  mana value), so cheap high-toughness dinosaurs discover above their own
+  cost. The deck can protect its board from
   wipes (Akroma's Will, Lae'zel's Acrobatics, Ephemerate, Temple Altisaur)
   and has one-sided wipes of its own (Wakening Sun's Avatar).
 

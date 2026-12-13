@@ -1,0 +1,28 @@
+{"k":"game_start","schema_version":1,"job_id":"phase3-aa-0001","seed":1,"turn_limit_rounds":30,"engine":{"name":"forge","version":"2.0.16-SNAPSHOT-11.11","build":"2026-11-11 01:23:23","java":"17.0.21.1"},"first_seat":1,"seats":[{"seat":1,"deck":"the-council-of-four","deck_sha256":"aaaa1111","commanders":["The Council of Four"],"slots":["Sol Ring","Arcane Signet","Island","Plains","Flooded Strand","Counterspell","Swords to Plowshares","Propaganda","Rhystic Study","Smothering Tithe","Command Tower","Mind Stone"],"library":[1,2,3,4,5,6,7,8,9,10,11,12]},{"seat":2,"deck":"animar-soul-of-elements","deck_sha256":"22222222","commanders":["Animar, Soul of Elements"],"slots":["Sol Ring","Forest","Island","Mountain","Birds of Paradise","Beast Whisperer","Mulldrifter","Wood Elves","Cultivate","Arcane Signet","Command Tower","Kiora's Follower"],"library":[1,2,3,4,5,6,7,8,9,10,11,12]},{"seat":3,"deck":"pantlaza-sun-favored","deck_sha256":"33333333","commanders":["Pantlaza, Sun-Favored"],"slots":["Sol Ring","Forest","Plains","Mountain","Farseek","Rampant Growth","Gishath","Etali","Swords to Plowshares","Arcane Signet","Command Tower","Topiary Stomper"],"library":[1,2,3,4,5,6,7,8,9,10,11,12]},{"seat":4,"deck":"extus-oriq-overlord","deck_sha256":"44444444","commanders":["Extus, Oriq Overlord"],"slots":["Sol Ring","Plains","Swamp","Mountain","Blood Artist","Zulaport Cutthroat","Skullclamp","Viscera Seer","Deadly Dispute","Arcane Signet","Command Tower","Dark Ritual"],"library":[1,2,3,4,5,6,7,8,9,10,11,12]}]}
+{"k":"opening","t":1,"ph":"untap","hands":[["1.1","1.3","1.4"],["2.2","2.5"],["3.2","3.10"],["4.2","4.3"]],"mulligans":[0,0,1,0]}
+{"k":"turn","t":1,"ph":"untap","seat":1,"own":1}
+{"k":"snap","t":1,"ph":"main1","seat":1,"lands":0,"mana":0,"hand":["1.1","1.3","1.4"],"lib":9,"creatures":0,"power":0,"cmdr_castable":false,"life":[40,40,40,40]}
+{"k":"land","t":1,"ph":"main1","seat":1,"c":"1.3"}
+{"k":"cast","t":1,"ph":"main1","seat":1,"c":"1.1","from":"hand","mv":1,"x":null,"paid":1,"free":false,"copy":false,"targets":[]}
+{"k":"activate","t":2,"ph":"main1","seat":2,"c":"2.c1","paid":0,"targets":[]}
+{"k":"trigger","t":2,"ph":"main1","seat":2,"c":"2.c1","targets":[]}
+{"k":"counter","t":2,"ph":"main1","c":"2.c1","type":"p1p1","from":0,"to":1}
+{"k":"token","t":3,"ph":"main1","seat":3,"c":"t1","name":"Treasure","types":"Token Artifact — Treasure","by":"3.10"}
+{"k":"sacrifice","t":3,"ph":"main1","seat":3,"c":"t1","cost":true}
+{"k":"zone","t":3,"ph":"main1","c":"t1","from":"battlefield","to":"graveyard","by":null}
+{"k":"draw","t":4,"ph":"draw","seat":4,"c":"4.5","by":null}
+{"k":"game_end","t":4,"end_reason":"win","winner":1,"places":[1,2,3,4],"rounds":1}
+{"k":"game_start","schema_version":1,"job_id":"phase3-aa-0002","seed":2,"turn_limit_rounds":30,"engine":{"name":"forge","version":"2.0.16-SNAPSHOT-11.11","build":"2026-11-11 01:23:23","java":"17.0.21.1"},"first_seat":2,"seats":[{"seat":1,"deck":"the-council-of-four","deck_sha256":"aaaa1111","commanders":["The Council of Four"],"slots":["Sol Ring","Arcane Signet","Island","Plains","Flooded Strand","Counterspell","Swords to Plowshares","Propaganda","Rhystic Study","Smothering Tithe","Command Tower","Mind Stone"],"library":[3,4,7,1,2,5,6,8,9,10,11,12]},{"seat":2,"deck":"animar-soul-of-elements","deck_sha256":"22222222","commanders":["Animar, Soul of Elements"],"slots":["Sol Ring","Forest","Island","Mountain","Birds of Paradise","Beast Whisperer","Mulldrifter","Wood Elves","Cultivate","Arcane Signet","Command Tower","Kiora's Follower"],"library":[2,5,6,9,1,3,4,7,8,10,11,12]},{"seat":3,"deck":"pantlaza-sun-favored","deck_sha256":"33333333","commanders":["Pantlaza, Sun-Favored"],"slots":["Sol Ring","Forest","Plains","Mountain","Farseek","Rampant Growth","Gishath","Etali","Swords to Plowshares","Arcane Signet","Command Tower","Topiary Stomper"],"library":[1,2,3,4,5,6,7,8,9,10,11,12]},{"seat":4,"deck":"extus-oriq-overlord","deck_sha256":"44444444","commanders":["Extus, Oriq Overlord"],"slots":["Sol Ring","Plains","Swamp","Mountain","Blood Artist","Zulaport Cutthroat","Skullclamp","Viscera Seer","Deadly Dispute","Arcane Signet","Command Tower","Dark Ritual"],"library":[1,2,3,4,5,6,7,8,9,10,11,12]}]}
+{"k":"opening","t":1,"ph":"untap","hands":[["1.3","1.4","1.7"],["2.2","2.5","2.6"],["3.2","3.3"],["4.2","4.3"]],"mulligans":[0,0,0,0]}
+{"k":"turn","t":1,"ph":"untap","seat":2,"own":1}
+{"k":"snap","t":1,"ph":"main1","seat":2,"lands":0,"mana":0,"hand":["2.2","2.5","2.6"],"lib":9,"creatures":0,"power":0,"cmdr_castable":false,"life":[40,40,40,40]}
+{"k":"shuffle","t":1,"ph":"main1","seat":2,"by":"2.9"}
+{"k":"cast","t":2,"ph":"main1","seat":1,"c":"1.7","from":"hand","mv":1,"x":null,"paid":1,"free":false,"copy":false,"targets":["2.c1"],"cmdr_owner_hand":["2.5","2.6"]}
+{"k":"cast","t":2,"ph":"main1","seat":1,"c":"x1","from":"other","mv":1,"x":null,"paid":0,"free":true,"copy":true,"targets":["2.c1"],"name":"Swords to Plowshares"}
+{"k":"countered","t":2,"ph":"main1","c":"x1"}
+{"k":"attack","t":3,"ph":"attack","seat":1,"attackers":[["1.c1",2]]}
+{"k":"block","t":3,"ph":"block","blocks":[["2.5","1.c1"]]}
+{"k":"damage","t":3,"ph":"damage","src":"1.c1","to":2,"n":4,"combat":true}
+{"k":"life","t":3,"ph":"damage","seat":2,"from":40,"to":36,"by":"1.c1"}
+{"k":"lose","t":4,"ph":"damage","seat":2,"reason":"life"}
+{"k":"game_end","t":4,"end_reason":"win","winner":1,"places":[1,3,4,2],"rounds":1}

@@ -1,0 +1,9 @@
+{"k":"turn","t":1,"ph":"untap","seat":1,"own":1}
+{"k":"game_start","schema_version":1,"job_id":"bad-0001","seed":99,"turn_limit_rounds":30,"engine":{"name":"forge","version":"2.0.16-SNAPSHOT-11.11","build":"2026-11-11 01:23:23","java":"17.0.21.1"},"first_seat":1,"seats":[{"seat":1,"deck":"d1","deck_sha256":"1111","commanders":["C1"],"slots":["Island"],"library":[1]},{"seat":2,"deck":"d2","deck_sha256":"2222","commanders":["C2"],"slots":["Forest"],"library":[1]},{"seat":3,"deck":"d3","deck_sha256":"3333","commanders":["C3"],"slots":["Plains"],"library":[1]},{"seat":4,"deck":"d4","deck_sha256":"4444","commanders":["C4"],"slots":["Swamp"],"library":[1]}]}
+{"k":"bogus_kind","t":1,"ph":"untap"}
+{"k":"land","t":1,"ph":"main1","seat":1,"c":"5.1"}
+{"k":"draw","t":2,"ph":"draw","seat":1,"by":null}
+{"k":"turn","t":1,"ph":"untap","seat":2,"own":1}
+{"k":"game_end","t":2,"end_reason":"win","winner":1,"places":[1,2,3,4],"rounds":1}
+{"k":"game_start","schema_version":1,"job_id":"bad-0002","seed":100,"turn_limit_rounds":30,"engine":{"name":"forge","version":"2.0.16-SNAPSHOT-11.11","build":"2026-11-11 01:23:23","java":"17.0.21.1"},"first_seat":1,"seats":[{"seat":1,"deck":"d1","deck_sha256":"1111","commanders":["C1"],"slots":["Island"],"library":[1]},{"seat":2,"deck":"d2","deck_sha256":"2222","commanders":["C2"],"slots":["Forest"],"library":[1]},{"seat":3,"deck":"d3","deck_sha256":"3333","commanders":["C3"],"slots":["Plains"],"library":[1]},{"seat":4,"deck":"d4","deck_sha256":"4444","commanders":["C4"],"slots":["Swamp"],"library":[1]}]}
+{"k":"opening","t":1,"ph":"untap","hands":[["1.1"],["2.1"],["3.1"],["4.1"]],"mulligans":[0,0,0,0]}

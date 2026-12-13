@@ -19,18 +19,24 @@ import forge.util.BuildInfo;
 
 /**
  * deck-tuner's Java harness: the only code that talks to Forge.
- * Subcommands: preflight (phase 2); sim arrives in phase 3.
+ * Subcommands: preflight (phase 2), sim (phase 3).
  */
 public final class Main {
     static final String DEFAULT_FORGE_DIR = System.getProperty("user.home") + "/.local/share/deck-tuner/forge-2.0.16";
 
     private static final String USAGE = String.join("\n",
             "usage: harness preflight [--forge-dir DIR] [--out-dir DIR] [--dck-dir DIR] DECK.deck.json...",
+            "       harness sim --jobs JOBS.jsonl --events FILE[.gz] --results FILE [--deck-dir DIR] [--max-games N] [--forge-dir DIR]",
             "",
             "preflight  check that Forge can play each deck: every card resolves, which cards",
             "           flagged as unplayable by the AI, the Commander deck check. Writes <name>.preflight.json",
             "           to --out-dir (default: beside each deck.json). With --dck-dir, also checks",
             "           DIR/<name>.dck holds the same cards. Exit 1 if any deck fails.",
+            "",
+            "sim        play the jobs (docs/jobs-jsonl.md) not yet in --results, at most --max-games",
+            "           (default 100) in this JVM. Appends event records (docs/events-jsonl.md) to --events",
+            "           and one result line per game to --results. Exit 0 when no job remains, 3 when",
+            "           some do (rerun to continue; this recycles the JVM).",
             "",
             "--forge-dir defaults to $FORGE_DIR, then " + DEFAULT_FORGE_DIR + ".");
 
@@ -49,6 +55,7 @@ public final class Main {
         try {
             code = switch (args[0]) {
                 case "preflight" -> preflight(slice(args), err);
+                case "sim" -> sim(slice(args), err);
                 default -> {
                     err.println("unknown subcommand: " + args[0]);
                     err.println(USAGE);
@@ -97,11 +104,7 @@ public final class Main {
         final File forge = new File(forgeDir);
         ForgeBoot.boot(forge);
         final CardResolver resolver = new CardResolver();
-        final Map<String, Object> engine = new LinkedHashMap<>();
-        engine.put("name", "forge");
-        engine.put("version", BuildInfo.getVersionString());
-        engine.put("build", ForgeBoot.build(forge));
-        engine.put("java", System.getProperty("java.version"));
+        final Map<String, Object> engine = engine(forge);
 
         final Gson gson = new GsonBuilder().setPrettyPrinting().serializeNulls().disableHtmlEscaping().create();
         int code = 0;
@@ -121,6 +124,53 @@ public final class Main {
             }
         }
         return code;
+    }
+
+    private static int sim(List<String> args, PrintStream err) throws IOException {
+        String forgeDir = System.getenv().getOrDefault("FORGE_DIR", DEFAULT_FORGE_DIR);
+        Path jobs = null;
+        Path events = null;
+        Path results = null;
+        Path deckDir = null;
+        int maxGames = 100;
+        for (int i = 0; i < args.size(); i++) {
+            final String a = args.get(i);
+            switch (a) {
+                case "--forge-dir" -> forgeDir = value(args, ++i, a);
+                case "--jobs" -> jobs = Path.of(value(args, ++i, a));
+                case "--events" -> events = Path.of(value(args, ++i, a));
+                case "--results" -> results = Path.of(value(args, ++i, a));
+                case "--deck-dir" -> deckDir = Path.of(value(args, ++i, a));
+                case "--max-games" -> {
+                    try {
+                        maxGames = Integer.parseInt(value(args, ++i, a));
+                    } catch (NumberFormatException e) {
+                        throw new UsageException("--max-games needs a number");
+                    }
+                    if (maxGames < 1) {
+                        throw new UsageException("--max-games must be at least 1");
+                    }
+                }
+                default -> throw new UsageException("sim: unexpected argument: " + a);
+            }
+        }
+        if (jobs == null || events == null || results == null) {
+            throw new UsageException("sim needs --jobs, --events and --results");
+        }
+        final File forge = new File(forgeDir);
+        return Sim.run(jobs, events, results, deckDir, maxGames, () -> {
+            ForgeBoot.boot(forge);
+            return new CardResolver();
+        }, engine(forge), err);
+    }
+
+    static Map<String, Object> engine(File forge) {
+        final Map<String, Object> engine = new LinkedHashMap<>();
+        engine.put("name", "forge");
+        engine.put("version", BuildInfo.getVersionString());
+        engine.put("build", ForgeBoot.build(forge));
+        engine.put("java", System.getProperty("java.version"));
+        return engine;
     }
 
     @SuppressWarnings("unchecked")

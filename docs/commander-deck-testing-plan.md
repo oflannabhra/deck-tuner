@@ -207,7 +207,7 @@ Record engine events instead of log text, and reduce each game to about 100 data
 
 - Keep: game start with seed, seats, first player and each library's order by slot; mulligans; turn starts (with a live snapshot from `Game` state for lands, estimated mana available, hand size, life, and creature count/power); zone changes (enriched with current phase/stack context so draw-step draws vs spells/tutors can be distinguished); land plays; casts and activations with mana paid and targets (including whether the controller is an opponent); resolutions and fizzles; attackers and blockers; damage to players with source card; life changes; tokens; game outcome with each player's loss reason.
 - Drop: phase changes, mana pool updates, priority passes, tap and untap. Because these are dropped and raw `EventBus` payloads do not carry board totals or available mana, the Java listener must read those summaries from live `Game` state at turn boundaries and cast/activation events rather than trying to reconstruct them later in `reduce`.
-- Size is unmeasured. Set a budget of 30 KB per game before compression and check it in Phase 3.
+- Size: the first budget, 30 KB per game before compression, did not survive measurement. Phase 3 measured 58 to 75 KB per game (about 9 KB gzipped), and cutting to 30 KB would drop records `reduce` needs. Budget since 2026-12-13: 100 KB uncompressed, 15 KB gzipped per game (`docs/2026-12-13-phase-3-results.md`).
 
 **Layer 2: rows.** This is what the statistics run on.
 
@@ -373,7 +373,7 @@ The first phase decides whether both repeatability and Forge's AI pilot are good
 2. **`deck` and `preflight`.** Useful on day one with no simulation: normalise lists (handling MDFCs, split cards, partners, basic lands) into `deck.json` and `.dck`, and run `preflight` (in the Java harness) against Forge's actual loader and `AI:RemoveDeck:All` tags. Defer `odds` until after the core loop works.
    - Exit: all your test decks and gauntlet decks pass `preflight` or have a known list of problem cards.
 3. **`sim` (Java harness).** Per-game reseeding inside the game thread, library pinning + post-setup RNG reseed at `GameEventGameStarted`, deterministic turn limit alongside `-c 600`, event recorder with live `Game` state snapshots for turn/mana/target fields, and worker JVM recycling every 50–100 games.
-   - Exit: A-versus-A event hashes match both on fresh JVMs and cross-position (game #1 vs game #50), an A-versus-B pair is identical up to the turn the swapped card is seen, and uncompressed event size is within the 30 KB budget.
+   - Exit: A-versus-A event hashes match both on fresh JVMs and cross-position (game #1 vs game #50), an A-versus-B pair is identical up to the turn the swapped card is seen, and event size is within budget (revised after measurement to 100 KB uncompressed, 15 KB gzipped per game).
 4. **`plan` and `reduce`.** Job generation (including reusing stored Arm A baseline seeds for package runs), sharded event storage (`events/<exp>/<shard>.jsonl.gz`), workers across the three minis, and the SQLite schema.
    - Exit: a 5,000-game baseline for one deck completes overnight and the deck-health numbers look like the deck.
 5. **`stats` and `digest`.** Package tests (McNemar + Wilcoxon), stratified `(pod, seat)` permutation signal check, 17Lands-style card statistics (`in-hand-by-turn-6`, opening-7, duplicate/basic-land aggregation, Empirical Bayes shrinkage), role pooling, forced placement (with delivery-rate reporting), validity checks, `report.json`.

@@ -1,4 +1,4 @@
-# Java harness (preflight; sim in phase 3). Pinned to one Forge build and
+# Java harness (preflight, sim). Pinned to one Forge build and
 # one JDK for the life of an experiment (CLAUDE.md).
 FORGE_DIR ?= $(HOME)/.local/share/deck-tuner/forge-2.0.16
 FORGE_JAR ?= $(FORGE_DIR)/forge-gui-desktop-2.0.16-jar-with-dependencies.jar
@@ -26,7 +26,7 @@ test: build
 	@if [ ! -f "$(FORGE_JAR)" ]; then echo "skip harness test: no Forge at $(FORGE_DIR)"; exit 0; fi
 	rm -rf $(BUILD)/test-classes && mkdir -p $(BUILD)/test-classes
 	$(JAVAC) --release 17 -cp "$(FORGE_JAR):$(BUILD)/harness.jar" -d $(BUILD)/test-classes $(TEST_SRC)
-	$(JAVA) -cp "$(FORGE_JAR):$(BUILD)/harness.jar:$(BUILD)/test-classes" decktuner.harness.SelfTest "$(FORGE_DIR)" test/fixtures
+	$(JAVA) -cp "$(FORGE_JAR):$(BUILD)/harness.jar:$(BUILD)/test-classes" decktuner.harness.SelfTest "$(FORGE_DIR)" test/fixtures ..
 
 clean:
 	rm -rf $(BUILD)

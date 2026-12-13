@@ -2,6 +2,8 @@ package main
 
 import (
 	"context"
+	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -14,6 +16,7 @@ import (
 	"github.com/oflannabhra/deck-tuner/internal/dck"
 	"github.com/oflannabhra/deck-tuner/internal/deckjson"
 	"github.com/oflannabhra/deck-tuner/internal/decklist"
+	"github.com/oflannabhra/deck-tuner/internal/events"
 	"github.com/oflannabhra/deck-tuner/internal/gameplan"
 )
 
@@ -31,6 +34,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return runDeck(args[1:], stdout, stderr)
 	case "bulk":
 		return runBulk(args[1:], stdout, stderr)
+	case "events":
+		return runEvents(args[1:], stdout, stderr)
 	case "-h", "--help", "help":
 		printUsage(stdout)
 		return 0
@@ -48,6 +53,9 @@ func printUsage(w io.Writer) {
 	fmt.Fprintln(w, "  bulk fetch [--dir PATH]     download Scryfall oracle-cards bulk data")
 	fmt.Fprintln(w, "  deck <file.txt> [flags]     normalise a decklist to deck.json and .dck")
 	fmt.Fprintln(w, "  deck diff <a.json> <b.json> show slot-by-slot out/in diff")
+	fmt.Fprintln(w, "  events check FILE...        validate event files and report size stats")
+	fmt.Fprintln(w, "  events hash FILE            print per-game SHA-256 hashes and sizes")
+	fmt.Fprintln(w, "  events diff [flags] A B     compare two event files game by game")
 }
 
 func runBulk(args []string, stdout, stderr io.Writer) int {
@@ -262,6 +270,163 @@ func runDeckDiff(args []string, stdout, stderr io.Writer) int {
 	}
 	diff := deckjson.Diff(a, b)
 	fmt.Fprint(stdout, diff.Format())
+	return 0
+}
+
+func runEvents(args []string, stdout, stderr io.Writer) int {
+	if len(args) == 0 || args[0] == "-h" || args[0] == "--help" || args[0] == "help" {
+		fmt.Fprintln(stderr, "usage:")
+		fmt.Fprintln(stderr, "  deck-tuner events check FILE...")
+		fmt.Fprintln(stderr, "  deck-tuner events hash FILE")
+		fmt.Fprintln(stderr, "  deck-tuner events diff [--slot S] [--json] A B")
+		if len(args) == 0 {
+			return 2
+		}
+		return 0
+	}
+	switch args[0] {
+	case "check":
+		return runEventsCheck(args[1:], stdout, stderr)
+	case "hash":
+		return runEventsHash(args[1:], stdout, stderr)
+	case "diff":
+		return runEventsDiff(args[1:], stdout, stderr)
+	default:
+		fmt.Fprintf(stderr, "deck-tuner events: unknown subcommand %q\n", args[0])
+		return 2
+	}
+}
+
+func runEventsCheck(args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("events check", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	if fs.NArg() < 1 {
+		fmt.Fprintln(stderr, "usage: deck-tuner events check FILE...")
+		return 2
+	}
+
+	failed := false
+	for _, path := range fs.Args() {
+		st, valErrs, err := events.ValidateFile(path)
+		if err != nil {
+			fmt.Fprintf(stderr, "error: %v\n", err)
+			failed = true
+			continue
+		}
+		for _, ve := range valErrs {
+			fmt.Fprintln(stderr, ve.Error())
+		}
+		if len(valErrs) > 0 {
+			failed = true
+		}
+		fmt.Fprintf(stdout, "%s: games=%d median=%d p90=%d max=%d over_budget=%d\n",
+			path, st.Games, st.MedianBytes, st.P90Bytes, st.MaxBytes, st.OverBudget)
+	}
+	if failed {
+		return 1
+	}
+	return 0
+}
+
+func runEventsHash(args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("events hash", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	if fs.NArg() != 1 {
+		fmt.Fprintln(stderr, "usage: deck-tuner events hash FILE")
+		return 2
+	}
+
+	r, err := events.Open(fs.Arg(0))
+	if err != nil {
+		fmt.Fprintf(stderr, "error: %v\n", err)
+		return 1
+	}
+	defer r.Close()
+
+	for {
+		g, err := r.NextGame()
+		if errors.Is(err, io.EOF) {
+			break
+		}
+		if err != nil {
+			fmt.Fprintf(stderr, "error: %v\n", err)
+			return 1
+		}
+		for _, rec := range g.Records {
+			if rec.ParseErr != nil {
+				fmt.Fprintf(stderr, "error: %s:%d: %v\n", rec.File, rec.Line, rec.ParseErr)
+				return 1
+			}
+		}
+		if !g.HasEnd {
+			fmt.Fprintf(stderr, "error: %s:%d: missing game_end\n", g.File, g.EndLine)
+			return 1
+		}
+		fmt.Fprintf(stdout, "%s %d %s %d %d\n", g.JobID, g.Seed, events.Hash(g), g.Bytes(), g.Lines())
+	}
+	if stray := r.StrayRecords(); len(stray) > 0 {
+		rec := stray[0]
+		fmt.Fprintf(stderr, "error: %s:%d: line outside a game\n", rec.File, rec.Line)
+		return 1
+	}
+	return 0
+}
+
+func runEventsDiff(args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("events diff", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	slot := fs.String("slot", "", "swapped card ref (e.g. 1.12) for A-vs-B divergence checks")
+	asJSON := fs.Bool("json", false, "output one JSON object per paired seed")
+
+	reordered := reorderFlags(args, map[string]bool{
+		"slot": true,
+	})
+	if err := fs.Parse(reordered); err != nil {
+		return 2
+	}
+	if fs.NArg() != 2 {
+		fmt.Fprintln(stderr, "usage: deck-tuner events diff [--slot S] [--json] A B")
+		return 2
+	}
+
+	gamesA, err := events.ReadFile(fs.Arg(0))
+	if err != nil {
+		fmt.Fprintf(stderr, "error: %v\n", err)
+		return 1
+	}
+	gamesB, err := events.ReadFile(fs.Arg(1))
+	if err != nil {
+		fmt.Fprintf(stderr, "error: %v\n", err)
+		return 1
+	}
+
+	res, err := events.Diff(gamesA, gamesB, *slot)
+	if err != nil {
+		fmt.Fprintf(stderr, "error: %v\n", err)
+		return 1
+	}
+
+	if *asJSON {
+		enc := json.NewEncoder(stdout)
+		for _, p := range res.Pairs {
+			if err := enc.Encode(p); err != nil {
+				fmt.Fprintf(stderr, "error: %v\n", err)
+				return 1
+			}
+		}
+	} else {
+		fmt.Fprint(stdout, res.Format())
+	}
+
+	if res.FailCount() > 0 {
+		return 1
+	}
 	return 0
 }
 

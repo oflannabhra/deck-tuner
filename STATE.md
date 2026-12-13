@@ -2,12 +2,21 @@
 
 ## What exists
 
-- **Design only.** No code, no Forge install.
+- **Phase 1 done on the Mac; no product code yet.** Throwaway tools in
+  `tools/phase1/` (`txt2dck.py`, `repeat.py`, `tally.py`, and the Java
+  probe `probe/SimProbe.java`; see its README). Results:
+  `docs/2026-12-12-phase-1-results.md`, `docs/2026-12-12-pilot-audit.md`.
+  Raw logs (44 MB, not in git): `~/.local/share/deck-tuner/runs/phase1-2026-12-12/`.
+- **Forge on the Mac**: 2.0.16 at `~/.local/share/deck-tuner/forge-2.0.16/`
+  (release tarball, sha256 checked), Java Homebrew `openjdk@17` 17.0.21.1
+  at `/opt/homebrew/opt/openjdk@17/bin/java`. Not on the homelab yet
+  (`homelab-bench`).
 - **Decklists** in `decks/`, raw Moxfield text exports, one file per deck.
   Test deck: `the-council-of-four.txt` (Azorius, The Council of Four).
   Gauntlet opponents: `animar-soul-of-elements.txt` (Temur),
   `pantlaza-sun-favored.txt` (Naya dinosaurs), `giada-font-of-hope.txt`
   (mono-white angels), `extus-oriq-overlord.txt` (Mardu aristocrats).
+  Forge copies in `decks/forge/*.dck` (from `tools/phase1/txt2dck.py`).
   - `docs/commander-deck-testing-plan.md`: the plan of record (engine
     choice, module architecture, pairing design, log reduction, analysis,
     LLM use, risks, build phases).
@@ -46,13 +55,35 @@
   (`the-council-of-four`) with `animar-soul-of-elements`,
   `pantlaza-sun-favored` and `extus-oriq-overlord`. `giada-font-of-hope`
   stays in `decks/` but is out of the pod for now.
+- 2026-12-12 Same-seed pairing stands: with `game.AI_TIMEOUT` raised to
+  300 s, 49 of 49 comparable pairs play the same game (stock 5 s: 82% at
+  2 workers, 76% at 4). The phase 3 harness raises it and marks games
+  censored on any wall-clock stop (requirements in `sim-harness` notes).
+- 2026-12-12 Pilot audit: all four pod decks are pilotable, no swap; the
+  cards Forge never casts are listed per deck in the audit and cannot be
+  judged by the tool.
 - 2026-12-12 Design docs live in `docs/`, not `plans/`, so per-phase plans
   can follow the plans/ lifecycle.
 
 ## Quirks
 
-- Unverified at runtime (nothing was executed during design): that the same
-  seed reproduces the same game, and seconds per game. Phase 1 measures both.
+- Phase 1 numbers (M1 Mac, this pod): about 100 games an hour at 2 to 4
+  workers; game time median 42 to 74 s, p90 140 to 273 s; 126 KB of
+  text log per game. Mini numbers pending (`homelab-bench`).
+- Forge's AI decision deadline (`Game.AI_TIMEOUT`, 5 s wall clock) breaks
+  repeatability under load and can expire silently (`AiController`
+  catches `AITimeoutTracker.Expired`). It is a public field per `Game`.
+- Stock `sim` prints its game log only after the game ends; lines above
+  the first `Mulligan:` are AI diagnostics. `Match Duration` is wall clock.
+- A game the clock stops is scored badly by Forge (every player "has won",
+  a winner named anyway): treat it as censored.
+- `forge.view.Main` starts Sentry crash reporting (hard-coded DSN,
+  `sentry.asgardsrealm.net`) before `sim`. Driving Forge directly needs
+  `GuiBase.setInterface(new GuiDesktop())` before `FModel.initialize`.
+- Forge logs Animar's protection keywords in an order the seed does not
+  fix (`Replacement Effect: Protection from white/black`).
+- Forge's AI keeps 7 almost always (Animar 77 of 80 games) and never casts
+  `AI:RemoveDeck:All` cards, plus some unflagged ones.
 - Forge sorts a deck by card before shuffling, so a swap shifts other
   cards' library slots; the harness must pin library order at the
   game-started event.

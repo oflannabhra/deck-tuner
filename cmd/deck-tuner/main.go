@@ -1,7 +1,7 @@
 package main
 
 import (
-	"bufio"
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -20,6 +20,7 @@ import (
 	"github.com/oflannabhra/deck-tuner/internal/events"
 	"github.com/oflannabhra/deck-tuner/internal/experiment"
 	"github.com/oflannabhra/deck-tuner/internal/gameplan"
+	"github.com/oflannabhra/deck-tuner/internal/goldfish"
 	"github.com/oflannabhra/deck-tuner/internal/jobs"
 	"github.com/oflannabhra/deck-tuner/internal/plan"
 	"github.com/oflannabhra/deck-tuner/internal/reduce"
@@ -67,7 +68,7 @@ func printUsage(w io.Writer) {
 	fmt.Fprintln(w, "  events check FILE...        validate event files and report size stats")
 	fmt.Fprintln(w, "  events hash FILE            print per-game SHA-256 hashes and sizes")
 	fmt.Fprintln(w, "  events diff [flags] A B     compare two event files game by game")
-	fmt.Fprintln(w, "  plan <exp.yaml> [-o PATH]   generate jobs.jsonl from an experiment file")
+	fmt.Fprintln(w, "  plan <exp.yaml> [flags]     generate jobs.jsonl from an experiment file")
 	fmt.Fprintln(w, "  reduce [flags] EVENTS...    reduce event files into results.sqlite")
 	fmt.Fprintln(w, "  goldfish cards DECK.json... show each card's goldfish mana model and gaps")
 	fmt.Fprintln(w, "  goldfish run [flags] A [B]  play solo games; paired differences for two decks")
@@ -445,9 +446,11 @@ func runEventsDiff(args []string, stdout, stderr io.Writer) int {
 	return 0
 }
 
+const planUsage = "usage: deck-tuner plan <experiment.yaml> [-o jobs.jsonl] [--bulk PATH] [--overrides-dir DIR] [--goldfish-out PATH] [--force]"
+
 func runPlan(args []string, stdout, stderr io.Writer) int {
 	if len(args) == 0 || args[0] == "-h" || args[0] == "--help" || args[0] == "help" {
-		fmt.Fprintln(stderr, "usage: deck-tuner plan <experiment.yaml> [-o jobs.jsonl]")
+		fmt.Fprintln(stderr, planUsage)
 		if len(args) == 0 {
 			return 2
 		}
@@ -457,9 +460,19 @@ func runPlan(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("plan", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	outPath := fs.String("o", "", "write jobs to PATH instead of stdout")
+	gfIn, err := addGoldfishInputs(fs)
+	if err != nil {
+		fmt.Fprintf(stderr, "error: %v\n", err)
+		return 1
+	}
+	force := fs.Bool("force", false, "write jobs even when goldfish screen finds no movement")
+	goldfishOut := fs.String("goldfish-out", "", "write goldfish.json here (default: <jobs path without .jsonl>.goldfish.json when -o is set)")
 
 	reordered := reorderFlags(args, map[string]bool{
-		"o": true,
+		"o":             true,
+		"bulk":          true,
+		"overrides-dir": true,
+		"goldfish-out":  true,
 	})
 	if err := fs.Parse(reordered); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
@@ -468,7 +481,7 @@ func runPlan(args []string, stdout, stderr io.Writer) int {
 		return 2
 	}
 	if fs.NArg() != 1 {
-		fmt.Fprintln(stderr, "usage: deck-tuner plan <experiment.yaml> [-o jobs.jsonl]")
+		fmt.Fprintln(stderr, planUsage)
 		return 2
 	}
 
@@ -483,6 +496,9 @@ func runPlan(args []string, stdout, stderr io.Writer) int {
 		primaryCount int
 		canaryCount  int
 		warns        []string
+		screenRes    *plan.ScreenResult
+		gfOutPath    string
+		gfData       []byte
 	)
 	switch exp.Mode {
 	case experiment.ModeBaseline:
@@ -507,6 +523,62 @@ func runPlan(args []string, stdout, stderr io.Writer) int {
 		}
 		primaryCount = len(baseJobs)
 		canaryCount = len(planned) - primaryCount
+
+		if exp.GoldfishScreen != experiment.ScreenOff {
+			idx, err := cards.Load(*gfIn.bulk)
+			if err != nil {
+				if errors.Is(err, os.ErrNotExist) {
+					fmt.Fprintf(stderr, "error: bulk card data not found at %s: run `deck-tuner bulk fetch`, or set `goldfish_screen: off` in %s\n", *gfIn.bulk, exp.Path)
+					return 1
+				}
+				fmt.Fprintf(stderr, "error: %v\n", err)
+				return 1
+			}
+			baseDeckPath := baseJobs[0].Seats[baseJobs[0].TestSeat-1].Deck
+			baseGF, err := goldfish.LoadDeck(baseDeckPath, idx, *gfIn.overridesDir)
+			if err != nil {
+				fmt.Fprintf(stderr, "error: %v\n", err)
+				return 1
+			}
+			pkgGF, err := goldfish.LoadDeck(exp.TestDeck, idx, *gfIn.overridesDir)
+			if err != nil {
+				fmt.Fprintf(stderr, "error: %v\n", err)
+				return 1
+			}
+			screenRes, err = plan.Screen(baseGF, pkgGF, plan.DefaultScreenGames, plan.DefaultScreenSeed)
+			if err != nil {
+				fmt.Fprintf(stderr, "error: %v\n", err)
+				return 1
+			}
+			if bulkIdx, ok, err := cards.ReadBulkIndex(*gfIn.bulk); err == nil && ok {
+				screenRes.Report.CardData = goldfish.CardData{BulkType: bulkIdx.Type, UpdatedAt: bulkIdx.UpdatedAt}
+			}
+
+			if screenRes.Outcome == plan.OutcomeNothing {
+				if exp.GoldfishScreen == experiment.ScreenRefuse && !*force {
+					printGoldfishScreen(stderr, screenRes, "")
+					fmt.Fprintln(stderr, "refused: package changes mana/draw slots but moves no goldfish metric (rerun with --force, or set goldfish_screen: warn)")
+					return 1
+				}
+				if *force {
+					warns = append(warns, "goldfish screen: package changes mana/draw slots but moves no metric (--force)")
+				} else {
+					warns = append(warns, "goldfish screen: package changes mana/draw slots but moves no metric (goldfish_screen: warn)")
+				}
+			}
+
+			gfOutPath = *goldfishOut
+			if gfOutPath == "" && *outPath != "" {
+				gfOutPath = strings.TrimSuffix(*outPath, ".jsonl") + ".goldfish.json"
+			}
+			if gfOutPath != "" {
+				gfData, err = screenRes.Report.Marshal()
+				if err != nil {
+					fmt.Fprintf(stderr, "error: %v\n", err)
+					return 1
+				}
+			}
+		}
 	default:
 		fmt.Fprintf(stderr, "error: unsupported mode %q\n", exp.Mode)
 		return 1
@@ -523,8 +595,14 @@ func runPlan(args []string, stdout, stderr io.Writer) int {
 			return 1
 		}
 	}
+	if gfOutPath != "" {
+		if err := writeBytesAtomic(gfOutPath, gfData); err != nil {
+			fmt.Fprintf(stderr, "error: %v\n", err)
+			return 1
+		}
+	}
 
-	printPlanSummary(stderr, exp, planned, primaryCount, canaryCount, warns, *outPath)
+	printPlanSummary(stderr, exp, planned, primaryCount, canaryCount, warns, *outPath, screenRes, gfOutPath)
 	return 0
 }
 
@@ -596,13 +674,21 @@ func runReduce(args []string, stdout, stderr io.Writer) int {
 }
 
 func writeJobsAtomic(path string, list []jobs.Job) error {
+	var buf bytes.Buffer
+	if err := jobs.WriteJobs(&buf, list); err != nil {
+		return err
+	}
+	return writeBytesAtomic(path, buf.Bytes())
+}
+
+func writeBytesAtomic(path string, data []byte) error {
 	dir := filepath.Dir(path)
 	if dir != "" && dir != "." {
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			return fmt.Errorf("create output dir %s: %w", dir, err)
 		}
 	}
-	tmp, err := os.CreateTemp(dir, ".jobs-*.tmp")
+	tmp, err := os.CreateTemp(dir, ".out-*.tmp")
 	if err != nil {
 		return fmt.Errorf("create temp file in %s: %w", dir, err)
 	}
@@ -613,15 +699,9 @@ func writeJobsAtomic(path string, list []jobs.Job) error {
 			_ = os.Remove(tmpName)
 		}
 	}()
-
-	bw := bufio.NewWriter(tmp)
-	if err := jobs.WriteJobs(bw, list); err != nil {
+	if _, err := tmp.Write(data); err != nil {
 		_ = tmp.Close()
-		return err
-	}
-	if err := bw.Flush(); err != nil {
-		_ = tmp.Close()
-		return fmt.Errorf("flush %s: %w", tmpName, err)
+		return fmt.Errorf("write %s: %w", tmpName, err)
 	}
 	if err := tmp.Close(); err != nil {
 		return fmt.Errorf("close %s: %w", tmpName, err)
@@ -636,7 +716,47 @@ func writeJobsAtomic(path string, list []jobs.Job) error {
 	return nil
 }
 
-func printPlanSummary(w io.Writer, exp *experiment.Experiment, planned []jobs.Job, primaryCount, canaryCount int, warns []string, outPath string) {
+func printGoldfishScreen(w io.Writer, res *plan.ScreenResult, gfOutPath string) {
+	if res == nil {
+		return
+	}
+	if res.Outcome == plan.OutcomeOutside {
+		if gfOutPath != "" {
+			fmt.Fprintf(w, "goldfish: %s (report: %s)\n", res.Outcome, gfOutPath)
+		} else {
+			fmt.Fprintf(w, "goldfish: %s\n", res.Outcome)
+		}
+		return
+	}
+	fmt.Fprintf(w, "goldfish: %s (%d games, seed %d)\n", res.Outcome, res.Report.Run.Games, res.Report.Run.Seed)
+	if len(res.Visible) == 0 {
+		fmt.Fprintln(w, "  visible: none")
+	} else {
+		fmt.Fprintln(w, "  visible:")
+		for _, v := range res.Visible {
+			fmt.Fprintf(w, "    %s\n", v)
+		}
+	}
+	if len(res.Moved) > 0 {
+		fmt.Fprintln(w, "  moved:")
+		for _, m := range res.Moved {
+			fmt.Fprintf(w, "    %s\n", m)
+		}
+	} else {
+		fmt.Fprintln(w, "  moved: none")
+		if misses := res.ClosestMisses(3); len(misses) > 0 {
+			fmt.Fprintln(w, "  closest misses:")
+			for _, m := range misses {
+				fmt.Fprintf(w, "    %s\n", m)
+			}
+		}
+	}
+	if gfOutPath != "" {
+		fmt.Fprintf(w, "  report: %s\n", gfOutPath)
+	}
+}
+
+func printPlanSummary(w io.Writer, exp *experiment.Experiment, planned []jobs.Job, primaryCount, canaryCount int, warns []string, outPath string, screenRes *plan.ScreenResult, gfOutPath string) {
 	for _, msg := range warns {
 		fmt.Fprintf(w, "warning: %s\n", msg)
 	}
@@ -663,6 +783,7 @@ func printPlanSummary(w io.Writer, exp *experiment.Experiment, planned []jobs.Jo
 	if outPath != "" {
 		fmt.Fprintf(w, "wrote: %s\n", outPath)
 	}
+	printGoldfishScreen(w, screenRes, gfOutPath)
 
 	var podOrder []string
 	counts := make(map[string][4]int)

@@ -118,7 +118,7 @@ game `i` of each variant (same seed or deal).
 ```json
 {"games": 10000, "slots_differing": 2,
  "numeric": {"lands_main1_t5": {"mean_diff": 0.21, "ci95": [0.19, 0.23]}, "...": {}},
- "binary": {"commander_by_5": {"a_only": 120, "b_only": 340, "diff": 0.022}, "...": {}}}
+ "binary": {"commander_by_5": {"a_only": 120, "b_only": 340, "diff": 0.022, "ci95": [0.0178, 0.0262]}, "...": {}}}
 ```
 
 | Metric | Kind | Per game |
@@ -135,7 +135,9 @@ game `i` of each variant (same seed or deal).
 
 Numeric: `mean_diff` is the mean of B minus A, `ci95` is that mean ±1.96
 standard errors. Binary: `a_only` and `b_only` count games where only A
-or only B has it, `diff` is `(b_only - a_only) / games`.
+or only B has it, `diff` is `(b_only - a_only) / games`, and `ci95` is
+the paired difference-of-proportions 95% interval `diff ± 1.96 * se`
+where `se = sqrt(a_only + b_only - (b_only - a_only)^2 / games) / games`.
 
 ## Per-game record (`--records`)
 

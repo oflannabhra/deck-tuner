@@ -219,18 +219,20 @@ func TestReportFields(t *testing.T) {
 	}
 	rep, _ := BuildReport([]*Deck{a, b}, recs, RunInfo{Turns: 10}, CardData{})
 	want := map[string][]string{
-		"top":     {"assumptions", "card_data", "paired", "run", "schema_version", "variants"},
-		"run":     {"deals", "draw_model", "games", "mulligan", "seed", "sources", "turns"},
-		"variant": {"commander", "deck", "deck_sha256", "flood_rate", "games", "gaps", "land_drops_hit_through", "mana_use_t6", "models", "mulligan_rate", "name", "on_play_share", "overrides", "turns"},
-		"turn":    {"colour_screw", "hand_end", "lands", "lands_main1", "mana", "mana_main1", "missed_drop", "spent", "turn"},
-		"paired":  {"binary", "games", "numeric", "slots_differing"},
+		"top":         {"assumptions", "card_data", "paired", "run", "schema_version", "variants"},
+		"run":         {"deals", "draw_model", "games", "mulligan", "seed", "sources", "turns"},
+		"variant":     {"commander", "deck", "deck_sha256", "flood_rate", "games", "gaps", "land_drops_hit_through", "mana_use_t6", "models", "mulligan_rate", "name", "on_play_share", "overrides", "turns"},
+		"turn":        {"colour_screw", "hand_end", "lands", "lands_main1", "mana", "mana_main1", "missed_drop", "spent", "turn"},
+		"paired":      {"binary", "games", "numeric", "slots_differing"},
+		"binary_diff": {"a_only", "b_only", "ci95", "diff"},
 	}
 	got := map[string][]string{
-		"top":     keysOf(t, rep),
-		"run":     keysOf(t, rep.Run),
-		"variant": keysOf(t, rep.Variants[0]),
-		"turn":    keysOf(t, rep.Variants[0].Turns[0]),
-		"paired":  keysOf(t, rep.Paired),
+		"top":         keysOf(t, rep),
+		"run":         keysOf(t, rep.Run),
+		"variant":     keysOf(t, rep.Variants[0]),
+		"turn":        keysOf(t, rep.Variants[0].Turns[0]),
+		"paired":      keysOf(t, rep.Paired),
+		"binary_diff": keysOf(t, rep.Paired.Binary["flood"]),
 	}
 	for k := range want {
 		if !reflect.DeepEqual(got[k], want[k]) {

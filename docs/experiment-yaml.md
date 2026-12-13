@@ -69,6 +69,7 @@ Identifiers (`experiment`, `arm`, `pods[].id`) allow ASCII letters, digits,
 | `ai_timeout_sec` | baseline only | no | integer | omitted | Optional positive override written to each job; when omitted, `sim`'s default applies. Error in `package` mode. |
 | `baseline_jobs` | package only | yes | string | | Path to the baseline `jobs.jsonl` to pair against. Error in `baseline` mode. |
 | `canary_every` | package only | no | integer | `20` | Write a baseline canary job every `N` baseline jobs (starting at index `0`). `0` disables canaries; negative values are an error. Error in `baseline` mode. |
+| `goldfish_screen` | package only | no | string | `refuse` | Goldfish screen policy before writing jobs: `refuse`, `warn`, or `off`. Error in `baseline` mode. |
 
 ## Generation rules
 
@@ -129,3 +130,45 @@ Jobs are emitted in two contiguous blocks:
    written again with every field unchanged except `job_id` =
    `<baseline job_id>-canary` and `experiment` = the package experiment
    (`arm` remains the baseline's arm, normally `A`).
+
+#### Goldfish screen
+
+In `package` mode, unless `goldfish_screen: off` is set, `plan` plays the
+baseline test deck and the package `test_deck` solo on the same 20,000
+seeded shuffles (seed `1`, goldfish's default play rules) before writing
+any jobs, and writes a `goldfish.json` report beside the jobs file
+(`--goldfish-out PATH`, or `<jobs path without .jsonl>.goldfish.json`
+when `-o` is used; skipped when jobs go to stdout). The screen never
+changes a job.
+
+- **Visible slots.** A package is visible to goldfish when any slot that
+  differs between the baseline and package decks holds, in either deck,
+  a card whose goldfish kind is `land`, `source`, `ramp`, or `draw`.
+  Otherwise it is outside goldfish's view.
+- **Movement floors.** A paired metric moves when its 95% confidence
+  interval lies wholly beyond its floor (`lower bound >= floor`, or
+  `upper bound <= -floor`):
+
+  | Metric | Floor |
+  | --- | --- |
+  | `lands_main1_t3`, `lands_main1_t5`, `lands_main1_t7` | 0.05 lands |
+  | `mana_t5` | 0.05 mana |
+  | `spent_through_t6` | 0.25 mana |
+  | `commander_turn` | 0.05 turns |
+  | `missed_drops_through_t4` | 0.02 drops |
+  | `commander_by_5`, `missed_drop_by_t4`, `colour_screw_by_t5`, `flood` | 0.01 (1 point) |
+
+- **Outcomes:**
+  - `moves` (at least one metric moves, whether visible or not): jobs
+    and `goldfish.json` are written and the moved metrics are printed.
+  - `moves nothing` (at least one visible slot changed, no metric
+    moves): under `goldfish_screen: refuse` (the default), `plan` writes
+    neither file and exits `1`. Passing `--force` on the command line
+    overrides refusal for one run, and `goldfish_screen: warn` overrides
+    it in the experiment file; both write the jobs and `goldfish.json`
+    and print a warning.
+  - `outside goldfish's view` (no visible slots changed and nothing
+    moves): jobs and `goldfish.json` are written, one line is printed,
+    and the run is never refused.
+- **`goldfish_screen: off`:** skips the screen completely (no bulk card
+  data file is loaded and no `goldfish.json` is written).

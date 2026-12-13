@@ -12,8 +12,10 @@ import (
 
 	_ "modernc.org/sqlite"
 
+	"github.com/oflannabhra/deck-tuner/internal/cards"
 	"github.com/oflannabhra/deck-tuner/internal/deckjson"
 	"github.com/oflannabhra/deck-tuner/internal/events"
+	"github.com/oflannabhra/deck-tuner/internal/goldfish"
 	"github.com/oflannabhra/deck-tuner/internal/jobs"
 )
 
@@ -385,6 +387,7 @@ arm: B
 test_deck: %s
 baseline_jobs: %s
 canary_every: 4
+goldfish_screen: off
 `, pkgDeck, baseJobsPath)
 	if err := os.WriteFile(pkgExpPath, []byte(pkgExpYAML), 0o644); err != nil {
 		t.Fatalf("write package.yaml: %v", err)
@@ -513,5 +516,309 @@ func TestCLIReduceHandFixtures(t *testing.T) {
 	stderr.Reset()
 	if rc := run([]string{"reduce", "--jobs", jobsPath}, &stdout, &stderr); rc != 2 {
 		t.Errorf("reduce missing flags rc = %d, want 2", rc)
+	}
+}
+
+func writeScreenFixtureDeck(t *testing.T, path, name string, idx *cards.Index, swaps map[int]string) {
+	t.Helper()
+	cmdr, err := idx.Resolve("The Council of Four")
+	if err != nil {
+		t.Fatalf("resolve commander: %v", err)
+	}
+	slotNames := make([]string, 99)
+	for i := 0; i < 19; i++ {
+		slotNames[i] = "Island"
+	}
+	for i := 19; i < 37; i++ {
+		slotNames[i] = "Plains"
+	}
+	slotNames[37] = "Thought Vessel"
+	slotNames[38] = "Arcane Signet"
+	slotNames[39] = "Sol Ring"
+	for i := 40; i < 69; i++ {
+		slotNames[i] = "Swords to Plowshares"
+	}
+	for i := 69; i < 99; i++ {
+		slotNames[i] = "Propaganda"
+	}
+	for slot, cn := range swaps {
+		slotNames[slot-1] = cn
+	}
+
+	djCards := make([]deckjson.Card, 99)
+	for i, cn := range slotNames {
+		c, err := idx.Resolve(cn)
+		if err != nil {
+			t.Fatalf("resolve %s: %v", cn, err)
+		}
+		djCards[i] = deckjson.Card{
+			Slot:          i + 1,
+			Name:          c.Name,
+			OracleID:      c.OracleID,
+			ColorIdentity: c.ColorIdentity,
+		}
+	}
+	d := &deckjson.DeckJSON{
+		SchemaVersion: deckjson.SchemaVersion,
+		Name:          name,
+		Commanders: []deckjson.Card{{
+			Name:          cmdr.Name,
+			OracleID:      cmdr.OracleID,
+			ColorIdentity: cmdr.ColorIdentity,
+		}},
+		Cards:      djCards,
+		Unresolved: []string{},
+	}
+	if err := d.WriteFile(path); err != nil {
+		t.Fatalf("write deck %s: %v", path, err)
+	}
+}
+
+func TestCLIPlanGoldfishScreen(t *testing.T) {
+	bulk := filepath.Join("..", "..", "internal", "cards", "testdata", "oracle-cards-fixture.jsonl.gz")
+	idx, err := cards.Load(bulk)
+	if err != nil {
+		t.Fatalf("load fixture bulk: %v", err)
+	}
+	tmp := t.TempDir()
+
+	baseDeck := filepath.Join(tmp, "base.deck.json")
+	movesDeck := filepath.Join(tmp, "moves.deck.json")
+	nothingDeck := filepath.Join(tmp, "nothing.deck.json")
+	outsideDeck := filepath.Join(tmp, "outside.deck.json")
+	opp1 := filepath.Join(tmp, "opp1.deck.json")
+	opp2 := filepath.Join(tmp, "opp2.deck.json")
+	opp3 := filepath.Join(tmp, "opp3.deck.json")
+
+	writeScreenFixtureDeck(t, baseDeck, "base", idx, nil)
+	writeScreenFixtureDeck(t, movesDeck, "moves", idx, map[int]string{19: "Propaganda"})
+	writeScreenFixtureDeck(t, nothingDeck, "nothing", idx, map[int]string{38: "Mind Stone"})
+	writeScreenFixtureDeck(t, outsideDeck, "outside", idx, map[int]string{41: "Path to Exile"})
+	writeScreenFixtureDeck(t, opp1, "opp1", idx, nil)
+	writeScreenFixtureDeck(t, opp2, "opp2", idx, nil)
+	writeScreenFixtureDeck(t, opp3, "opp3", idx, nil)
+
+	// Baseline experiment: ignores --force and missing bulk, never screens.
+	baseExp := filepath.Join(tmp, "baseline.yaml")
+	baseYAML := fmt.Sprintf(`schema_version: 1
+experiment: screen-base
+mode: baseline
+test_deck: %s
+pods:
+  - id: p1
+    opponents: [%s, %s, %s]
+seeds:
+  start: 1
+  count: 8
+`, baseDeck, opp1, opp2, opp3)
+	if err := os.WriteFile(baseExp, []byte(baseYAML), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	baseJobsPath := filepath.Join(tmp, "base.jobs.jsonl")
+	missingBulk := filepath.Join(tmp, "does-not-exist.jsonl.gz")
+	var stdout, stderr bytes.Buffer
+	rc := run([]string{"plan", baseExp, "-o", baseJobsPath, "--force", "--bulk", missingBulk}, &stdout, &stderr)
+	if rc != 0 {
+		t.Fatalf("baseline with --force and missing bulk rc=%d stderr=%s", rc, stderr.String())
+	}
+	if strings.Contains(stderr.String(), "goldfish:") {
+		t.Errorf("baseline mode should never screen, stderr:\n%s", stderr.String())
+	}
+	if _, err := os.Stat(filepath.Join(tmp, "base.jobs.goldfish.json")); !os.IsNotExist(err) {
+		t.Errorf("baseline mode should not write goldfish.json")
+	}
+
+	writePkgExp := func(name, deck, screen string) string {
+		p := filepath.Join(tmp, name+".yaml")
+		body := fmt.Sprintf(`schema_version: 1
+experiment: %s
+mode: package
+arm: B
+test_deck: %s
+baseline_jobs: %s
+canary_every: 4
+`, name, deck, baseJobsPath)
+		if screen != "" {
+			body += "goldfish_screen: " + screen + "\n"
+		}
+		if err := os.WriteFile(p, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return p
+	}
+
+	// 1. goldfish_screen: off needs no bulk and writes no goldfish.json.
+	offNothingExp := writePkgExp("pkg-nothing", nothingDeck, "off")
+	offNothingJobs := filepath.Join(tmp, "off-nothing.jobs.jsonl")
+	stdout.Reset()
+	stderr.Reset()
+	rc = run([]string{"plan", offNothingExp, "-o", offNothingJobs, "--bulk", missingBulk}, &stdout, &stderr)
+	if rc != 0 {
+		t.Fatalf("off rc=%d stderr=%s", rc, stderr.String())
+	}
+	if _, err := os.Stat(filepath.Join(tmp, "off-nothing.jobs.goldfish.json")); !os.IsNotExist(err) {
+		t.Errorf("goldfish_screen: off should not write goldfish.json")
+	}
+	offNothingBytes, err := os.ReadFile(offNothingJobs)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// 2. Missing bulk when screen is on -> exit 1, names bulk fetch and goldfish_screen: off, no jobs written.
+	refuseNothingExp := writePkgExp("pkg-nothing", nothingDeck, "")
+	missingBulkJobs := filepath.Join(tmp, "missing-bulk.jobs.jsonl")
+	stdout.Reset()
+	stderr.Reset()
+	rc = run([]string{"plan", refuseNothingExp, "-o", missingBulkJobs, "--bulk", missingBulk}, &stdout, &stderr)
+	if rc != 1 {
+		t.Fatalf("missing bulk rc=%d, want 1", rc)
+	}
+	if !strings.Contains(stderr.String(), "deck-tuner bulk fetch") || !strings.Contains(stderr.String(), "goldfish_screen: off") {
+		t.Errorf("missing bulk error should mention bulk fetch and goldfish_screen: off, got:\n%s", stderr.String())
+	}
+	if _, err := os.Stat(missingBulkJobs); !os.IsNotExist(err) {
+		t.Errorf("missing bulk should not write jobs file")
+	}
+
+	// 3. moves nothing under default refuse (no --force) -> exit 1, neither jobs nor goldfish.json written.
+	refusedJobs := filepath.Join(tmp, "refused.jobs.jsonl")
+	refusedGF := filepath.Join(tmp, "refused.jobs.goldfish.json")
+	stdout.Reset()
+	stderr.Reset()
+	rc = run([]string{"plan", refuseNothingExp, "-o", refusedJobs, "--bulk", bulk, "--overrides-dir", ""}, &stdout, &stderr)
+	if rc != 1 {
+		t.Fatalf("refuse moves-nothing rc=%d, want 1; stderr=%s", rc, stderr.String())
+	}
+	if _, err := os.Stat(refusedJobs); !os.IsNotExist(err) {
+		t.Errorf("refused run should not write jobs file")
+	}
+	if _, err := os.Stat(refusedGF); !os.IsNotExist(err) {
+		t.Errorf("refused run should not write goldfish.json")
+	}
+	if !strings.Contains(stderr.String(), "goldfish: moves nothing") ||
+		!strings.Contains(stderr.String(), "slot 38: Thought Vessel -> Mind Stone (source -> source)") ||
+		!strings.Contains(stderr.String(), "closest misses:") ||
+		!strings.Contains(stderr.String(), "refused:") ||
+		!strings.Contains(stderr.String(), "--force") ||
+		!strings.Contains(stderr.String(), "goldfish_screen: warn") {
+		t.Errorf("unexpected refusal stderr:\n%s", stderr.String())
+	}
+
+	// 4. moves nothing with --force -> exit 0, jobs byte-identical to off, writes goldfish.json, prints warning.
+	forcedJobs := filepath.Join(tmp, "forced.jobs.jsonl")
+	forcedGF := filepath.Join(tmp, "forced.jobs.goldfish.json")
+	stdout.Reset()
+	stderr.Reset()
+	rc = run([]string{"plan", refuseNothingExp, "-o", forcedJobs, "--bulk", bulk, "--overrides-dir", "", "--force"}, &stdout, &stderr)
+	if rc != 0 {
+		t.Fatalf("--force rc=%d stderr=%s", rc, stderr.String())
+	}
+	forcedBytes, err := os.ReadFile(forcedJobs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(forcedBytes, offNothingBytes) {
+		t.Errorf("--force jobs differ from goldfish_screen: off jobs")
+	}
+	if _, err := os.Stat(forcedGF); err != nil {
+		t.Errorf("--force should write %s: %v", forcedGF, err)
+	}
+	if !strings.Contains(stderr.String(), "warning:") || !strings.Contains(stderr.String(), "goldfish: moves nothing") {
+		t.Errorf("expected warning and goldfish summary on --force stderr:\n%s", stderr.String())
+	}
+
+	// 5. moves nothing with goldfish_screen: warn -> exit 0, jobs byte-identical to off, writes goldfish.json.
+	warnNothingExp := writePkgExp("pkg-nothing", nothingDeck, "warn")
+	warnJobs := filepath.Join(tmp, "warn.jobs.jsonl")
+	warnGF := filepath.Join(tmp, "warn.jobs.goldfish.json")
+	stdout.Reset()
+	stderr.Reset()
+	rc = run([]string{"plan", warnNothingExp, "-o", warnJobs, "--bulk", bulk, "--overrides-dir", ""}, &stdout, &stderr)
+	if rc != 0 {
+		t.Fatalf("warn rc=%d stderr=%s", rc, stderr.String())
+	}
+	warnBytes, err := os.ReadFile(warnJobs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(warnBytes, offNothingBytes) {
+		t.Errorf("warn jobs differ from goldfish_screen: off jobs")
+	}
+	if _, err := os.Stat(warnGF); err != nil {
+		t.Errorf("warn should write %s: %v", warnGF, err)
+	}
+	if !strings.Contains(stderr.String(), "warning:") || !strings.Contains(stderr.String(), "goldfish: moves nothing") {
+		t.Errorf("expected warning and goldfish summary on warn stderr:\n%s", stderr.String())
+	}
+
+	// 6. moves under default refuse -> exit 0, writes jobs & goldfish.json with schema_version 1 and binary ci95.
+	movesExp := writePkgExp("pkg-moves", movesDeck, "")
+	movesJobs := filepath.Join(tmp, "moves.jobs.jsonl")
+	movesGF := filepath.Join(tmp, "moves.jobs.goldfish.json")
+	stdout.Reset()
+	stderr.Reset()
+	rc = run([]string{"plan", movesExp, "-o", movesJobs, "--bulk", bulk, "--overrides-dir", ""}, &stdout, &stderr)
+	if rc != 0 {
+		t.Fatalf("moves rc=%d stderr=%s", rc, stderr.String())
+	}
+	if !strings.Contains(stderr.String(), "goldfish: moves") ||
+		!strings.Contains(stderr.String(), "slot 19: Island -> Propaganda (land -> plain)") ||
+		!strings.Contains(stderr.String(), movesGF) {
+		t.Errorf("unexpected moves stderr:\n%s", stderr.String())
+	}
+	gfBytes, err := os.ReadFile(movesGF)
+	if err != nil {
+		t.Fatalf("read %s: %v", movesGF, err)
+	}
+	var rep goldfish.Report
+	if err := json.Unmarshal(gfBytes, &rep); err != nil {
+		t.Fatalf("unmarshal goldfish.json: %v", err)
+	}
+	if rep.SchemaVersion != 1 || rep.Run.Games != 20000 || rep.Run.Seed != 1 || rep.Paired == nil {
+		t.Errorf("unexpected goldfish.json header: schema=%d run=%+v paired=%v", rep.SchemaVersion, rep.Run, rep.Paired != nil)
+	}
+	if rep.Paired.SlotsDiffering != 1 || len(rep.Variants) != 2 {
+		t.Errorf("unexpected paired/variants: slots_differing=%d variants=%d", rep.Paired.SlotsDiffering, len(rep.Variants))
+	}
+	if ci := rep.Paired.Binary["commander_by_5"].CI95; ci == [2]float64{} {
+		t.Errorf("expected non-zero binary ci95 in goldfish.json, got %v", ci)
+	}
+
+	// 7. outside goldfish's view -> exit 0 (never refused), one-line goldfish summary, custom --goldfish-out works.
+	outsideExp := writePkgExp("pkg-outside", outsideDeck, "")
+	outsideJobs := filepath.Join(tmp, "outside.jobs.jsonl")
+	customGF := filepath.Join(tmp, "custom", "report.json")
+	stdout.Reset()
+	stderr.Reset()
+	rc = run([]string{"plan", outsideExp, "-o", outsideJobs, "--bulk", bulk, "--overrides-dir", "", "--goldfish-out", customGF}, &stdout, &stderr)
+	if rc != 0 {
+		t.Fatalf("outside rc=%d stderr=%s", rc, stderr.String())
+	}
+	if !strings.Contains(stderr.String(), "goldfish: outside goldfish's view (report: "+customGF+")") {
+		t.Errorf("expected one-line outside summary with custom path, got:\n%s", stderr.String())
+	}
+	if _, err := os.Stat(customGF); err != nil {
+		t.Errorf("expected custom goldfish report at %s: %v", customGF, err)
+	}
+	if _, err := os.Stat(filepath.Join(tmp, "outside.jobs.goldfish.json")); !os.IsNotExist(err) {
+		t.Errorf("default goldfish path should not be written when --goldfish-out is set")
+	}
+
+	// 8. jobs to stdout without --goldfish-out skips writing goldfish.json.
+	stdout.Reset()
+	stderr.Reset()
+	rc = run([]string{"plan", outsideExp, "--bulk", bulk, "--overrides-dir", ""}, &stdout, &stderr)
+	if rc != 0 {
+		t.Fatalf("stdout outside rc=%d stderr=%s", rc, stderr.String())
+	}
+	outsideFileBytes, err := os.ReadFile(outsideJobs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(stdout.Bytes(), outsideFileBytes) {
+		t.Errorf("stdout jobs differ from -o jobs")
+	}
+	if strings.Contains(stderr.String(), "report:") {
+		t.Errorf("stdout run without --goldfish-out should not report a goldfish.json file:\n%s", stderr.String())
 	}
 }

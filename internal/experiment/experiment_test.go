@@ -108,14 +108,15 @@ baseline_jobs: runs/base/jobs.jsonl
 		t.Fatalf("Load: %v", err)
 	}
 	want := &Experiment{
-		Path:          path,
-		SchemaVersion: 1,
-		Experiment:    "council-pkg1",
-		Mode:          ModePackage,
-		Arm:           "B",
-		TestDeck:      "decks/json/council-pkg1.deck.json",
-		BaselineJobs:  "runs/base/jobs.jsonl",
-		CanaryEvery:   DefaultCanaryEvery,
+		Path:           path,
+		SchemaVersion:  1,
+		Experiment:     "council-pkg1",
+		Mode:           ModePackage,
+		Arm:            "B",
+		TestDeck:       "decks/json/council-pkg1.deck.json",
+		BaselineJobs:   "runs/base/jobs.jsonl",
+		CanaryEvery:    DefaultCanaryEvery,
+		GoldfishScreen: ScreenRefuse,
 	}
 	if !reflect.DeepEqual(exp, want) {
 		t.Errorf("Load mismatch:\ngot:  %+v\nwant: %+v", exp, want)
@@ -129,6 +130,17 @@ baseline_jobs: runs/base/jobs.jsonl
 	}
 	if exp2.CanaryEvery != 0 {
 		t.Errorf("CanaryEvery = %d, want 0", exp2.CanaryEvery)
+	}
+
+	// Each valid goldfish_screen value.
+	for _, val := range []string{ScreenRefuse, ScreenWarn, ScreenOff} {
+		got, err := Parse([]byte(yamlText+"goldfish_screen: "+val+"\n"), "pkg-"+val+".yaml")
+		if err != nil {
+			t.Fatalf("Parse goldfish_screen=%s: %v", val, err)
+		}
+		if got.GoldfishScreen != val {
+			t.Errorf("GoldfishScreen = %q, want %q", got.GoldfishScreen, val)
+		}
 	}
 }
 
@@ -463,6 +475,21 @@ seeds: {start: 1, count: 4}
 			wantSubs: []string{"canary_every", "baseline"},
 		},
 		{
+			name: "baseline with goldfish_screen",
+			yaml: `
+schema_version: 1
+experiment: e1
+mode: baseline
+test_deck: d.json
+goldfish_screen: off
+pods:
+  - id: p1
+    opponents: [a, b, c]
+seeds: {start: 1, count: 4}
+`,
+			wantSubs: []string{"goldfish_screen", "baseline"},
+		},
+		{
 			name: "baseline bad arm chars",
 			yaml: `
 schema_version: 1
@@ -523,6 +550,32 @@ baseline_jobs: base.jsonl
 canary_every: -1
 `,
 			wantSubs: []string{"canary_every"},
+		},
+		{
+			name: "package invalid goldfish_screen",
+			yaml: `
+schema_version: 1
+experiment: e2
+mode: package
+arm: B
+test_deck: d.json
+baseline_jobs: base.jsonl
+goldfish_screen: always
+`,
+			wantSubs: []string{"goldfish_screen", "always"},
+		},
+		{
+			name: "package null goldfish_screen",
+			yaml: `
+schema_version: 1
+experiment: e2
+mode: package
+arm: B
+test_deck: d.json
+baseline_jobs: base.jsonl
+goldfish_screen: null
+`,
+			wantSubs: []string{"goldfish_screen"},
 		},
 		{
 			name: "package with seeds",

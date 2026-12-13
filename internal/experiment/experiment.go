@@ -24,6 +24,13 @@ const (
 // DefaultCanaryEvery is the default canary cadence in package mode.
 const DefaultCanaryEvery = 20
 
+// Goldfish screen modes (package mode only).
+const (
+	ScreenRefuse = "refuse"
+	ScreenWarn   = "warn"
+	ScreenOff    = "off"
+)
+
 // Pod defines one three-opponent pod for a baseline experiment.
 type Pod struct {
 	ID        string
@@ -51,6 +58,7 @@ type Experiment struct {
 	AITimeoutSec    int
 	BaselineJobs    string
 	CanaryEvery     int
+	GoldfishScreen  string
 }
 
 type rawPod struct {
@@ -76,6 +84,7 @@ type rawExperiment struct {
 	AITimeoutSec    *int      `yaml:"ai_timeout_sec"`
 	BaselineJobs    *string   `yaml:"baseline_jobs"`
 	CanaryEvery     *int      `yaml:"canary_every"`
+	GoldfishScreen  *string   `yaml:"goldfish_screen"`
 }
 
 // Load reads and parses an experiment.yaml file from disk.
@@ -169,7 +178,7 @@ func Parse(data []byte, path string) (*Experiment, error) {
 }
 
 func validateBaseline(exp *Experiment, raw *rawExperiment, presentKeys map[string]bool, path string) error {
-	for _, forbidden := range []string{"baseline_jobs", "canary_every"} {
+	for _, forbidden := range []string{"baseline_jobs", "canary_every", "goldfish_screen"} {
 		if presentKeys[forbidden] {
 			return fmt.Errorf("%s: %s is not allowed in baseline mode", path, forbidden)
 		}
@@ -296,6 +305,20 @@ func validatePackage(exp *Experiment, raw *rawExperiment, presentKeys map[string
 			return fmt.Errorf("%s: canary_every must be non-negative, got %d", path, *raw.CanaryEvery)
 		}
 		exp.CanaryEvery = *raw.CanaryEvery
+	}
+
+	if !presentKeys["goldfish_screen"] {
+		exp.GoldfishScreen = ScreenRefuse
+	} else {
+		if raw.GoldfishScreen == nil {
+			return fmt.Errorf("%s: goldfish_screen must be %q, %q, or %q", path, ScreenRefuse, ScreenWarn, ScreenOff)
+		}
+		switch *raw.GoldfishScreen {
+		case ScreenRefuse, ScreenWarn, ScreenOff:
+			exp.GoldfishScreen = *raw.GoldfishScreen
+		default:
+			return fmt.Errorf("%s: invalid goldfish_screen %q (want %q, %q, or %q)", path, *raw.GoldfishScreen, ScreenRefuse, ScreenWarn, ScreenOff)
+		}
 	}
 
 	return nil

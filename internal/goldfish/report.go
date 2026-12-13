@@ -117,9 +117,10 @@ type NumericDiff struct {
 
 // BinaryDiff counts discordant pairs.
 type BinaryDiff struct {
-	AOnly int     `json:"a_only"`
-	BOnly int     `json:"b_only"`
-	Diff  float64 `json:"diff"`
+	AOnly int        `json:"a_only"`
+	BOnly int        `json:"b_only"`
+	Diff  float64    `json:"diff"`
+	CI95  [2]float64 `json:"ci95"`
 }
 
 // Paired compares two variants game by game.
@@ -353,22 +354,37 @@ func paired(a, b *Deck, ra, rb []GameRecord, turns int) (*Paired, []string) {
 		p.Numeric[name] = NumericDiff{MeanDiff: r4(m), CI95: [2]float64{r4(m - 1.96*se), r4(m + 1.96*se)}}
 	}
 	for name, f := range binary {
-		var bd BinaryDiff
+		var aOnly, bOnly int
 		for i := range ra {
 			x, y := f(ra[i]), f(rb[i])
 			if x && !y {
-				bd.AOnly++
+				aOnly++
 			}
 			if y && !x {
-				bd.BOnly++
+				bOnly++
 			}
 		}
-		if len(ra) > 0 {
-			bd.Diff = r4(float64(bd.BOnly-bd.AOnly) / float64(len(ra)))
-		}
-		p.Binary[name] = bd
+		p.Binary[name] = binaryDiff(aOnly, bOnly, len(ra))
 	}
 	return p, warns
+}
+
+func binaryDiff(aOnly, bOnly, n int) BinaryDiff {
+	bd := BinaryDiff{AOnly: aOnly, BOnly: bOnly}
+	if n <= 0 {
+		return bd
+	}
+	nf := float64(n)
+	delta := float64(bOnly - aOnly)
+	diff := delta / nf
+	v := float64(aOnly+bOnly) - delta*delta/nf
+	if v < 0 {
+		v = 0
+	}
+	se := math.Sqrt(v) / nf
+	bd.Diff = r4(diff)
+	bd.CI95 = [2]float64{r4(diff - 1.96*se), r4(diff + 1.96*se)}
+	return bd
 }
 
 func meanSE(xs []float64) (float64, float64) {
@@ -481,7 +497,8 @@ func (r *Report) WriteText(w io.Writer) {
 		sort.Strings(names)
 		for _, k := range names {
 			d := p.Binary[k]
-			fmt.Fprintf(w, "  %-24s %+.2f%%  (A only %d, B only %d)\n", k, 100*d.Diff, d.AOnly, d.BOnly)
+			fmt.Fprintf(w, "  %-24s %+.2f%%  [%+.2f%%, %+.2f%%]  (A only %d, B only %d)\n",
+				k, 100*d.Diff, 100*d.CI95[0], 100*d.CI95[1], d.AOnly, d.BOnly)
 		}
 	}
 }

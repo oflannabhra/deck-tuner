@@ -15,10 +15,10 @@
   Test deck: `the-council-of-four.txt` (Azorius, The Council of Four).
   Gauntlet opponents: `animar-soul-of-elements.txt` (Temur),
   `pantlaza-sun-favored.txt` (Naya dinosaurs), `giada-font-of-hope.txt`
-  (mono-white angels), `extus-oriq-overlord.txt` (Mardu aristocrats).
+  (mono-white angels), `extus-oriq-overlord.txt` (Mardu aristocrats),
+  `prosper-tome-bound.txt` (Rakdos exile and Treasures; not in the pod).
   Forge copies in `decks/forge/*.dck` (from `tools/phase1/txt2dck.py`).
-  Game plans (draft, schema 0) in `decks/gameplans/`, including
-  `prosper-tome-bound` (no list yet).
+  Game plans (draft, schema 0) in `decks/gameplans/`, one per deck.
   - `docs/commander-deck-testing-plan.md`: the plan of record (engine
     choice, module architecture, pairing design, log reduction, analysis,
     LLM use, risks, build phases).

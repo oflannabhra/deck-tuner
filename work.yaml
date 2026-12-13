@@ -16,12 +16,14 @@ tasks:
 
   - id: prosper-decklist
     title: "Export the Prosper, Tome-Bound deck (Moxfield text export) to decks/prosper-tome-bound.txt so its game plan (decks/gameplans/prosper-tome-bound.yaml) can name cards"
-    status: ready
+    status: done
     owner: ben
     notes: |
+      2026-12-12 done: list in decks/prosper-tome-bound.txt (99 + commander), decks/forge/prosper-tome-bound.dck, game plan filled with card names. Forge flags Commune with Lava, Rakdos Charm, Throes of Chaos AI:RemoveDeck:All (audit before it joins a pod)
       2026-12-12 Ben gave Prosper's game plan; the draft uses role groups until the list lands. Not in the pod; a future gauntlet deck
 
   # ---------------------------------------------------------------- build phases
+    done: 2026-12-12
   - id: prove-repeatability
     title: "Phase 1: install Forge 2.0.16+, run `sim -d a b c d -f Commander -n 1 -s 42 -c 600` twice and diff, then 50 seeds, on the Mac; exit: same seed gives the same log in >=99% of pairs, seconds per game and log size measured"
     status: done

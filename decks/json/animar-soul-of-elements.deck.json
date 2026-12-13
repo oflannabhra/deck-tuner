@@ -10,7 +10,10 @@
     "bulk_type": "oracle_cards",
     "updated_at": "2026-12-12T22:02:43.775+00:00"
   },
-  "gameplan": null,
+  "gameplan": {
+    "path": "decks/gameplans/animar-soul-of-elements.yaml",
+    "schema_version": 1
+  },
   "commanders": [
     {
       "name": "Animar, Soul of Elements",
@@ -49,9 +52,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "x_creatures"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 2,
@@ -66,9 +75,15 @@
       "mana_value": 2,
       "color_identity": [],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 3,
@@ -83,9 +98,15 @@
       "mana_value": 9,
       "color_identity": [],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "top_end"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 4,
@@ -102,9 +123,17 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "chain_draw"
+      ],
+      "roles": [
+        "draw",
+        "engine"
+      ],
+      "role_source": {
+        "draw": "gameplan",
+        "engine": "gameplan"
+      }
     },
     {
       "slot": 5,
@@ -121,9 +150,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 6,
@@ -140,9 +175,15 @@
         "R"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "own_wipes"
+      ],
+      "roles": [
+        "wipe"
+      ],
+      "role_source": {
+        "wipe": "gameplan"
+      }
     },
     {
       "slot": 7,
@@ -159,9 +200,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "x_creatures"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 8,
@@ -178,9 +225,15 @@
         "R"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 9,
@@ -242,9 +295,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 12,
@@ -285,9 +344,17 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "chain_draw"
+      ],
+      "roles": [
+        "draw",
+        "engine"
+      ],
+      "role_source": {
+        "draw": "gameplan",
+        "engine": "gameplan"
+      }
     },
     {
       "slot": 14,
@@ -304,9 +371,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 15,
@@ -323,9 +396,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "dorks"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 16,
@@ -384,9 +463,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "other_draw"
+      ],
+      "roles": [
+        "draw"
+      ],
+      "role_source": {
+        "draw": "gameplan"
+      }
     },
     {
       "slot": 19,
@@ -608,9 +693,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "protection"
+      ],
+      "roles": [
+        "protection"
+      ],
+      "role_source": {
+        "protection": "gameplan"
+      }
     },
     {
       "slot": 29,
@@ -651,9 +742,17 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "chain_draw"
+      ],
+      "roles": [
+        "draw",
+        "engine"
+      ],
+      "role_source": {
+        "draw": "gameplan",
+        "engine": "gameplan"
+      }
     },
     {
       "slot": 31,
@@ -694,9 +793,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "dorks"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 33,
@@ -713,9 +818,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "counter_boosters"
+      ],
+      "roles": [
+        "engine"
+      ],
+      "role_source": {
+        "engine": "gameplan"
+      }
     },
     {
       "slot": 34,
@@ -732,9 +843,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "protection"
+      ],
+      "roles": [
+        "protection"
+      ],
+      "role_source": {
+        "protection": "gameplan"
+      }
     },
     {
       "slot": 35,
@@ -775,7 +892,9 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
+      "groups": [
+        "precon_filler"
+      ],
       "roles": [],
       "role_source": {}
     },
@@ -795,9 +914,15 @@
         "U"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "x_creatures"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 38,
@@ -814,7 +939,9 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
+      "groups": [
+        "precon_filler"
+      ],
       "roles": [],
       "role_source": {}
     },
@@ -971,9 +1098,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "counter_boosters"
+      ],
+      "roles": [
+        "engine"
+      ],
+      "role_source": {
+        "engine": "gameplan"
+      }
     },
     {
       "slot": 46,
@@ -1038,9 +1171,16 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "other_draw",
+        "x_at_zero"
+      ],
+      "roles": [
+        "draw"
+      ],
+      "role_source": {
+        "draw": "gameplan"
+      }
     },
     {
       "slot": 49,
@@ -1057,9 +1197,17 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "chain_draw"
+      ],
+      "roles": [
+        "draw",
+        "engine"
+      ],
+      "role_source": {
+        "draw": "gameplan",
+        "engine": "gameplan"
+      }
     },
     {
       "slot": 50,
@@ -1074,9 +1222,15 @@
       "mana_value": 2,
       "color_identity": [],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "protection"
+      ],
+      "roles": [
+        "protection"
+      ],
+      "role_source": {
+        "protection": "gameplan"
+      }
     },
     {
       "slot": 51,
@@ -1093,9 +1247,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "dorks"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 52,
@@ -1114,9 +1274,16 @@
         "U"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "top_end",
+        "x_at_zero"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 53,
@@ -1134,9 +1301,15 @@
         "R"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "x_creatures"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 54,
@@ -1245,9 +1418,15 @@
         "U"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "other_draw"
+      ],
+      "roles": [
+        "draw"
+      ],
+      "role_source": {
+        "draw": "gameplan"
+      }
     },
     {
       "slot": 59,
@@ -1265,9 +1444,15 @@
         "U"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "protection"
+      ],
+      "roles": [
+        "protection"
+      ],
+      "role_source": {
+        "protection": "gameplan"
+      }
     },
     {
       "slot": 60,
@@ -1284,9 +1469,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "mass_pump"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 61,
@@ -1303,9 +1494,15 @@
         "U"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 62,
@@ -1322,9 +1519,15 @@
         "U"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 63,
@@ -1341,7 +1544,9 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
+      "groups": [
+        "precon_filler"
+      ],
       "roles": [],
       "role_source": {}
     },
@@ -1362,9 +1567,15 @@
         "U"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "dorks"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 65,
@@ -1403,9 +1614,15 @@
         "U"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "soft_counter"
+      ],
+      "roles": [
+        "counter"
+      ],
+      "role_source": {
+        "counter": "gameplan"
+      }
     },
     {
       "slot": 67,
@@ -1422,9 +1639,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "mass_pump"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 68,
@@ -1442,9 +1665,15 @@
         "R"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "haste_burn"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 69,
@@ -1461,9 +1690,15 @@
         "U"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "protection"
+      ],
+      "roles": [
+        "protection"
+      ],
+      "role_source": {
+        "protection": "gameplan"
+      }
     },
     {
       "slot": 70,
@@ -1480,9 +1715,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 71,
@@ -1521,7 +1762,9 @@
       "mana_value": 0,
       "color_identity": [],
       "basic": false,
-      "groups": [],
+      "groups": [
+        "evasion"
+      ],
       "roles": [
         "land"
       ],
@@ -1614,9 +1857,15 @@
       "mana_value": 1,
       "color_identity": [],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 77,
@@ -1631,9 +1880,15 @@
       "mana_value": 4,
       "color_identity": [],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 78,
@@ -1650,7 +1905,9 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
+      "groups": [
+        "precon_filler"
+      ],
       "roles": [],
       "role_source": {}
     },
@@ -1669,9 +1926,17 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "chain_draw"
+      ],
+      "roles": [
+        "draw",
+        "engine"
+      ],
+      "role_source": {
+        "draw": "gameplan",
+        "engine": "gameplan"
+      }
     },
     {
       "slot": 80,
@@ -1688,9 +1953,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "x_creatures"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 81,
@@ -1705,9 +1976,15 @@
       "mana_value": 0,
       "color_identity": [],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "x_creatures"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 82,
@@ -1746,9 +2023,15 @@
       "mana_value": 2,
       "color_identity": [],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "protection"
+      ],
+      "roles": [
+        "protection"
+      ],
+      "role_source": {
+        "protection": "gameplan"
+      }
     },
     {
       "slot": 84,
@@ -1858,9 +2141,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "x_creatures"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 89,
@@ -1878,9 +2167,15 @@
         "U"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "x_creatures"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 90,
@@ -1898,7 +2193,9 @@
         "U"
       ],
       "basic": false,
-      "groups": [],
+      "groups": [
+        "evasion"
+      ],
       "roles": [],
       "role_source": {}
     },
@@ -1937,9 +2234,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "x_creatures"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 93,
@@ -1956,9 +2259,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "other_draw"
+      ],
+      "roles": [
+        "draw"
+      ],
+      "role_source": {
+        "draw": "gameplan"
+      }
     },
     {
       "slot": 94,
@@ -1975,9 +2284,15 @@
         "R"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "haste_burn"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 95,
@@ -1994,9 +2309,15 @@
         "U"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "own_wipes"
+      ],
+      "roles": [
+        "wipe"
+      ],
+      "role_source": {
+        "wipe": "gameplan"
+      }
     },
     {
       "slot": 96,
@@ -2013,9 +2334,15 @@
         "R"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "haste_burn"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 97,
@@ -2033,9 +2360,15 @@
         "U"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "haste_burn"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     },
     {
       "slot": 98,
@@ -2077,9 +2410,15 @@
         "U"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "x_creatures"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
     }
   ],
   "unresolved": []

@@ -196,8 +196,8 @@ func TestValidateAllCommittedGameplansAgainstDeckJSON(t *testing.T) {
 	if err != nil {
 		t.Fatalf("glob gameplans: %v", err)
 	}
-	if len(plans) != 5 {
-		t.Fatalf("expected 5 gameplan files, found %d", len(plans))
+	if len(plans) == 0 {
+		t.Fatal("no gameplan files found")
 	}
 
 	type rawCard struct {

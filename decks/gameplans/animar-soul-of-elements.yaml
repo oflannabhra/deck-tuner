@@ -1,0 +1,132 @@
+# Game plan: Animar, Soul of Elements. Schema 1; see
+# docs/gameplan-schema.md for the check kinds and the roles: map.
+schema_version: 1
+deck: animar-soul-of-elements
+commander: Animar, Soul of Elements   # GUR 1/1, protection from white and black. Each creature spell you cast puts a +1/+1 counter on Animar; creature spells cost {1} less per counter on it.
+
+summary: |
+  A Temur "big creatures and +1/+1 counters" deck built on the Tyranid Swarm
+  precon. It wants Animar out on turn 2-3 off a mana dork, then chains
+  creatures: each cast grows Animar and makes the next creature cheaper.
+
+  The best synergy is the X-cost creatures (Stonecoil Serpent, Hydroid
+  Krasis, The Goose Mother, the ravenous Tyranids). Animar's discount pays
+  for X, so they come in huge for little mana. Draw on cast and on entering
+  (Beast Whisperer, Soul of the Harvest, Lifecrafter's Bestiary, Elemental
+  Bond, Garruk's Uprising) keeps the chain going, and Hardened Scales and
+  Kami of Whispered Hopes speed up Animar's growth.
+
+  It wins through combat, with no infinite combos: a mass pump (Overwhelming
+  Stampede, Return of the Wildspeaker) on a wide, tall board; haste and burn
+  (Winged Hive Tyrant, Rhythm of the Wild, Warstorm Surge, Where Ancients
+  Tread); commander damage from a large Animar made unblockable by Rogue's
+  Passage or Trygon Prime; and the top end, Maelstrom Wanderer and Artisan
+  of Kozilek.
+
+  Ben's read of its weaknesses: only 29 creatures besides Animar (comparable
+  Animar lists run 42-54) and about 31 noncreature spells that get no
+  discount and add no counters; dependence on Animar (bounce, wipes, edicts
+  and red, green or blue removal reset its counters and add tax);
+  Maelstrom Wanderer's cascades and Last March of the Ents put X creatures
+  in with X=0; precon counters filler (Solidarity of Heroes, Invigorating
+  Surge, Hydra's Growth, Power Fist); slow, colour-hungry mana (eight lands
+  always enter tapped, more conditionally, four dorks); thin interaction
+  (three spot removal spells, one soft counter, Blasphemous Act kills its
+  own board); poor wipe recovery; and a combat-only finish that fogs,
+  pillowfort and flying blockers hold off.
+
+groups:
+  dorks: [Llanowar Elves, Elvish Mystic, Rattleclaw Mystic, "Gwenna, Eyes of Gaea"]
+  ramp: [Sol Ring, Arcane Signet, Cultivate, Solemn Simulacrum, "Rishkar, Peema Renegade", Peregrine Drake, Elven Chorus]
+  x_creatures: [Stonecoil Serpent, Hydroid Krasis, The Goose Mother, Aberrant, Tyrant Guard, Tervigon, Broodlord,
+                Mawloc, Zoanthrope, Sporocyst]
+  chain_draw: [Beast Whisperer, Soul of the Harvest, Lifecrafter's Bestiary, Elemental Bond, Garruk's Uprising]
+  other_draw: [Mulldrifter, Vizier of the Menagerie, Fierce Empath, Last March of the Ents]   # card advantage outside the cast chain (Empath tutors)
+  counter_boosters: [Hardened Scales, Kami of Whispered Hopes]
+  mass_pump: [Overwhelming Stampede, Return of the Wildspeaker]
+  haste_burn: [Winged Hive Tyrant, Rhythm of the Wild, Warstorm Surge, Where Ancients Tread]
+  evasion: [Rogue's Passage, Trygon Prime]
+  top_end: [Maelstrom Wanderer, Artisan of Kozilek]
+  removal: [Pongify, Beast Within, Chaos Warp]
+  soft_counter: [Repulsive Mutation]
+  own_wipes: [Blasphemous Act, Wave Goodbye]
+  protection: [Heroic Intervention, Mutational Advantage, Gaea's Gift, Ripples of Potential, Lightning Greaves,
+               Swiftfoot Boots]
+  precon_filler: [Solidarity of Heroes, Invigorating Surge, Hydra's Growth, Power Fist]
+  x_at_zero: [Maelstrom Wanderer, Last March of the Ents]   # put X creatures onto the battlefield with X=0
+
+roles:
+  dorks: [ramp]
+  ramp: [ramp]
+  x_creatures: [threat]
+  chain_draw: [draw, engine]
+  other_draw: [draw]
+  counter_boosters: [engine]
+  mass_pump: [threat]
+  haste_burn: [threat]
+  top_end: [threat]
+  removal: [removal]
+  soft_counter: [counter]
+  own_wipes: [wipe]
+  protection: [protection]
+  # evasion, precon_filler, x_at_zero stay deck-specific (evasion holds a land
+  # and a creature; the other two exist to measure weaknesses)
+
+milestones:
+  - id: commander-early
+    what: Animar resolved by own turn 3
+    check: {cast: commander, by_turn: 3}
+    opportunity: G, U and R available by own turn 3, or by turn 2 with a dork
+  - id: animar-grows
+    what: +1/+1 counters on Animar by own turn 6 (the discount the chain runs on)
+    check: {counters_on_battlefield: p1p1, on: commander, by_turn: 6}
+  - id: chain
+    what: three or more creature spells cast in one own turn while Animar is out
+    check: {spells_cast_in_one_own_turn: 3, cards: creature, while: commander}
+  - id: big-x
+    what: an X creature cast with X of 5 or more (ravenous draws a card)
+    check: {cast: x_creatures, with: {x_at_least: 5}, by_turn: 8}
+    also: {mana_paid: x_creatures, count: per_cast}
+  - id: chain-draw
+    what: cards drawn per round from the cast and enter-the-battlefield draw engines
+    check: {rate: draw, per: round, sources: chain_draw}
+  - id: board
+    what: five or more creatures on the battlefield
+    check: {creatures_on_battlefield: 5, by_turn: 7}
+  - id: pressure
+    what: combat damage to opponents per round from own turn 5, and the share dealt by Animar (commander damage)
+    check: {rate: combat_damage_dealt, per: round, from_turn: 5, split_by: commander}
+  - id: recovery
+    what: after losing three or more creatures at once, rounds until board power is back to half its earlier level
+    check: {recovery_rounds: {loss_at_least: 3, back_to: 0.5}}
+
+win_routes:
+  intended: [combat, combat_trample, commander_damage]
+  fallback: [burn_on_enter, Rogue's Passage]
+
+weaknesses:
+  - id: animar-dependence
+    signal: Animar removed or bounced (counters lost); recasts and tax paid; win rate and creature casts per round with and without Animar on the battlefield
+  - id: creature-density
+    signal: share of spells cast that are creatures; turns with Animar out and no creature cast
+  - id: x-at-zero
+    signal: X creatures entering with X=0 from cascade or Last March of the Ents
+  - id: colour-screw
+    signal: first own turn with G, U and R all available; tapped lands played by own turn 3
+  - id: thin-interaction
+    signal: removal and counters cast per game; opponents' key permanents left unanswered
+  - id: wipe-recovery
+    signal: cards in hand and draws per round in the three rounds after a wipe
+  - id: combat-only
+    signal: combat damage prevented or redirected; attacks not made into flying blockers or attack taxes
+
+pilot_limits:
+  flagged: [Beast Within]                                    # AI:RemoveDeck:All; still cast once in the audit
+  flagged_random: [Hardened Scales, Lifecrafter's Bestiary]  # AI:RemoveDeck:Random
+  never_cast: [Peregrine Drake, Mutational Advantage, Repulsive Mutation]
+  note: |
+    The audit's weakest pilot (10% of wins). Forge keeps nearly every seven,
+    including two-landers that stall, and spends mana on Rogue's Passage for a
+    1/1 Animar. The logs show creatures cast after Animar with its counter
+    growing but no long chains, so the chain milestone measures the pilot as
+    much as the deck. Repulsive Mutation, the only counterspell, is never cast.

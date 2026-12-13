@@ -1,0 +1,40 @@
+# Goldfish overrides for Animar, Soul of Elements. Schema: docs/goldfish-overrides.md.
+# Rule as in the-council-of-four.yaml. Animar's cost reduction (counters from
+# creature spells) is not modelled: the commander costs its printed cost and
+# creatures cost theirs, so this deck's numbers are a floor.
+schema_version: 1
+deck: animar-soul-of-elements
+cards:
+  # Ramp
+  Cultivate:
+    on_cast: {fetch: [{basic: true, to: battlefield_tapped}, {basic: true, to: hand}]}
+  Solemn Simulacrum:
+    on_cast: {fetch: [{basic: true, to: battlefield_tapped}]}
+  Peregrine Drake:
+    on_cast: {untap_lands: 5}
+  Rishkar, Peema Renegade:
+    source: {produces: "{G}", sick: true}   # one counter on itself
+  Gwenna, Eyes of Gaea:
+    none: "mana only for creature spells and creature abilities; spending restrictions are not modelled"
+  Elven Chorus:
+    none: "gives creatures a mana ability; creatures on the battlefield are not modelled"
+
+  # Draw
+  Mulldrifter:
+    on_cast: {draw: 2}
+  Beast Whisperer:
+    none: "draws per creature spell cast; cast triggers are not modelled"
+  Soul of the Harvest:
+    none: "draws per creature entering; enter triggers are not modelled"
+  Lifecrafter's Bestiary:
+    none: "draws per creature spell cast for {G}; cast triggers are not modelled"
+  Elemental Bond:
+    none: "draws per creature with power 3+ entering; enter triggers are not modelled"
+  Garruk's Uprising:
+    none: "draws per creature with power 4+ entering; enter triggers are not modelled"
+  Last March of the Ents:
+    none: "draws by greatest toughness on the battlefield"
+  Fierce Empath:
+    none: "tutors a creature; does not change card count"
+  Vizier of the Menagerie:
+    none: "casting creatures from the top of the library is not modelled"

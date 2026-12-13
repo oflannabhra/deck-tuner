@@ -1,0 +1,18 @@
+# Goldfish overrides for Extus, Oriq Overlord. Schema: docs/goldfish-overrides.md.
+# Rule as in the-council-of-four.yaml. The aristocrats draw engine needs
+# creatures dying, which a goldfish does not have.
+schema_version: 1
+deck: extus-oriq-overlord
+cards:
+  Night's Whisper:
+    on_cast: {draw: 2}
+  Black Market Connections:
+    each_turn: {treasures: 1, draw: 1}   # Sell Contraband and Buy Information each first main phase
+  Morbid Opportunist:
+    none: "draws when creatures die"
+  Grim Haruspex:
+    none: "draws when creatures die"
+  Skullclamp:
+    none: "draws when the equipped creature dies"
+  Body Count:
+    none: "draws per creature that died this turn"

@@ -1,0 +1,55 @@
+# Goldfish overrides for The Council of Four. Schema: docs/goldfish-overrides.md.
+# Rule: model what a solo game with no opponents and no board can show
+# (unconditional draw, draw you trigger yourself, lands you fetch yourself);
+# anything that waits on opponents, combat or deaths is `none` with a reason.
+schema_version: 1
+deck: the-council-of-four
+cards:
+  # Ramp
+  Navigation Orb:
+    activate: {cost: 2, sacrifice: true,
+               fetch: [{basic: true, to: battlefield_tapped}, {basic: true, to: hand}]}
+  Archaeomancer's Map:
+    on_cast: {fetch: [{basic: true, types: [Plains], count: 2, to: hand}]}
+  Gleaming Splendor:
+    activate: {cost: 3, draw: 1}
+    note: "its Treasures need an opponent's second draw each turn; only the draw activation is modelled"
+
+  # Draw
+  Howling Mine:
+    each_turn: {draw: 1}
+  Kami of the Crescent Moon:
+    each_turn: {draw: 1}
+  The Second Doctor:
+    each_turn: {draw: 1}   # end-step draw, counted from the next turn
+    no_max_hand: true
+  Kwain, Itinerant Meddler:
+    each_turn: {draw: 1}   # tap ability; summoning sick, so from the next turn
+  Loran of the Third Path:
+    each_turn: {draw: 1}   # tap ability; summoning sick, so from the next turn
+  Words of Wisdom:
+    on_cast: {draw: 2}
+  Your Temple Is Under Attack:
+    on_cast: {draw: 2}     # the Strike a Deal mode
+  Mystic Remora:
+    none: "draws only when opponents cast noncreature spells"
+  Nezahal, Primal Tide:
+    none: "draws only when opponents cast noncreature spells"
+  Mangara, the Diplomat:
+    none: "draws only on opponents' attacks and second spells"
+  Trouble in Pairs:
+    none: "draws only on opponents' attacks, second draws and second spells"
+  Flumph:
+    none: "draws only when dealt damage"
+
+  # No maximum hand size
+  Thought Vessel:
+    no_max_hand: true
+  Decanter of Endless Water:
+    no_max_hand: true
+  Reliquary Tower:
+    no_max_hand: true
+  Curiosity Crafter:
+    no_max_hand: true
+  Wizard Class:
+    no_max_hand: true

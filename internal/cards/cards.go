@@ -25,6 +25,21 @@ type Card struct {
 	ManaValue     float64
 	ColorIdentity []string
 	Basic         bool
+
+	// Rules text, for simulators that read card behaviour (goldfish). deck
+	// output does not use these.
+	ManaCost     string   // top-level mana_cost ("" on most double-faced cards)
+	OracleText   string   // top-level oracle_text ("" on most double-faced cards)
+	ProducedMana []string // Scryfall produced_mana (W U B R G C), any face
+	FaceDetails  []Face   // per-face rules text; empty for single-face cards
+}
+
+// Face is one face of a multi-face card.
+type Face struct {
+	Name       string
+	TypeLine   string
+	ManaCost   string
+	OracleText string
 }
 
 // FrontFace returns the name of the card's front face (or Name for single-face cards).
@@ -87,6 +102,11 @@ func (idx *Index) Len() int {
 	return len(idx.cards)
 }
 
+// All returns the indexed cards in file order. Callers must not modify them.
+func (idx *Index) All() []*Card {
+	return idx.cards
+}
+
 var skipLayouts = map[string]bool{
 	"art_series":         true,
 	"token":              true,
@@ -122,14 +142,19 @@ type rawCard struct {
 	TypeLine      string            `json:"type_line"`
 	CMC           float64           `json:"cmc"`
 	ColorIdentity []string          `json:"color_identity"`
+	ManaCost      string            `json:"mana_cost"`
+	OracleText    string            `json:"oracle_text"`
+	ProducedMana  []string          `json:"produced_mana"`
 	Games         []string          `json:"games"`
 	Legalities    map[string]string `json:"legalities"`
 	CardFaces     []rawCardFace     `json:"card_faces"`
 }
 
 type rawCardFace struct {
-	Name     string `json:"name"`
-	TypeLine string `json:"type_line"`
+	Name       string `json:"name"`
+	TypeLine   string `json:"type_line"`
+	ManaCost   string `json:"mana_cost"`
+	OracleText string `json:"oracle_text"`
 }
 
 // Load stream-decodes a Scryfall oracle-cards bulk file (gzipped .jsonl.gz or plain .jsonl)
@@ -211,12 +236,15 @@ func shouldIndex(rc *rawCard) bool {
 
 func toCard(rc *rawCard) *Card {
 	var faces []string
+	var details []Face
 	if len(rc.CardFaces) > 0 {
 		faces = make([]string, 0, len(rc.CardFaces))
+		details = make([]Face, 0, len(rc.CardFaces))
 		for _, f := range rc.CardFaces {
 			if f.Name != "" {
 				faces = append(faces, f.Name)
 			}
+			details = append(details, Face{Name: f.Name, TypeLine: f.TypeLine, ManaCost: f.ManaCost, OracleText: f.OracleText})
 		}
 	}
 	if len(faces) == 0 {
@@ -250,6 +278,10 @@ func toCard(rc *rawCard) *Card {
 		ManaValue:     rc.CMC,
 		ColorIdentity: ci,
 		Basic:         basic,
+		ManaCost:      rc.ManaCost,
+		OracleText:    rc.OracleText,
+		ProducedMana:  slices.Clone(rc.ProducedMana),
+		FaceDetails:   details,
 	}
 }
 

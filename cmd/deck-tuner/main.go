@@ -45,6 +45,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return runPlan(args[1:], stdout, stderr)
 	case "reduce":
 		return runReduce(args[1:], stdout, stderr)
+	case "goldfish":
+		return runGoldfish(args[1:], stdout, stderr)
 	case "-h", "--help", "help":
 		printUsage(stdout)
 		return 0
@@ -67,6 +69,8 @@ func printUsage(w io.Writer) {
 	fmt.Fprintln(w, "  events diff [flags] A B     compare two event files game by game")
 	fmt.Fprintln(w, "  plan <exp.yaml> [-o PATH]   generate jobs.jsonl from an experiment file")
 	fmt.Fprintln(w, "  reduce [flags] EVENTS...    reduce event files into results.sqlite")
+	fmt.Fprintln(w, "  goldfish cards DECK.json... show each card's goldfish mana model and gaps")
+	fmt.Fprintln(w, "  goldfish run [flags] A [B]  play solo games; paired differences for two decks")
 }
 
 func runBulk(args []string, stdout, stderr io.Writer) int {

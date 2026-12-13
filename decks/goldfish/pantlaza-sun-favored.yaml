@@ -1,0 +1,58 @@
+# Goldfish overrides for Pantlaza, Sun-Favored. Schema: docs/goldfish-overrides.md.
+# Rule as in the-council-of-four.yaml. Cost reducers (Otepec Huntmaster,
+# Marauding Raptor, Herald's Horn) and discover are not modelled, so this
+# deck's numbers are a floor.
+schema_version: 1
+deck: pantlaza-sun-favored
+cards:
+  # Ramp
+  Cultivate:
+    on_cast: {fetch: [{basic: true, to: battlefield_tapped}, {basic: true, to: hand}]}
+  Kodama's Reach:
+    on_cast: {fetch: [{basic: true, to: battlefield_tapped}, {basic: true, to: hand}]}
+  Rampant Growth:
+    on_cast: {fetch: [{basic: true, to: battlefield_tapped}]}
+  Thunderherd Migration:
+    on_cast: {fetch: [{basic: true, to: battlefield_tapped}]}   # the extra {1} or Dinosaur reveal is ignored
+  Farseek:
+    on_cast: {fetch: [{types: [Plains, Island, Swamp, Mountain], to: battlefield_tapped}]}
+  Nature's Lore:
+    on_cast: {fetch: [{types: [Forest], to: battlefield}]}
+  Three Visits:
+    on_cast: {fetch: [{types: [Forest], to: battlefield}]}
+  Topiary Stomper:
+    on_cast: {fetch: [{basic: true, to: battlefield_tapped}]}
+  Hulking Raptor:
+    source: {produces: "{G}{G}", sick: true}   # first-main-phase trigger, from the next turn
+  Wayward Swordtooth:
+    extra_land_drops: 1
+  Ranging Raptors:
+    none: "fetches only when dealt damage"
+  Ixalli's Lorekeeper:
+    none: "mana only for Dinosaur spells; spending restrictions are not modelled"
+  Otepec Huntmaster:
+    none: "Dinosaur cost reduction is not modelled"
+  Marauding Raptor:
+    none: "creature cost reduction is not modelled"
+  Herald's Horn:
+    none: "creature-type cost reduction is not modelled"
+
+  # Draw
+  Up the Beanstalk:
+    on_cast: {draw: 1}   # the mana value 5+ cast trigger is not modelled
+  Earthshaker Dreadmaw:
+    none: "draws per other Dinosaur on the battlefield"
+  Regal Behemoth:
+    none: "monarch draw and mana depend on keeping the monarchy against opponents"
+  Curious Altisaur:
+    none: "draws on combat damage"
+  Ripjaw Raptor:
+    none: "draws when dealt damage"
+  Runic Armasaur:
+    none: "draws on opponents' abilities"
+  Garruk's Uprising:
+    none: "draws per creature with power 4+ entering; enter triggers are not modelled"
+  Return of the Wildspeaker:
+    none: "draws by greatest power on the battlefield"
+  Rishkar's Expertise:
+    none: "draws by greatest power on the battlefield"

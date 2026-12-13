@@ -138,6 +138,7 @@ tasks:
     group: phase-6
     blocked_by: [stats-digest]
     notes: |
+      2026-12-13 `odds` can reuse the hypergeometric code in internal/goldfish/run_test.go (moved here from goldfish-in-plan)
       2026-12-12 rubric adopted (docs/2026-12-12-rubric-and-role-balance-evaluation.md): narrate explains rubric movement and names pilot-limited plan items (e.g. Council's steal finish: Reins of Power, Comeuppance, Misleading Signpost never cast); suggest takes the role diagnosis (under-filled role -> candidates, bottom of that role's card table -> cuts)
       2026-12-12 DeckCheck's terms allow read-only use of your own public decks; ask them for a key before doing more (design: "Limits on using DeckCheck's API")
 
@@ -164,5 +165,8 @@ tasks:
     title: "Goldfish screen of the rubric doc's first Council experiment: trade 2-3 draw or hand-filling cards for cheap ramp or cheaper threats (`goldfish run` paired, then a Forge package run if it moves commander turn and mana)"
     status: idea
   - id: goldfish-in-plan
-    title: Goldfish screen as a step before `plan` writes a package run (refuse or warn when the package moves nothing goldfish can see); `odds` (phase 6) can reuse the hypergeometric code in internal/goldfish/run_test.go
-    status: idea
+    title: "Goldfish screen inside `plan` package mode: refuse a package that swaps mana or draw cards and moves nothing goldfish can see (`--force` or `goldfish_screen: warn|off` to run anyway); exit: Council moves / moves nothing / outside-view packages, forced jobs identical to unscreened"
+    status: ready
+    plan: plans/2026-12-13-goldfish-in-plan.md
+    notes: |
+      2026-12-13 planned with Ben: runs inside plan (writes goldfish.json beside jobs); refuse only visible-and-nothing-moved, always overridable (real games see what goldfish cannot); floors fixed in code; odds pointer moved to narrate-suggest

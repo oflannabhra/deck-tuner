@@ -29,6 +29,19 @@
   `internal/milestone` evaluates the game plans. Exit run
   `tools/phase4/exit.sh` + `checks.sql`; results
   `docs/2026-12-13-phase-4-core-results.md`.
+- **Goldfish screen in `plan` package mode.** Before writing a package
+  run's jobs, `plan` plays the baseline and package test decks solo on
+  20,000 seeded shuffles and writes `goldfish.json` beside the jobs
+  (`<jobs>.goldfish.json`, or `--goldfish-out`). Outcomes `moves`,
+  `moves nothing` (refused, exit 1), `outside goldfish's view`; `--force`
+  for one run, `goldfish_screen: refuse|warn|off` in the experiment file.
+  New `plan` flags: `--bulk`, `--overrides-dir`, `--force`,
+  `--goldfish-out`. Rules and floors: `docs/experiment-yaml.md` ("Goldfish
+  screen"); code `internal/plan/screen.go`. Binary paired metrics in
+  `goldfish.json` carry `ci95` (schema still 1). Exit run
+  `tools/goldfish/screen-exit.sh`; results
+  `docs/2026-12-13-goldfish-screen-results.md`. The screen adds about
+  1.8 s to `plan`, 1.2 s of it loading the bulk file.
 - **Phase 3 done: `sim`.** In the Java harness: `harness sim --jobs
   JOBS.jsonl --events FILE[.gz] --results FILE [--deck-dir DIR]
   [--max-games N]` plays the jobs not yet in the results file, at most N
@@ -166,6 +179,11 @@
   Council deals, lands agree within 1 in 86–100% of deals; goldfish mana
   and commander turn run about a turn ahead, because Forge casts its rocks
   late (`docs/2026-12-13-goldfish-results.md`).
+- 2026-12-13 Goldfish screen (Ben): runs inside `plan`, never changes a
+  job, and refuses only a package that touches a land, source, ramp or
+  draw slot and moves no metric past its floor. Refusal is always one
+  flag away, because real games show what goldfish cannot. Floors are
+  fixed in code, sized against the 36-versus-38 result.
 
 ## Quirks
 

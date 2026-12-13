@@ -166,7 +166,9 @@ tasks:
     status: idea
   - id: goldfish-in-plan
     title: "Goldfish screen inside `plan` package mode: refuse a package that swaps mana or draw cards and moves nothing goldfish can see (`--force` or `goldfish_screen: warn|off` to run anyway); exit: Council moves / moves nothing / outside-view packages, forced jobs identical to unscreened"
-    status: ready
-    plan: plans/2026-12-13-goldfish-in-plan.md
+    status: done
+    plan: plans/done/2026-12-13-goldfish-in-plan.md
     notes: |
+      2026-12-13 done: agy (conversation 85fa24aa-2b95-412f-8067-334443fc98de) built steps 1-4 (ci95, internal/plan/screen.go, goldfish_screen, plan wiring); reviewed, writeJobsAtomic folded into writeBytesAtomic; exit script and results by Claude, all checks pass (docs/2026-12-13-goldfish-screen-results.md)
       2026-12-13 planned with Ben: runs inside plan (writes goldfish.json beside jobs); refuse only visible-and-nothing-moved, always overridable (real games see what goldfish cannot); floors fixed in code; odds pointer moved to narrate-suggest
+    done: 2026-12-13

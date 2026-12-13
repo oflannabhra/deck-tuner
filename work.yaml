@@ -113,11 +113,13 @@ tasks:
       2026-12-13 split from plan-reduce so the offline half need not wait on homelab-bench (Ben). Decided: modernc.org/sqlite, distinct seeds balanced over (pod, seat), milestones table included, rows for every seat
     done: 2026-12-13
   - id: plan-reduce
-    title: "Phase 4 workers: worker LXCs on the three minis claiming jobs, sharded jobs and events (events/<exp>/<shard>.jsonl.gz), cross-node A-vs-A; exit: a 5,000-game baseline for one deck completes overnight and its deck-health numbers look like the deck"
+    title: "Phase 4 workers: stage/run-chunk/run/status/reduce scripts (GNU parallel over SSH from forge-1, 25-job chunks, events on the UNAS share), harness replay of phase 3 seeds on each mini; exit: a 5,000-game baseline for one deck completes unattended within 24 h on forge-1/2/3 and its deck-health numbers look like the deck"
     status: ready
     group: phase-4
     blocked_by: [plan-reduce-core]
+    plan: plans/2026-12-13-phase-4-workers.md
     notes: |
+      2026-12-13 planned with Ben: exit is a day not a night (no office box, no cloud burst); GNU parallel, coordinator forge-1 (not CT 110); events on a UNAS NFS share; CTs forge-1/2/3 are homelab tasks forge-workers (needs approval) after unas-deck-tuner-share (Ben). Steps 1-4 are offline on the Mac; steps 5+ wait on homelab forge-workers. next: step 1 stage.sh
       2026-12-13 homelab-bench done (docs/2026-12-13-homelab-bench.md): cross-node mismatch 0 (pairs may span nodes), 4 workers per mini (75 games/h each, ~8 GB CT, cpuset-pin 4 cores), three minis ~225-265 games/h so the exit's "5,000-game baseline overnight" does not fit (19-22 h); the phase plan picks: accept a day-long baseline, add the office box (4th i5-10500T, ~300-350/h), or cloud-burst. Size the wall clock for 4-worker game times (p90 336 s), turn limit as the real cap
       2026-12-13 `plan` and `reduce` moved to plan-reduce-core; this task keeps what needs the minis and gets its own plan once homelab-bench closes
       2026-12-13 from phase 3: `plan` writes docs/jobs-jsonl.md schema 1; workers run `make sim` (or the loop in tools/phase3/exit.sh) per shard; `reduce` reads docs/events-jsonl.md (card names from the deck.json each game_start names; resolution is implied unless countered/fizzled; life lost to damage is in `damage`, not `life`). Event files ~8 KB/game gzipped; uncompressed max 100.7 KB is at the budget's edge, so watch long games

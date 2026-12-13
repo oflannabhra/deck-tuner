@@ -144,13 +144,25 @@ tasks:
   # ---------------------------------------------------------------- ideas
   - id: goldfish-sim
     title: "`deck-tuner goldfish`: solo simulator for mana-base, ramp and draw-vs-ramp questions (Scryfall-inferred mana model plus decks/goldfish/ overrides, paired seeds); exit: hypergeometric known answer, Council near phase 3's Forge numbers on the same deals, 36-vs-38-land paired comparison"
-    status: ready
-    plan: plans/2026-12-13-goldfish-sim.md
+    status: done
+    plan: plans/done/2026-12-13-goldfish-sim.md
     notes: |
+      2026-12-13 done, squashed to main 472362e. Exit passes (docs/2026-12-13-goldfish-results.md): hypergeometric max deviation 2.07 SE over 56 cells; on 69 phase 3 Council deals lands agree with Forge (medians 2/4 vs 2/4 at turns 3/5, 5 vs 6 at turn 7), mana and commander turn a turn ahead because Forge casts rocks late; 38 minus 36 lands: commander by turn 5 +3.5 points, flood +3.5 points. 100k games 2.7 s
+      2026-12-13 steps 5-6 done (b70df4a, d059529): engine, runs, report, `goldfish run`; hypergeometric known answer passes (200k games), paired/determinism/schema tests pass; 100k Council games 2.9 s wall on the M1 (about 19k games/s on one core). next: step 7 exit run (tools/phase4/exit.sh, --deals on phase 3, 36-vs-38 variants, results doc)
+      2026-12-13 step 4 done (4d36110): decks/goldfish/ overrides for Council, Animar, Pantlaza, Extus; no gaps left (opponent/board-dependent draw and cost reducers are `none` with reasons; `note` and `extra_land_drops` keys added). next: step 5 game engine (internal/goldfish/game.go)
+      2026-12-13 steps 2-3 done (94cfd18): docs/goldfish-overrides.md, docs/goldfish-json.md; internal/goldfish model/overrides/deck + `goldfish cards`; inference covers every land and rock in the six decks (gaps are only ramp spells, reducers, Treasures, draw). next: step 4 override files for the four pod decks
+      2026-12-13 step 1 done (e1d2587 on task/goldfish-sim): internal/cards carries ManaCost, OracleText, ProducedMana, FaceDetails; make preflight leaves every deck.json and .dck unchanged. next: step 2 contracts (docs/goldfish-overrides.md, docs/goldfish-json.md)
       2026-12-13 planned with Ben: Go subcommand in the existing binary, no homelab; card model inferred from Scryfall plus a per-deck overrides file; draw only from overrides; seat from seed, keep 7 with 2-5 lands, free first mulligan then London, turns 1-10; exit is maths + Forge check
+    done: 2026-12-13
   - id: real-game-log
     title: Log real table games into the `games` table (free to do, but not a calibration source; dozens of games a year carry ±15-20 point intervals)
     status: idea
   - id: cloud-burst
     title: GCP T2D Spot burst target behind the same OCI image and job file, if homelab overnight runs get too slow (docs/2026-12-12-hosting-evaluation.md "Cloud burst")
+    status: idea
+  - id: goldfish-draw-vs-ramp
+    title: "Goldfish screen of the rubric doc's first Council experiment: trade 2-3 draw or hand-filling cards for cheap ramp or cheaper threats (`goldfish run` paired, then a Forge package run if it moves commander turn and mana)"
+    status: idea
+  - id: goldfish-in-plan
+    title: Goldfish screen as a step before `plan` writes a package run (refuse or warn when the package moves nothing goldfish can see); `odds` (phase 6) can reuse the hypergeometric code in internal/goldfish/run_test.go
     status: idea

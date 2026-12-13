@@ -2,6 +2,20 @@
 
 ## What exists
 
+- **Goldfish simulator: `deck-tuner goldfish`** (solo, no opponents;
+  mana-base, ramp and draw-versus-ramp screens, never a verdict). `goldfish
+  cards DECK.json...` prints each card's mana model and its gaps. `goldfish
+  run [--games N] [--seed S] [--deals 'EVENTS-GLOB' --deck-name NAME]
+  [--out goldfish.json] [--records FILE] A.deck.json [B.deck.json]` plays
+  the decks on the same seeds, or on Forge's own deals; with two variants
+  it reports paired differences. The mana model is inferred from the
+  Scryfall bulk (`internal/goldfish`), plus per-deck overrides in
+  `decks/goldfish/<deck>.yaml` (the four pod decks have one; Giada and
+  Prosper do not). Contracts: `docs/goldfish-overrides.md`,
+  `docs/goldfish-json.md` (play rules). Exit run: `tools/goldfish/exit.sh`,
+  `tools/goldfish/compare_forge.py`. Results:
+  `docs/2026-12-13-goldfish-results.md`. 100,000 games take about 2.7 s
+  on the Mac.
 - **Phase 4 core done: `plan` and `reduce` (offline).** `deck-tuner plan
   EXPERIMENT.yaml [-o jobs.jsonl]` (`docs/experiment-yaml.md`: baseline
   with distinct seeds balanced over (pod, test seat); package = an arm-B
@@ -136,7 +150,33 @@
   the harness maps them to Forge cards (`CardResolver`: full name, faces
   joined, each face), and phase 3 builds its decks from `deck.json`.
 
+- 2026-12-13 Goldfish card model (Ben): mana is inferred from Scryfall
+  for lands, rocks and dorks; ramp spells, draw and corrections go in
+  `decks/goldfish/<deck>.yaml`. Draw comes only from overrides, never
+  from oracle text. Override rule: model what a solo game can show
+  (unconditional draw, draw you trigger, lands you fetch). Effects that
+  wait on opponents, combat, deaths or the board are `none:` with a
+  reason. Play defaults: the seat comes from the seed, keep 7 with 2 to 5
+  lands, a free first mulligan then London, turns 1 to 10.
+- 2026-12-13 Goldfish numbers are the deck's opportunity (rocks cast on
+  curve); Forge's numbers are opportunity minus execution. On phase 3's
+  Council deals, lands agree within 1 in 86–100% of deals; goldfish mana
+  and commander turn run about a turn ahead, because Forge casts its rocks
+  late (`docs/2026-12-13-goldfish-results.md`).
+
 ## Quirks
+
+- Forge casts mana rocks late: in phase 3, Council's Decanter of Endless
+  Water, Mind Stone and Arcane Signet went out about 4 turns after being
+  drawn. Its mana estimate (`turns.mana`) does count a rock once it's out,
+  but runs a little below the land count (non-land mana −0.19 at own turn
+  5).
+- Forge mulligans often: Council in 33 of 69 distinct phase 3 deals
+  (`deck_health` mulligan rate 0.51). The rubric doc's "keeps 7 almost
+  always" does not hold.
+- Scryfall oracle text says "This land enters tapped." (or the card's own
+  name, as on Minas Tirith), and gives a basic land's mana as reminder text
+  in parentheses. Goldfish's inference reads both forms.
 
 - `reduce` numbers (M1 Mac, phase 3's pod): 4.5 s and 5.8 MB per 100
   games (400 cards and about 47 `turns` and 36 `milestones` rows a game).

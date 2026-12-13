@@ -2,6 +2,9 @@
 # blocked is derived from blocked_by and waiting; never write it as a status.
 # group: keeps the build-phase number from docs/commander-deck-testing-plan.md
 # ("Build phases"). Each phase gets its own dated plan in plans/ before it starts.
+# The tasks that deliver this repo's outcome on the hub's now list.
+now:
+  groups: [phase-4, phase-5, phase-6]
 tasks:
   # ---------------------------------------------------------------- Ben's hands
   - id: decklists
@@ -120,6 +123,7 @@ tasks:
     plan: plans/2026-12-13-phase-4-workers.md
     branch: task/plan-reduce
     notes: |
+      2026-12-13 step 6 done (Ben said go; agy not used: nothing to build, and the step is live-system work agy may not touch): replay-forge-1/2/3 run concurrently from forge-1, each with --slots 4/<host>; `events diff` against the Mac's phase3 aa1.events.jsonl: 20/20 identical on every mini, none censored, checks pass, deck_health identical across the three. Wall 14.6 min for 20 games at 4 workers per host (~82 games/h, bench said 75). next: step 7 council-base (write experiments/council-base.yaml, stage --push, start detached in the evening) once Ben says go
       2026-12-13 homelab: forge-1/2/3 up (CT 117-119, 10.0.40.68-70, user forge; Temurin 17.0.21.1+2 + Forge 2.0.16 under /opt/deck-tuner; share at /srv/deck-tuner on all three, UNAS name `decktuner`; forge-1 `parallel --sshlogin 1/forge-2,1/forge-3` works; 8 threads per CT). Forge finds res/ from the working directory: run from a run dir it dies in Localizer (MissingResourceException en-US), so run-chunk.sh's "run dir as cwd" needs the harness to point Forge at /opt/deck-tuner/forge-2.0.16 (or cd there and pass absolute paths)
       2026-12-13 step 5 done (Ben said go): deployed 26b1d91 to /srv/deck-tuner/bin (Mac reaches forge-1 only by IP: forge@10.0.40.68 as DT_COORD / deploy HOST). Smoke (16 chunks of 1) via run.sh --detach on forge-1 (setsid; forge does not linger): all done, forge-1/2/3 in done/ (5/4/7 games), checks pass, and all 16 games hash-identical to the Mac's run3. Fixes found on the way: mkdir bin/ and runs/ before rsync; status.sh died under pipefail before the first result/log; reduce built SQLite over NFS (15 s for 16 games) -> now builds in local tmp and copies back (1.5 s). Step 6 runs replay-forge-1/2/3 (aa1 seeds 1-20, ef57c6f decks, 4 chunks of 5) are staged and pushed, not started. next: step 6 once Ben says go (run each from forge-1 with --slots 4/:, 4/forge-2, 4/forge-3; diff against ~/.local/share/deck-tuner/runs/phase3-2026-12-13/aa1.events.jsonl)
       2026-12-13 steps 1-4 done on task/plan-reduce (ddef58e, d8a63f0): tools/workers/{stage,run-chunk,run,status,reduce,deploy}.sh + checks.sql (generic, pass/fail per line), experiments/smoke.yaml; sim result lines gain end_ms and host (`sim --host`) so status.sh computes per-host and last-hour games/h from results alone. Verified on the Mac: chunks concat byte-equal to jobs; kill -9 mid-chunk resumes; truncated .gz goes to attempts/ and replays with identical hashes; run.sh --slots 4/: smoke 16 games, checks pass, second run is a no-op; deploy.sh local layout ok, dirty tree refused. Added for step 6: stage.sh --jobs/--name/--deck-rev; Mac replay of phase 3 aa1 through the scripts = 20/20 identical. --detach uses systemd-run only if `forge` lingers (forge-workers did not enable linger), else setsid nohup. homelab forge-workers is done (CTs 117-119 up, parallel/sqlite3 installed). next: step 5 (deploy.sh forge-1, stage smoke --push, run.sh on forge-1) once Ben says go

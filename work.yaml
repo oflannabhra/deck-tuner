@@ -18,17 +18,20 @@ tasks:
     title: "Export the Prosper, Tome-Bound deck (Moxfield text export) to decks/prosper-tome-bound.txt so its game plan (decks/gameplans/prosper-tome-bound.yaml) can name cards"
     status: done
     owner: ben
+    done: 2026-12-12
     notes: |
       2026-12-12 done: list in decks/prosper-tome-bound.txt (99 + commander), decks/forge/prosper-tome-bound.dck, game plan filled with card names. Forge flags Commune with Lava, Rakdos Charm, Throes of Chaos AI:RemoveDeck:All (audit before it joins a pod)
       2026-12-12 Ben gave Prosper's game plan; the draft uses role groups until the list lands. Not in the pod; a future gauntlet deck
 
   - id: animar-gameplan
     title: "Give Animar's game plan in a few sentences (how it wins, what it needs early, what beats it) so Claude can expand it into decks/gameplans/animar-soul-of-elements.yaml; until then Animar's deck.json has only land tags"
-    status: ready
+    status: done
     owner: ben
     notes: |
+      2026-12-12 done: Ben gave the plan in chat; Claude wrote decks/gameplans/animar-soul-of-elements.yaml (groups, roles, 8 milestones, weaknesses, pilot limits) and regenerated its deck.json. Forgotten Ancient and Tyranid Prime stay ungrouped
       2026-12-12 from phase 2: Animar is the one pod deck without a plan (docs/2026-12-12-preflight-results.md). After the file exists: `go run ./cmd/deck-tuner deck decks/animar-soul-of-elements.txt` regenerates its deck.json
 
+    done: 2026-12-12
   - id: review-roles
     title: "Review the roles: map in each decks/gameplans/*.yaml (table in docs/2026-12-12-preflight-results.md \"Role tags\"): Council tax_opponents as draw, early_defence untagged (add a defence role?), and add removal groups to Extus, Giada and Pantlaza (Swords, Path, Generous Gift) and a ramp group to Extus"
     status: ready
@@ -37,7 +40,6 @@ tasks:
       2026-12-12 needed before phase 5's role analysis, not before phase 3. Edit the plan, then `make preflight` (reruns deck on every list)
 
   # ---------------------------------------------------------------- build phases
-    done: 2026-12-12
   - id: prove-repeatability
     title: "Phase 1: install Forge 2.0.16+, run `sim -d a b c d -f Commander -n 1 -s 42 -c 600` twice and diff, then 50 seeds, on the Mac; exit: same seed gives the same log in >=99% of pairs, seconds per game and log size measured"
     status: done
@@ -81,10 +83,13 @@ tasks:
     done: 2026-12-12
   - id: sim-harness
     title: "Phase 3: `sim` Java harness: reseed inside the game thread before every game, library pinning plus post-setup reseed at GameEventGameStarted, deterministic turn limit alongside `-c 600`, event recorder with live Game snapshots (turn, mana, targets), JVM recycled every 50-100 games, pilot seam default off; exit: A-vs-A event hashes match on fresh JVMs and cross-position (game #1 vs #50), an A-vs-B pair is identical up to the turn the swapped card is seen, events within 30 KB/game uncompressed"
-    status: ready
+    status: doing
     group: phase-3
     blocked_by: [deck-preflight]
+    plan: plans/2026-12-12-phase-3.md
+    branch: task/sim-harness
     notes: |
+      2026-12-12 plan written (deck-tuner is not on the now list; Ben asked for it). Claude builds the Java harness (steps 1, 2, 4-7), agy builds `deck-tuner events` in a second worktree (step 3)
       2026-12-12 from phase 2: build Forge decks from deck.json slots with harness CardResolver (same lookup as preflight; .dck files are for stock Forge only); add `sim` to harness/ beside preflight (ForgeBoot already sets the assets dir and skips Sentry); the game plans name 16 event names the schema must cover or rename (docs/2026-12-12-preflight-results.md "What changes for later phases")
       2026-12-12 rubric adopted (docs/2026-12-12-rubric-and-role-balance-evaluation.md, Tier 2 "Events this needs"): the event schema must carry draw source, token created (source, type), sacrifice (cost or effect, card type), counter placed, discover, cast without paying mana, cast from exile, graveyard to hand/battlefield, non-combat life loss by source, combat damage incl. trample excess, life gained, cleanup discards, mana paid; turn snapshots add a commander-castable flag and hand counts by role; on an opponent targeting the commander, record the hand's protection count
       2026-12-12 from phase 1 (docs/2026-12-12-phase-1-results.md "Against the exit criteria"): set game.AI_TIMEOUT high (300 s worked) before match.startGame; mark a game censored on a game-clock stop or any AI deadline expiry (expiry can be silent: AiController catches AITimeoutTracker.Expired) and never read a winner from a clock-stopped game; skip forge.view.Main/Sentry, install GuiBase.setInterface(new GuiDesktop()) then FModel.initialize; keep nondeterministically ordered keyword text (protection colours) out of the event hash. tools/phase1/probe/SimProbe.java is the starting point

@@ -2,7 +2,20 @@
 
 ## What exists
 
-- **Phase 1 done on the Mac; no product code yet.** Throwaway tools in
+- **Phase 2 done: `deck` and `preflight`.** Go CLI `deck-tuner`
+  (`cmd/deck-tuner`, `internal/`; Go 1.27, stdlib plus `go.yaml.in/yaml/v3`)
+  with `deck` (Moxfield list -> `decks/json/<deck>.deck.json` and
+  `decks/forge/<deck>.dck`; `deck diff`; `--base` keeps slots) and `bulk
+  fetch`. Java harness `harness/` (plain `javac` against the Forge jar,
+  `make harness`, self-test `make harness-test`) with `preflight` ->
+  `decks/preflight/<deck>.preflight.json`. `make preflight` reruns both on
+  every list. Schemas: `docs/deck-json.md`, `docs/preflight-json.md`,
+  `docs/gameplan-schema.md`. Results: `docs/2026-12-12-preflight-results.md`.
+- **Scryfall card data** (not in git): `oracle_cards` bulk at
+  `~/.local/share/deck-tuner/scryfall/oracle-cards.jsonl.gz` (symlink to the
+  dated file, `index.json` beside it), 39,412 cards as of 2026-12-12.
+  Refresh with `deck-tuner bulk fetch`.
+- **Phase 1 done on the Mac.** Throwaway tools in
   `tools/phase1/` (`txt2dck.py`, `repeat.py`, `tally.py`, and the Java
   probe `probe/SimProbe.java`; see its README). Results:
   `docs/2026-12-12-phase-1-results.md`, `docs/2026-12-12-pilot-audit.md`.
@@ -17,8 +30,9 @@
   `pantlaza-sun-favored.txt` (Naya dinosaurs), `giada-font-of-hope.txt`
   (mono-white angels), `extus-oriq-overlord.txt` (Mardu aristocrats),
   `prosper-tome-bound.txt` (Rakdos exile and Treasures; not in the pod).
-  Forge copies in `decks/forge/*.dck` (from `tools/phase1/txt2dck.py`).
-  Game plans (draft, schema 0) in `decks/gameplans/`, one per deck.
+  Forge copies in `decks/forge/*.dck`, now written by `deck-tuner deck`
+  (byte-identical to phase 1's `txt2dck.py` output).
+  Game plans (schema 1) in `decks/gameplans/`, one per deck except Animar.
   - `docs/commander-deck-testing-plan.md`: the plan of record (engine
     choice, module architecture, pairing design, log reduction, analysis,
     LLM use, risks, build phases).
@@ -72,6 +86,16 @@
   (`docs/2026-12-12-rubric-and-role-balance-evaluation.md`).
 - 2026-12-12 Design docs live in `docs/`, not `plans/`, so per-phase plans
   can follow the plans/ lifecycle.
+- 2026-12-12 Role tags come from each game plan's `groups` (Ben), through a
+  `roles:` map from group to the fixed vocabulary (land, ramp, draw,
+  removal, wipe, counter, protection, threat, engine, utility_land). Only
+  `land` is inferred, from the type line. Groups stay deck-specific beside
+  the tags in `deck.json`.
+- 2026-12-12 A `deck.json` slot (1 to 99, list order) is a card's identity
+  for pairing; rebuild a changed list with `deck --base old.deck.json` so
+  surviving cards keep their slots. `deck.json` holds Scryfall names only;
+  the harness maps them to Forge cards (`CardResolver`: full name, faces
+  joined, each face), and phase 3 builds its decks from `deck.json`.
 
 ## Quirks
 
@@ -90,8 +114,17 @@
   `GuiBase.setInterface(new GuiDesktop())` before `FModel.initialize`.
 - Forge logs Animar's protection keywords in an order the seed does not
   fix (`Replacement Effect: Protection from white/black`).
-- Forge's AI keeps 7 almost always (Animar 77 of 80 games) and never casts
-  `AI:RemoveDeck:All` cards, plus some unflagged ones.
+- Forge's AI keeps 7 almost always (Animar 77 of 80 games). The
+  `AI:RemoveDeck:All` flag is weak evidence both ways: most flagged cards
+  are never cast, but Beast Within, Marauding Raptor, Tranquil Frillback
+  and Phyrexian Tower's ability were used, and unflagged cards (Peregrine
+  Drake, The One Ring) are never cast.
+- Driving Forge from any working directory: override
+  `GuiDesktop.getAssetsDir()` to the install path before `FModel.initialize`
+  (`harness/.../ForgeBoot.java`). Forge reports its version as
+  `2.0.16-SNAPSHOT-11.11`.
+- Scryfall's bulk-data index offers only `jsonl_download_uri` (gzipped JSON
+  lines), no JSON-array `download_uri` (checked 2026-12-12).
 - Forge sorts a deck by card before shuffling, so a swap shifts other
   cards' library slots; the harness must pin library order at the
   game-started event.

@@ -22,6 +22,20 @@ tasks:
       2026-12-12 done: list in decks/prosper-tome-bound.txt (99 + commander), decks/forge/prosper-tome-bound.dck, game plan filled with card names. Forge flags Commune with Lava, Rakdos Charm, Throes of Chaos AI:RemoveDeck:All (audit before it joins a pod)
       2026-12-12 Ben gave Prosper's game plan; the draft uses role groups until the list lands. Not in the pod; a future gauntlet deck
 
+  - id: animar-gameplan
+    title: "Give Animar's game plan in a few sentences (how it wins, what it needs early, what beats it) so Claude can expand it into decks/gameplans/animar-soul-of-elements.yaml; until then Animar's deck.json has only land tags"
+    status: ready
+    owner: ben
+    notes: |
+      2026-12-12 from phase 2: Animar is the one pod deck without a plan (docs/2026-12-12-preflight-results.md). After the file exists: `go run ./cmd/deck-tuner deck decks/animar-soul-of-elements.txt` regenerates its deck.json
+
+  - id: review-roles
+    title: "Review the roles: map in each decks/gameplans/*.yaml (table in docs/2026-12-12-preflight-results.md \"Role tags\"): Council tax_opponents as draw, early_defence untagged (add a defence role?), and add removal groups to Extus, Giada and Pantlaza (Swords, Path, Generous Gift) and a ramp group to Extus"
+    status: ready
+    owner: ben
+    notes: |
+      2026-12-12 needed before phase 5's role analysis, not before phase 3. Edit the plan, then `make preflight` (reruns deck on every list)
+
   # ---------------------------------------------------------------- build phases
     done: 2026-12-12
   - id: prove-repeatability
@@ -53,23 +67,25 @@ tasks:
     done: 2026-12-12
   - id: deck-preflight
     title: "Phase 2: `deck` (list -> deck.json with Scryfall IDs, slot, role tag; Forge .dck; MDFCs, split cards, partners, basics) and `preflight` in the Java harness (Forge's loader: unresolved names, AI:RemoveDeck:All cards); exit: every test and gauntlet deck passes preflight or has a known problem-card list"
-    status: doing
+    status: done
     group: phase-2
     blocked_by: [prove-repeatability, pilot-audit]
-    plan: plans/2026-12-12-phase-2.md
-    branch: task/deck-preflight
+    plan: plans/done/2026-12-12-phase-2.md
     notes: |
+      2026-12-12 done, squashed to main 36ee5ae. agy (conversation 57c2fe1e-84e5-4985-b6fd-17f6641b5752) built the Go side: deck-tuner deck/bulk, deck.json schema 1, .dck writer, game-plan schema 1 and the roles: maps; reviewed, fixed bulk-index date guard and plan headers. Claude built harness preflight. Exit (`make preflight`): all six decks resolve, conform, .dck byte-identical to phase 1; flagged-card lists in docs/2026-12-12-preflight-results.md
       2026-12-12 harness preflight built and self-tested on branch task/deck-preflight-harness (worktree deck-tuner.wt/deck-preflight-harness, commit dcceaf8): resolves MDFC/split/room/basics, flags Viscera Seer, catches misspellings and .dck mismatches. agy running steps 1-7 in deck-tuner.wt/deck-preflight; next: review agy's diff, merge the harness branch in, exit run (step 10)
       2026-12-12 plan written. Ben: role tags come from the game plans' groups (schema 1 adds a roles: map to the fixed vocabulary). agy builds the Go side (steps 1-7), Claude the Java preflight (8-9)
       2026-12-12 rubric adopted (docs/2026-12-12-rubric-and-role-balance-evaluation.md): fix a multi-tag role vocabulary (land, ramp, draw, removal, wipe, counter, protection, threat, engine, utility land); fix the game-plan schema from the drafts in decks/gameplans/*.yaml (schema_version 0, check vocabulary in the doc's Tier 2) and validate each plan's card names against deck.json
       2026-12-12 from the pilot audit: AI:RemoveDeck:All predicted only 7 of 15 never-cast cards (Peregrine Drake, The One Ring are unflagged). preflight reports the flag; "drawn but never cast" needs phase 3 draw events and belongs in phase 5's report as untestable cards
       2026-12-12 `odds` moved to phase 6 (design: "Build phases")
+    done: 2026-12-12
   - id: sim-harness
     title: "Phase 3: `sim` Java harness: reseed inside the game thread before every game, library pinning plus post-setup reseed at GameEventGameStarted, deterministic turn limit alongside `-c 600`, event recorder with live Game snapshots (turn, mana, targets), JVM recycled every 50-100 games, pilot seam default off; exit: A-vs-A event hashes match on fresh JVMs and cross-position (game #1 vs #50), an A-vs-B pair is identical up to the turn the swapped card is seen, events within 30 KB/game uncompressed"
     status: ready
     group: phase-3
     blocked_by: [deck-preflight]
     notes: |
+      2026-12-12 from phase 2: build Forge decks from deck.json slots with harness CardResolver (same lookup as preflight; .dck files are for stock Forge only); add `sim` to harness/ beside preflight (ForgeBoot already sets the assets dir and skips Sentry); the game plans name 16 event names the schema must cover or rename (docs/2026-12-12-preflight-results.md "What changes for later phases")
       2026-12-12 rubric adopted (docs/2026-12-12-rubric-and-role-balance-evaluation.md, Tier 2 "Events this needs"): the event schema must carry draw source, token created (source, type), sacrifice (cost or effect, card type), counter placed, discover, cast without paying mana, cast from exile, graveyard to hand/battlefield, non-combat life loss by source, combat damage incl. trample excess, life gained, cleanup discards, mana paid; turn snapshots add a commander-castable flag and hand counts by role; on an opponent targeting the commander, record the hand's protection count
       2026-12-12 from phase 1 (docs/2026-12-12-phase-1-results.md "Against the exit criteria"): set game.AI_TIMEOUT high (300 s worked) before match.startGame; mark a game censored on a game-clock stop or any AI deadline expiry (expiry can be silent: AiController catches AITimeoutTracker.Expired) and never read a winner from a clock-stopped game; skip forge.view.Main/Sentry, install GuiBase.setInterface(new GuiDesktop()) then FModel.initialize; keep nondeterministically ordered keyword text (protection colours) out of the event hash. tools/phase1/probe/SimProbe.java is the starting point
   - id: plan-reduce

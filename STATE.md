@@ -101,9 +101,16 @@
   can follow the plans/ lifecycle.
 - 2026-12-12 Role tags come from each game plan's `groups` (Ben), through a
   `roles:` map from group to the fixed vocabulary (land, ramp, draw,
-  removal, wipe, counter, protection, threat, engine, utility_land). Only
-  `land` is inferred, from the type line. Groups stay deck-specific beside
-  the tags in `deck.json`.
+  removal, wipe, counter, protection, defence, threat, engine,
+  utility_land). Only `land` is inferred, from the type line. Groups stay
+  deck-specific beside the tags in `deck.json`.
+- 2026-12-13 Ben reviewed the role maps: `defence` added to the vocabulary
+  (pillowfort, attack taxes, fogs, blockers kept back; schema version
+  unchanged, the change only adds a tag), Council `tax_opponents` is draw + engine and
+  both defence groups are `defence`; removal groups added to Extus, Giada
+  and Pantlaza, plus ramp and card_draw groups to Extus and own_wipes groups to
+  Council and Pantlaza. Ungrouped cards left now are deliberate: tutors,
+  stax and odd engines (`deck-tuner deck decks/<x>.txt` lists them).
 - 2026-12-13 Event size budget is 100 KB per game uncompressed, 15 KB
   gzipped (Ben; the design's 30 KB was set before measurement, phase 3
   measured a 58 KB median, ~8 KB gzipped).

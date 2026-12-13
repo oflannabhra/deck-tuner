@@ -34,12 +34,13 @@ tasks:
     done: 2026-12-12
   - id: review-roles
     title: "Review the roles: map in each decks/gameplans/*.yaml (table in docs/2026-12-12-preflight-results.md \"Role tags\"): Council tax_opponents as draw, early_defence untagged (add a defence role?), and add removal groups to Extus, Giada and Pantlaza (Swords, Path, Generous Gift) and a ramp group to Extus"
-    status: ready
+    status: done
     owner: ben
     notes: |
       2026-12-12 needed before phase 5's role analysis, not before phase 3. Edit the plan, then `make preflight` (reruns deck on every list)
 
   # ---------------------------------------------------------------- build phases
+    done: 2026-12-13
   - id: prove-repeatability
     title: "Phase 1: install Forge 2.0.16+, run `sim -d a b c d -f Commander -n 1 -s 42 -c 600` twice and diff, then 50 seeds, on the Mac; exit: same seed gives the same log in >=99% of pairs, seconds per game and log size measured"
     status: done

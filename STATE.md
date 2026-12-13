@@ -17,6 +17,8 @@
   `pantlaza-sun-favored.txt` (Naya dinosaurs), `giada-font-of-hope.txt`
   (mono-white angels), `extus-oriq-overlord.txt` (Mardu aristocrats).
   Forge copies in `decks/forge/*.dck` (from `tools/phase1/txt2dck.py`).
+  Game plans (draft, schema 0) in `decks/gameplans/`, including
+  `prosper-tome-bound` (no list yet).
   - `docs/commander-deck-testing-plan.md`: the plan of record (engine
     choice, module architecture, pairing design, log reduction, analysis,
     LLM use, risks, build phases).
@@ -62,6 +64,12 @@
 - 2026-12-12 Pilot audit: all four pod decks are pilotable, no swap; the
   cards Forge never casts are listed per deck in the audit and cannot be
   judged by the tool.
+- 2026-12-12 Each deck is also scored against a rubric (basics, its own game
+  plan in `decks/gameplans/<deck>.yaml`, how games end), split into
+  opportunity (the deck) and execution (the pilot). It is diagnosis beside
+  the paired win/place verdict, never a composite score. Role balance is
+  diagnosed by dose-response and confirmed by package tests
+  (`docs/2026-12-12-rubric-and-role-balance-evaluation.md`).
 - 2026-12-12 Design docs live in `docs/`, not `plans/`, so per-phase plans
   can follow the plans/ lifecycle.
 

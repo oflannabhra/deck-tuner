@@ -14,6 +14,13 @@ tasks:
       2026-12-12 done: test deck the-council-of-four.txt plus three opponents (animar-soul-of-elements, pantlaza-sun-favored, giada-font-of-hope), each checked at 99 + commander. More opponents or precons can be added to decks/ any time
       2026-12-12 phase 1's pilot audit needs one test deck and three gauntlet opponents; phase 2's exit is "all test and gauntlet decks pass preflight". The gauntlet is 3 to 5 fixed pods built from your other decks and comparable (AI-friendly) precons (design: "Seats and opponents")
 
+  - id: prosper-decklist
+    title: "Export the Prosper, Tome-Bound deck (Moxfield text export) to decks/prosper-tome-bound.txt so its game plan (decks/gameplans/prosper-tome-bound.yaml) can name cards"
+    status: ready
+    owner: ben
+    notes: |
+      2026-12-12 Ben gave Prosper's game plan; the draft uses role groups until the list lands. Not in the pod; a future gauntlet deck
+
   # ---------------------------------------------------------------- build phases
   - id: prove-repeatability
     title: "Phase 1: install Forge 2.0.16+, run `sim -d a b c d -f Commander -n 1 -s 42 -c 600` twice and diff, then 50 seeds, on the Mac; exit: same seed gives the same log in >=99% of pairs, seconds per game and log size measured"
@@ -48,6 +55,7 @@ tasks:
     group: phase-2
     blocked_by: [prove-repeatability, pilot-audit]
     notes: |
+      2026-12-12 rubric adopted (docs/2026-12-12-rubric-and-role-balance-evaluation.md): fix a multi-tag role vocabulary (land, ramp, draw, removal, wipe, counter, protection, threat, engine, utility land); fix the game-plan schema from the drafts in decks/gameplans/*.yaml (schema_version 0, check vocabulary in the doc's Tier 2) and validate each plan's card names against deck.json
       2026-12-12 from the pilot audit: AI:RemoveDeck:All predicted only 7 of 15 never-cast cards (Peregrine Drake, The One Ring are unflagged). preflight reports the flag; "drawn but never cast" needs phase 3 draw events and belongs in phase 5's report as untestable cards
       2026-12-12 `odds` moved to phase 6 (design: "Build phases")
   - id: sim-harness
@@ -56,6 +64,7 @@ tasks:
     group: phase-3
     blocked_by: [deck-preflight]
     notes: |
+      2026-12-12 rubric adopted (docs/2026-12-12-rubric-and-role-balance-evaluation.md, Tier 2 "Events this needs"): the event schema must carry draw source, token created (source, type), sacrifice (cost or effect, card type), counter placed, discover, cast without paying mana, cast from exile, graveyard to hand/battlefield, non-combat life loss by source, combat damage incl. trample excess, life gained, cleanup discards, mana paid; turn snapshots add a commander-castable flag and hand counts by role; on an opponent targeting the commander, record the hand's protection count
       2026-12-12 from phase 1 (docs/2026-12-12-phase-1-results.md "Against the exit criteria"): set game.AI_TIMEOUT high (300 s worked) before match.startGame; mark a game censored on a game-clock stop or any AI deadline expiry (expiry can be silent: AiController catches AITimeoutTracker.Expired) and never read a winner from a clock-stopped game; skip forge.view.Main/Sentry, install GuiBase.setInterface(new GuiDesktop()) then FModel.initialize; keep nondeterministically ordered keyword text (protection colours) out of the event hash. tools/phase1/probe/SimProbe.java is the starting point
   - id: plan-reduce
     title: "Phase 4: `plan` (experiment.yaml -> jobs.jsonl, reusing stored Arm A baseline seeds for package runs), workers on the three minis, sharded events (events/<exp>/<shard>.jsonl.gz), `reduce` (events -> results.sqlite games/game_cards/turns); exit: a 5,000-game baseline for one deck completes overnight and its deck-health numbers look like the deck"
@@ -64,6 +73,7 @@ tasks:
     blocked_by: [sim-harness]
     waiting: "homelab-bench in the homelab repo: cross-node mismatch rate and safe workers per mini"
     notes: |
+      2026-12-12 rubric adopted (docs/2026-12-12-rubric-and-role-balance-evaluation.md): `turns` gains the new snapshot columns; add a `milestones` table (game, deck, milestone id, turn reached or null) evaluated from decks/gameplans/
       2026-12-12 homelab-bench moved to the homelab repo; blocked_by became `waiting:`, drop it when that task closes
       2026-12-12 where the workers run: docs/2026-12-12-hosting-evaluation.md recommends pinned worker LXCs on the homelab (an `area: cluster` task in homelab), with GCP T2D Spot as burst only if phase 1 measures >60 s/game or load-induced mismatches. Decide from phase 1's numbers.
   - id: stats-digest
@@ -72,6 +82,7 @@ tasks:
     group: phase-5
     blocked_by: [plan-reduce]
     notes: |
+      2026-12-12 rubric adopted (docs/2026-12-12-rubric-and-role-balance-evaluation.md): report.json gains `rubric` (per item: baseline rate, association with place in games reaching turn N, opportunity-vs-execution gap, paired change per arm; never a composite score; verdict stays paired win/place) and `roles` (dose-response of win/place on role cards in hand by own turn 6, stranding by role, execution gap per role); extra known-answer test: eight ramp -> blanks moves commander turn and mana on turn 6 within 500 games
       2026-12-12 open question for the phase plan: `stats` in Go or in Python (uv + scipy) to avoid hand-rolling exact McNemar, tied Wilcoxon, permutation tests and EB shrinkage (design: "Languages")
   - id: narrate-suggest
     title: "Phase 6: `narrate` (the one LLM call, plus the automated digest-based pilot audit per deck), `suggest` (EDHREC, DeckCheck, Commander Spellbook adapters, each optional) and `odds` (exact draw odds); exit: a report reads correctly for a swap whose answer Ben already knows"
@@ -79,6 +90,7 @@ tasks:
     group: phase-6
     blocked_by: [stats-digest]
     notes: |
+      2026-12-12 rubric adopted (docs/2026-12-12-rubric-and-role-balance-evaluation.md): narrate explains rubric movement and names pilot-limited plan items (e.g. Council's steal finish: Reins of Power, Comeuppance, Misleading Signpost never cast); suggest takes the role diagnosis (under-filled role -> candidates, bottom of that role's card table -> cuts)
       2026-12-12 DeckCheck's terms allow read-only use of your own public decks; ask them for a key before doing more (design: "Limits on using DeckCheck's API")
 
   # ---------------------------------------------------------------- ideas

@@ -124,6 +124,43 @@ Ben writes these; ten lines a deck. An LLM draft from the list is possible,
 but it would be a second model call outside `narrate`, which the plan
 rules out, so it stays a one-time offline aid at most.
 
+**Adopted 2026-12-12.** Ben wrote a plan per deck. The expanded drafts are
+in `decks/gameplans/<deck>.yaml`: Council, Extus, Pantlaza, Giada, and
+Prosper (role groups only until its list is in `decks/`). Each file holds
+Ben's summary plus notes added in review, named card groups (every name
+checked against the deck's list), milestones, win routes, weaknesses with
+the signal that measures each, and the cards from the pilot audit that
+Forge never casts. The format is draft `schema_version: 0`. Phase 2 fixes
+it.
+
+Check vocabulary used by the drafts (phase 2 may rename it, but must cover it):
+
+| Check | Meaning |
+| --- | --- |
+| `cast: X`, with `by_turn`, `when`, `with` | First cast of a card or group (`commander`, `front`, `back` for faces) by own turn N, or under a condition such as `opponents_left_at_most: 2` |
+| `on_battlefield: X`, `count`, `by_turn` | At least `count` cards of a group or type on the battlefield by own turn N |
+| `together: [A, B]`, `by_turn` | A card from each group on the battlefield at the same time |
+| `survives: X`, `rounds` | Still on the battlefield N rounds after it arrived |
+| `rate: event`, `per: round` or `game`, with `while`, `from_turn`, `split_by`, `sources` | Event count per round survived, optionally only while a condition holds |
+| `creatures_on_battlefield`, `counters_on_battlefield`, `recovery_rounds` | Board snapshots at turn boundaries; rounds to rebuild after losing N creatures at once |
+
+Events this needs from phase 3, by source card where noted: draw (with
+source), token created (source, type), sacrifice (as cost or effect,
+card type), counter placed, discover, cast without paying mana, cast from
+exile, graveyard to hand or battlefield, non-combat life loss to opponents
+(source), combat damage (source, trample excess over blockers), life
+gained, discard at cleanup, mana paid per cast.
+
+**Finding from the Council draft.** The Council's stated finish is
+winning in one moment by stealing or turning creatures. Of its seven
+moment cards, three are never cast by Forge: Reins of Power, Comeuppance
+and Misleading Signpost. Psychosis Crawler, the draw-drain card, is never
+cast either. Simulated Council wins will come through tokens and creatures
+grown by card draw, not the intended route. Tier 3 will show this, and
+until then the intended finish counts as pilot-limited. Replacing the dead
+cards with steal effects Forge does cast would make the plan testable.
+That is a deck-building call.
+
 ### Tier 3: how the game ended
 
 The win and loss route, classed from damage and life events: combat,
@@ -199,18 +236,15 @@ turn, mana spent and nonland discards. Decide on place.
 
 | Phase | Change |
 | --- | --- |
-| 2 `deck` | Fixed multi-tag role vocabulary (land, ramp, draw, removal, wipe, counter, protection, threat, engine, utility land). Optional `gameplan.yaml` per deck, schema-versioned, Forge-agnostic. Ben writes the four pod decks' files. |
+| 2 `deck` | Fixed multi-tag role vocabulary (land, ramp, draw, removal, wipe, counter, protection, threat, engine, utility land). Fix the game-plan schema from the `decks/gameplans/*.yaml` drafts (schema-versioned, Forge-agnostic) and check each plan's card names against its `deck.json`. |
 | 3 `sim` events | Make sure the schema carries: counters placed (by card), tokens created, sacrifices, ability resolutions by source card, commander-zone moves and tax, a castable-commander flag and a hand-by-role count at each turn snapshot, and the target's controller plus a hand-role count when an opponent targets the commander. |
 | 4 `reduce` | `turns` gains the new snapshot columns. A `milestones` table: game, deck, milestone, turn reached or null. |
 | 5 `stats` | `report.json` gains `rubric` (per item: baseline rate, association with place, execution gap, paired change per arm) and `roles` (dose-response, stranding, execution gap per role). Known-answer test: an eight-ramp-to-blanks package moves commander turn and mana on turn 6 within 500 games. |
 | 6 | `narrate` explains rubric movement and pilot-limited items. `suggest` takes the role diagnosis as input. |
 
-Decisions for Ben:
+Decided 2026-12-12 (Ben):
 
-1. Rubric as diagnosis beside the paired verdict, never a composite score
-   (recommended), or something else.
-2. Ben hand-writes `gameplan.yaml` for the four pod decks (recommended), or
-   leaves tier 2 out and keeps only the automatic tiers 1 and 3.
-3. Fold these as notes into `deck-preflight`, `sim-harness`, `plan-reduce`
-   and `stats-digest` (recommended; the phase 3 event list is the urgent
-   one), or open one new task.
+1. Rubric as diagnosis beside the paired verdict, never a composite score.
+2. Ben gives a basic plan per deck and Claude expands it into
+   `decks/gameplans/` (done for five decks).
+3. Changes go as notes on the existing phase tasks.

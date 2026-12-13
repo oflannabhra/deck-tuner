@@ -1,0 +1,56 @@
+# Game plan: Prosper, Tome-Bound. Draft format (schema_version 0); see
+# the-council-of-four.yaml for the pointer to the check vocabulary.
+# No decklist in decks/ yet (task prosper-decklist): groups are roles, not
+# card names, until it lands.
+schema_version: 0
+deck: prosper-tome-bound
+commander: Prosper, Tome-Bound   # 2BR 1/4 deathtouch. Your end step: exile the top card of your library, playable until the end of your next turn. Whenever you play a card from exile, create a Treasure.
+
+summary: |
+  A value engine that exiles cards from its own library or opponents' and
+  plays them from exile, producing mana (Treasures) and card advantage.
+  Prosper must be on the battlefield for the full engine. It wins by
+  sacrificing artifacts (Treasures) to ping or drain players, by a big
+  drain spell such as Cut // Ribbons, or by an overwhelming board.
+
+  Added in review: Prosper is a 1/4 deathtouch, a good early blocker, and
+  every card played from exile pays for itself with a Treasure. So Treasures
+  created measures both the engine and the fuel for the artifact-sacrifice
+  finish.
+
+groups:   # fill with card names from the list
+  ramp: []
+  exile_play: []        # cards that exile from any library and let you play them
+  treasure_payoffs: []  # sacrificing an artifact pings or drains
+  finishers: []         # Cut // Ribbons and similar X drains
+  protect_commander: []
+
+milestones:
+  - id: commander-early
+    what: Prosper cast by own turn 4
+    check: {cast: commander, by_turn: 4}
+  - id: exile-engine
+    what: cards played from exile per round, with Prosper out and without
+    check: {rate: cast_from_exile, per: round, split_by: commander_on_battlefield}
+  - id: treasure-flow
+    what: Treasures created and artifacts sacrificed per round
+    check: {rate: [token_created_treasure, sacrifice_artifact], per: round}
+  - id: commander-stays
+    what: Prosper's rounds on the battlefield, and rounds to recast after removal
+    check: {survives: commander, rounds: 2}
+  - id: finish
+    what: a finisher cast with two or fewer opponents left, and the drain it dealt
+    check: {cast: finishers, when: {opponents_left_at_most: 2}}
+
+win_routes:
+  intended: [drain_artifact_sacrifice, drain_spell]
+  fallback: [combat]
+
+weaknesses:
+  - id: commander-dependence
+    signal: cards played from exile per round without Prosper against with it; win rate in games where Prosper is removed twice or more
+  - id: big-turn-interaction
+    signal: finisher or big spell countered or answered; opponent instants cast during our turn
+
+pilot_limits:
+  never_cast: []   # unknown until Prosper is converted and audited

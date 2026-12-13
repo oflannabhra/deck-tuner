@@ -1,0 +1,66 @@
+# Game plan: Giada, Font of Hope. Draft format (schema_version 0); see
+# the-council-of-four.yaml for the pointer to the check vocabulary.
+# Not in the current pod (STATE.md); not yet audited under Forge.
+schema_version: 0
+deck: giada-font-of-hope
+commander: Giada, Font of Hope   # 1W 2/2 flying vigilance. Other Angels enter with a +1/+1 counter per Angel you already control; taps for W for Angel spells.
+
+summary: |
+  Big flying Angels win through combat in the air, backed by lifegain and
+  +1/+1 counter synergies.
+
+  Added in review: Giada is a two-drop that ramps Angels, so the
+  commander-early bar is turn 2 or 3, not turn 5. The list has a one-sided
+  wipe: Damning Verdict destroys creatures with no counters, and Giada's
+  Angels have counters. It also has some recursion (Ascend from Avernus,
+  Emeria Shepherd, Bruna, the Fading Light), so "no recursion" means "not
+  much" here.
+
+variants: |
+  Ben runs this list with either Giada or Lyra Dawnbringer as commander.
+  Lyra is in the 99 here. A Lyra-commander build is its own decklist file
+  with its own game plan; the two are different decks to the tool.
+
+groups:
+  ramp: [Sol Ring, Arcane Signet, Archaeomancer's Map, Land Tax, Weathered Wayfarer, Throne of Eldraine,
+         Heraldic Banner, Sword of the Animist]
+  cost_reducers: [Starnheim Aspirant, Herald of War, Urza's Incubator, Herald's Horn, Oketra's Monument, Pearl Medallion]
+  lifegain_payoffs: [Archangel of Thune, Angel of Vitality, Resplendent Angel, Valkyrie Harbinger, Angelic Accord,
+                     The Book of Exalted Deeds, Speaker of the Heavens, Cosmos Elixir, Luminarch Ascension]
+  lifegain_sources: [Bishop of Wings, Righteous Valkyrie, Lyra Dawnbringer, "Gisela, the Broken Blade", Shattered Angel, Shadowspear]
+  card_draw: [Cosmos Elixir, Firemane Commando, Battle Angels of Tyr, Court of Grace, Vanquisher's Banner, Tome of Legends, Angel of Destiny]
+  wipe_protection: [Flawless Maneuver, Akroma's Will, And They Shall Know No Fear, Brave the Elements, "Avacyn, Angel of Hope"]
+  recursion: [Ascend from Avernus, Emeria Shepherd, "Bruna, the Fading Light"]
+  own_wipes: [Damning Verdict, Sunblast Angel, Ondu Inversion]
+
+milestones:
+  - id: commander-early
+    what: Giada cast by own turn 3
+    check: {cast: commander, by_turn: 3}
+  - id: angel-count
+    what: three Angels on the battlefield
+    check: {on_battlefield: {type: Angel}, count: 3, by_turn: 6}
+  - id: counters
+    what: +1/+1 counters on own creatures by own turn 6
+    check: {counters_on_battlefield: p1p1, by_turn: 6}
+  - id: lifegain
+    what: life gained per round, and lifegain payoffs triggered
+    check: {rate: life_gained, per: round}
+  - id: air-pressure
+    what: combat damage from flyers per round from own turn 4
+    check: {rate: combat_damage_dealt, per: round, from_turn: 4, sources: {keyword: Flying}}
+
+win_routes:
+  intended: [combat_flying]
+  fallback: [combat]
+
+weaknesses:
+  - id: out-of-gas
+    signal: hand empty at the start of own turn by turn 7; cards drawn per round after turn 6
+  - id: wipes
+    signal: creatures lost to one wipe; rounds until three Angels again
+  - id: little-recursion
+    signal: creature cards returned per game after a wipe
+
+pilot_limits:
+  never_cast: []   # unknown until Giada is audited

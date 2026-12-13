@@ -1,0 +1,86 @@
+# Game plan: Extus, Oriq Overlord. Draft format (schema_version 0); see
+# the-council-of-four.yaml for the pointer to the check vocabulary.
+schema_version: 0
+deck: extus-oriq-overlord
+commander: Extus, Oriq Overlord   # front 1WBB 2/4 double strike; back Awaken the Blood Avatar
+faces:
+  front: Extus, Oriq Overlord     # Magecraft: casting or copying an instant or sorcery returns a nonlegendary creature card from your graveyard to hand
+  back: Awaken the Blood Avatar   # 6BR sorcery, costs 2 less per creature you sacrifice to it; each opponent sacrifices a creature; 3/6 haste Avatar that deals 3 to each opponent when it attacks
+
+summary: |
+  Get the aristocrats engine online (a sacrifice outlet plus death
+  payoffs), then use the sacrifices to cast the back face, Awaken the Blood
+  Avatar, and drain opponents out. In the mid-game, build value from
+  sacrifice effects while keeping plenty of chump blockers so combat
+  doesn't kill you.
+
+  Added in review: the front face is part of the engine too. Its Magecraft
+  trigger returns a creature card from the graveyard to hand whenever you
+  cast an instant or sorcery, and the deck runs many sacrifice-as-cost
+  spells (Village Rites, Deadly Dispute, Eviscerator's Insight, Plumb the
+  Forbidden), so the front face keeps the fodder coming. Every cast from
+  the command zone adds 2 to the cost (commander tax), so each later Awaken
+  needs one more sacrifice to cost the same.
+
+groups:
+  free_outlets: [Carrion Feeder, Woe Strider, "Yawgmoth, Thran Physician", "Yahenni, Undying Partisan",
+                 Viscera Seer, Goblin Bombardment, Phyrexian Tower]
+  spell_outlets: [Village Rites, Deadly Dispute, Eviscerator's Insight, Plumb the Forbidden, Victimize]
+  drain_payoffs: [Blood Artist, Zulaport Cutthroat, Cruel Celebrant, Bastion of Remembrance, Funeral Room,
+                  Marionette Apprentice, Mirkwood Bats, Mayhem Devil, The Meathook Massacre, "Elas il-Kor, Sadistic Pilgrim",
+                  "Sephiroth, Fabled SOLDIER"]
+  draw_payoffs: [Morbid Opportunist, Grim Haruspex, Skullclamp, Body Count, Black Market Connections]
+  doublers: [Teysa Karlov, "Drivnod, Carnage Dominus"]
+  fodder: [Doomed Traveler, Garrison Cat, Hunted Witness, Grim Initiate, Pawn of Ulamog, Ophiomancer, Blight Mound,
+           "Anax, Hardened in the Forge", Nine-Lives Familiar, Woe Strider, Tombstone Stairwell, Voice of Victory,
+           Call the Coppercoats, "Elenda, the Dusk Rose", "Kambal, Profiteering Mayor"]
+  recursion: [Reanimate, Unearth, Victimize, Agadeem's Awakening, Nine-Lives Familiar, Hourglass of the Lost]
+  own_wipes: [Blasphemous Act, Toxic Deluge, The Meathook Massacre]
+
+milestones:
+  - id: commander-front
+    what: Extus (front) cast by own turn 4
+    check: {cast: front, by_turn: 4}
+    opportunity: 4 mana including W and BB by own turn 4
+  - id: engine-online
+    what: a free outlet and a drain payoff on the battlefield together
+    check: {together: [free_outlets, drain_payoffs], by_turn: 5}
+  - id: engine-used
+    what: sacrifices per round while the engine is online
+    check: {rate: sacrifice, per: round, while: engine-online}
+  - id: fodder-supply
+    what: three or more creatures on the battlefield (chump blockers and Avatar fuel)
+    check: {creatures_on_battlefield: 3, by_turn: 6}
+  - id: recursion
+    what: creatures returned from the graveyard per game (Magecraft and recursion spells)
+    check: {rate: graveyard_to_hand_or_battlefield, per: game, cards: creature}
+  - id: avatar
+    what: Awaken the Blood Avatar cast with two or more creatures sacrificed to it
+    check: {cast: back, with: {sacrificed_as_cost_at_least: 2}}
+    also: {mana_paid: back, count: casts_per_game}
+  - id: drain-output
+    what: non-combat life loss dealt to opponents per round
+    check: {rate: drain_dealt, per: round}
+
+win_routes:
+  intended: [drain, avatar_attack_trigger]
+  fallback: [combat]
+
+weaknesses:
+  - id: trample-voltron
+    signal: share of life lost to combat from one creature in a turn, and to trample damage over chump blockers
+  - id: fodder-runs-out
+    signal: creatures on battlefield when Awaken is cast; Awaken held in the command zone with too little fodder to cast it
+  - id: wipes
+    signal: engine pieces lost to one wipe; rounds until engine-online again
+  - id: engine-never-online
+    signal: engine-online not reached by own turn 7
+
+pilot_limits:
+  never_cast: [Viscera Seer, Goblin Bombardment, Toxic Deluge, Call the Coppercoats, Agadeem's Awakening, Seize the Spotlight]
+  note: |
+    Forge never casts the two best free outlets (Viscera Seer, Goblin
+    Bombardment). The engine runs through Carrion Feeder, Woe Strider,
+    Yawgmoth, Yahenni and Phyrexian Tower (the audit counted 43 Tower
+    sacrifices in 50 games). The gap between engine-online and engine-used
+    measures whether Forge sacrifices for value or only to pay costs.

@@ -1,0 +1,96 @@
+# Game plan: The Council of Four. Draft format (schema_version 0); phase 2
+# fixes the schema. Check vocabulary: docs/2026-12-12-rubric-and-role-balance-evaluation.md
+# ("Tier 2"). Card names are exactly as in decks/the-council-of-four.txt.
+schema_version: 0
+deck: the-council-of-four
+commander: The Council of Four   # 3WU, 0/8. You draw when a player draws their 2nd card on their turn; a 2/2 Knight when a player casts their 2nd spell on their turn.
+
+summary: |
+  Ramp into the Council early while laying defensive groundwork: small
+  creatures that hold off early damage, or pieces like Propaganda that tax
+  or deter attacks. With the Council out, play group hug: give opponents
+  extra cards and spells, and take the value through the Council's
+  triggers. Behind the defences, draw as many cards as possible and reach
+  the end game against one remaining player. Then win in a single moment:
+  steal creatures or turn a player's creatures against them.
+
+  Added in review: the Council is a 0/8, a good blocker in its own right,
+  and the only thing that survives Fell the Mighty when it targets the
+  Council (destroy all creatures with power greater than 0). Group-draw
+  pieces (Howling Mine, Kami of the Crescent Moon) give every opponent a
+  second draw on their own turn, so with the Council out they mean a card
+  for you on every opponent's turn: those two together are the engine.
+
+groups:
+  ramp: [Sol Ring, Arcane Signet, Azorius Signet, Talisman of Progress, Mind Stone, Thought Vessel,
+         Decanter of Endless Water, Navigation Orb, Archaeomancer's Map, Gleaming Splendor, Azorius Chancery]
+  early_defence: [Propaganda, Dissipation Field, "Gwafa Hazid, Profiteer", Flumph, "Kwain, Itinerant Meddler",
+                  Welcoming Vampire, The Second Doctor, Court of Grace, "Mangara, the Diplomat"]
+  late_defence: [Archetype of Imagination, Promise of Loyalty, Fell the Mighty, Trouble in Pairs]
+  protect_commander: [Your Temple Is Under Attack, March of Swirling Mist, The One Ring,
+                      Arcane Denial, Dream Fracture, Remand, Long River's Pull, See Double]
+  group_draw: [Howling Mine, Kami of the Crescent Moon, "Kwain, Itinerant Meddler", Words of Wisdom,
+               Loran of the Third Path, Flumph, Gleaming Splendor, The Second Doctor, Your Temple Is Under Attack]
+  tax_opponents: ["Mangara, the Diplomat", Trouble in Pairs, Gleaming Splendor, "Nezahal, Primal Tide", Mystic Remora]
+  no_max_hand: [Thought Vessel, Decanter of Endless Water, Reliquary Tower, Curiosity Crafter, Wizard Class,
+                "Nezahal, Primal Tide", The Second Doctor, Sea Gate Restoration]
+  draw_threats: [Chasm Skulker, "Toothy, Imaginary Friend", Ominous Seas, Vodalian Wave-Knight, "Minn, Wily Illusionist",
+                 Prince Imrahil the Fair, "Teferi, Temporal Pilgrim", Wizard Class, Psychosis Crawler]
+  moment: [Reins of Power, Modify Memory, Comeuppance, Misleading Signpost, Followed Footsteps,
+           Glasspool Mimic, See Double]
+  removal: [Swords to Plowshares, Path to Exile, Rapid Hybridization, Generous Gift, Oblation,
+            Heliod's Intervention, Loran of the Third Path]
+
+milestones:
+  - id: commander-early
+    what: Council resolved by own turn 5 (the audit median is 6)
+    check: {cast: commander, by_turn: 5}
+    opportunity: 5 mana including W and U by own turn 5
+  - id: defence-before-commander
+    what: an early defensive piece on the battlefield by own turn 4
+    check: {on_battlefield: early_defence, by_turn: 4}
+  - id: defence-sticks
+    what: that piece is still there two rounds later
+    check: {survives: early_defence, rounds: 2}
+  - id: engine
+    what: Council and a group-draw permanent out together
+    check: {together: [commander, [Howling Mine, Kami of the Crescent Moon, The Second Doctor, "Kwain, Itinerant Meddler"]], by_turn: 8}
+  - id: commander-value
+    what: Council draws and Knights per round while it is out
+    check: {rate: [draw_from_commander, token_created_by_commander], per: round, while: commander}
+  - id: card-flow
+    what: cards drawn per round, and none lost at cleanup once a no-max-hand piece is out
+    check: {rate: draw, per: round}
+    also: {discard_at_cleanup: per_game, split: [land, nonland], while_not: no_max_hand}
+  - id: end-game-moment
+    what: a moment card cast with two or fewer opponents left
+    check: {cast: moment, when: {opponents_left_at_most: 2}}
+
+win_routes:
+  intended: [steal_or_redirect]                 # a moment card in the winning round
+  fallback: [combat_tokens, combat_draw_threats] # Knights, Squids, Kraken, counters from draws
+
+weaknesses:
+  - id: high-cmc-commander
+    signal: commander cast turn; turns between castable and cast
+  - id: defences-fail
+    signal: early_defence removed or never cast; life lost to combat before own turn 6
+  - id: commander-unprotected
+    signal: opponent targets the commander with no protect_commander card in hand, or one in hand and not used
+  - id: poor-ramp
+    signal: mana available on own turns 4 and 6
+  - id: drain
+    signal: share of life lost to non-combat sources; eliminations by drain
+  - id: hand-size
+    signal: "cleanup discards per game (audit: about 1.0 land + 0.9 nonland)"
+
+pilot_limits:   # from docs/2026-12-12-pilot-audit.md; Forge never cast these in 80 games
+  never_cast: [Reins of Power, Comeuppance, Misleading Signpost, Psychosis Crawler, March of Swirling Mist, The One Ring]
+  note: |
+    Three of the seven moment cards (Reins of Power, Comeuppance, Misleading
+    Signpost) plus Psychosis Crawler are never cast, so the deck's stated
+    finish is mostly unavailable to Forge. Simulated wins should come by the
+    fallback routes, and tier 3 will show whether they do. To test the
+    intended finish, the dead cards would need replacing with steal effects
+    Forge does cast (preflight checks their flags first). That is a
+    deck-building call for Ben, not something the tool can decide.

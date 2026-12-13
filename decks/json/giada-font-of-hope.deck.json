@@ -267,9 +267,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "defence"
+      ],
+      "roles": [
+        "defence"
+      ],
+      "role_source": {
+        "defence": "gameplan"
+      }
     },
     {
       "slot": 11,
@@ -576,9 +582,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 25,
@@ -751,9 +763,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 33,
@@ -810,9 +828,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 36,
@@ -923,9 +947,15 @@
       "mana_value": 2,
       "color_identity": [],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "protect_commander"
+      ],
+      "roles": [
+        "protection"
+      ],
+      "role_source": {
+        "protection": "gameplan"
+      }
     },
     {
       "slot": 41,
@@ -1163,9 +1193,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 52,
@@ -2063,9 +2099,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 92,

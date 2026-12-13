@@ -32,6 +32,9 @@ groups:
   wipe_protection: [Akroma's Will, Lae'zel's Acrobatics, Ephemerate, Temple Altisaur]
   card_draw: [Curious Altisaur, Earthshaker Dreadmaw, Ripjaw Raptor, Garruk's Uprising, Return of the Wildspeaker,
               Rishkar's Expertise, Up the Beanstalk, Runic Armasaur, Regal Behemoth]
+  removal: [Swords to Plowshares, Path to Exile, Generous Gift, Bronzebeak Foragers, Touch the Spirit Realm,
+            Thrashing Brontodon, Tranquil Frillback]
+  own_wipes: [Blasphemous Act, Wakening Sun's Avatar]   # the Avatar is also in big_dinos
 
 roles:
   ramp: [ramp]
@@ -40,6 +43,8 @@ roles:
   big_dinos: [threat]
   wipe_protection: [protection]
   card_draw: [draw]
+  removal: [removal]
+  own_wipes: [wipe]
 
 milestones:
   - id: commander-early

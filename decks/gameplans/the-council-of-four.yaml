@@ -40,14 +40,18 @@ groups:
            Glasspool Mimic, See Double]
   removal: [Swords to Plowshares, Path to Exile, Rapid Hybridization, Generous Gift, Oblation,
             Heliod's Intervention, Loran of the Third Path]
+  own_wipes: [Fell the Mighty, Promise of Loyalty]   # also in late_defence
 
 roles:
   ramp: [ramp]
   protect_commander: [protection]
   group_draw: [draw, engine]
-  tax_opponents: [draw]
+  tax_opponents: [draw, engine]
+  early_defence: [defence]
+  late_defence: [defence]
   draw_threats: [threat]
   removal: [removal]
+  own_wipes: [wipe]
 
 milestones:
   - id: commander-early

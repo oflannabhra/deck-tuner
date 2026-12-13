@@ -24,7 +24,7 @@ contains nothing engine-specific.
 
 ## Fixed role vocabulary
 
-Every tag in `roles:` must belong to this ten-tag vocabulary:
+Every tag in `roles:` must belong to this eleven-tag vocabulary:
 
 - `land`
 - `ramp`
@@ -32,7 +32,8 @@ Every tag in `roles:` must belong to this ten-tag vocabulary:
 - `removal`
 - `wipe`
 - `counter`
-- `protection`
+- `protection` (protects your own commander or board: counterspells kept for it, hexproof, indestructible, blink)
+- `defence` (keeps opponents from attacking you profitably: pillowfort, attack taxes, fogs, creatures kept back to block; added 2026-12-13)
 - `threat`
 - `engine`
 - `utility_land`

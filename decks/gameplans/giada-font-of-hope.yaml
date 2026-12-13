@@ -32,6 +32,9 @@ groups:
   wipe_protection: [Flawless Maneuver, Akroma's Will, And They Shall Know No Fear, Brave the Elements, "Avacyn, Angel of Hope"]
   recursion: [Ascend from Avernus, Emeria Shepherd, "Bruna, the Fading Light"]
   own_wipes: [Damning Verdict, Sunblast Angel, Ondu Inversion]
+  removal: [Swords to Plowshares, Path to Exile, Generous Gift, Dismantling Wave, Heliod's Intervention]
+  protect_commander: [Lightning Greaves]
+  defence: [Archangel of Tithes]
 
 roles:
   ramp: [ramp]
@@ -40,6 +43,9 @@ roles:
   card_draw: [draw]
   wipe_protection: [protection]
   own_wipes: [wipe]
+  removal: [removal]
+  protect_commander: [protection]
+  defence: [defence]
 
 milestones:
   - id: commander-early

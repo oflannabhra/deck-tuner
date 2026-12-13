@@ -172,9 +172,15 @@
         "R"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "own_wipes"
+      ],
+      "roles": [
+        "wipe"
+      ],
+      "role_source": {
+        "wipe": "gameplan"
+      }
     },
     {
       "slot": 7,
@@ -191,9 +197,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 8,
@@ -788,9 +800,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 33,
@@ -1357,9 +1375,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 57,
@@ -1968,9 +1992,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 83,
@@ -2036,9 +2066,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 86,
@@ -2130,9 +2166,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 90,
@@ -2149,9 +2191,15 @@
         "G"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 91,
@@ -2215,13 +2263,16 @@
       ],
       "basic": false,
       "groups": [
-        "big_dinos"
+        "big_dinos",
+        "own_wipes"
       ],
       "roles": [
-        "threat"
+        "threat",
+        "wipe"
       ],
       "role_source": {
-        "threat": "gameplan"
+        "threat": "gameplan",
+        "wipe": "gameplan"
       }
     },
     {

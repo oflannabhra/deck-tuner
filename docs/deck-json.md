@@ -59,7 +59,7 @@ Output is deterministic: identical inputs produce byte-identical output.
 | `color_identity` | array of string | Scryfall colour identity letters (`"W"`, `"U"`, `"B"`, `"R"`, `"G"`), or `[]` when colourless. |
 | `basic` | boolean | `true` when the front face has both `Basic` and `Land` in its supertypes/types. |
 | `groups` | array of string | Sorted list of game-plan group names containing this card (`[]` if none or no game plan). |
-| `roles` | array of string | Sorted list of unique role tags from the fixed ten-tag vocabulary (`land`, `ramp`, `draw`, `removal`, `wipe`, `counter`, `protection`, `threat`, `engine`, `utility_land`). |
+| `roles` | array of string | Sorted list of unique role tags from the fixed eleven-tag vocabulary (`land`, `ramp`, `draw`, `removal`, `wipe`, `counter`, `protection`, `defence`, `threat`, `engine`, `utility_land`). |
 | `role_source` | object | Maps each tag present in `roles` to its provenance: `"gameplan"` (from `roles:` in the game plan) or `"type_line"` (inferred `"land"` tag). |
 
 ## Slot assignment and `--base`

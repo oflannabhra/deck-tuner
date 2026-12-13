@@ -466,6 +466,7 @@ var reportRoleOrder = []string{
 	"wipe",
 	"counter",
 	"protection",
+	"defence",
 	"threat",
 	"engine",
 	"utility_land",

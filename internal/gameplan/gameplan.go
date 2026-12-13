@@ -16,6 +16,7 @@ const SchemaVersion = 1
 // Fixed role vocabulary (schema 1).
 var ValidRoles = []string{
 	"counter",
+	"defence",
 	"draw",
 	"engine",
 	"land",

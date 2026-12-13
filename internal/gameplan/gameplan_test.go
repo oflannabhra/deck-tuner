@@ -43,7 +43,7 @@ groups:
 roles:
   ramp: [ramp]
   outlets: [engine, utility_land]
-  payoffs: [engine, threat]
+  payoffs: [engine, threat, defence]
 milestones:
   - id: commander-front
     what: cast front face
@@ -82,8 +82,8 @@ pilot_limits:
 	if !slices.Equal(groups, []string{"payoffs"}) {
 		t.Errorf("groups = %v, want [payoffs]", groups)
 	}
-	if !slices.Equal(roles, []string{"engine", "threat"}) {
-		t.Errorf("roles = %v, want [engine threat]", roles)
+	if !slices.Equal(roles, []string{"defence", "engine", "threat"}) {
+		t.Errorf("roles = %v, want [defence engine threat]", roles)
 	}
 }
 

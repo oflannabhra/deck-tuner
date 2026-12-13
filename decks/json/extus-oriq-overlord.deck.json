@@ -120,9 +120,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 5,
@@ -137,9 +143,15 @@
       "mana_value": 2,
       "color_identity": [],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 6,
@@ -888,9 +900,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 38,
@@ -1152,9 +1170,15 @@
         "B"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 50,
@@ -1346,9 +1370,15 @@
         "B"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "card_draw"
+      ],
+      "roles": [
+        "draw"
+      ],
+      "role_source": {
+        "draw": "gameplan"
+      }
     },
     {
       "slot": 58,
@@ -1408,9 +1438,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 61,
@@ -1708,9 +1744,15 @@
       "mana_value": 1,
       "color_identity": [],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 74,
@@ -1867,9 +1909,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "removal"
+      ],
+      "roles": [
+        "removal"
+      ],
+      "role_source": {
+        "removal": "gameplan"
+      }
     },
     {
       "slot": 81,
@@ -1910,9 +1958,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 83,
@@ -1930,9 +1984,15 @@
         "W"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 84,
@@ -1950,9 +2010,15 @@
         "R"
       ],
       "basic": false,
-      "groups": [],
-      "roles": [],
-      "role_source": {}
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
     },
     {
       "slot": 85,

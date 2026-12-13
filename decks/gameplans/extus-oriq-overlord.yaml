@@ -36,6 +36,9 @@ groups:
            Call the Coppercoats, "Elenda, the Dusk Rose", "Kambal, Profiteering Mayor"]
   recursion: [Reanimate, Unearth, Victimize, Agadeem's Awakening, Nine-Lives Familiar, Hourglass of the Lost]
   own_wipes: [Blasphemous Act, Toxic Deluge, The Meathook Massacre]
+  removal: [Swords to Plowshares, Path to Exile, Generous Gift, Anguished Unmaking, Lethal Scheme]
+  ramp: [Sol Ring, Arcane Signet, Talisman of Conviction, Talisman of Hierarchy, Talisman of Indulgence]
+  card_draw: [Night's Whisper]
 
 roles:
   free_outlets: [engine]
@@ -44,6 +47,9 @@ roles:
   draw_payoffs: [draw]
   doublers: [engine]
   own_wipes: [wipe]
+  removal: [removal]
+  ramp: [ramp]
+  card_draw: [draw]
 
 milestones:
   - id: commander-front

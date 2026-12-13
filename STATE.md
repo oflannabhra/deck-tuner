@@ -62,8 +62,11 @@
   Raw logs (44 MB, not in git): `~/.local/share/deck-tuner/runs/phase1-2026-12-12/`.
 - **Forge on the Mac**: 2.0.16 at `~/.local/share/deck-tuner/forge-2.0.16/`
   (release tarball, sha256 checked), Java Homebrew `openjdk@17` 17.0.21.1
-  at `/opt/homebrew/opt/openjdk@17/bin/java`. Not on the homelab yet
-  (`homelab-bench`, in the homelab repo).
+  at `/opt/homebrew/opt/openjdk@17/bin/java`. Not installed on the
+  homelab: `homelab-bench` staged it in a throwaway directory per node
+  (Temurin 17.0.21.1 tarball) and removed it; results
+  `docs/2026-12-13-homelab-bench.md`, raw runs (90 MB, not in git)
+  `~/.local/share/deck-tuner/runs/homelab-bench-2026-12-13/`.
 - **Decklists** in `decks/`, raw Moxfield text exports, one file per deck.
   Test deck: `the-council-of-four.txt` (Azorius, The Council of Four).
   Gauntlet opponents: `animar-soul-of-elements.txt` (Temur),
@@ -199,7 +202,15 @@
   workers; game time median 42 to 74 s, p90 140 to 273 s; 126 KB of
   text log per game. Phase 3 harness: 116 games an hour at 4 JVMs, median
   56 s, p90 137 s, max 492 s; events median 58 KB (max 100.7 KB), ~8 KB
-  gzipped. Mini numbers pending (`homelab-bench`, homelab repo).
+  gzipped. Minis (i5-10500T, probe with fresh JVM per game, AI deadline
+  300 s): 4 workers per mini is the knee (games/h 49 at 2, 75 at 4, 80 at
+  5, 82 at 6; game median 67/96/113/138 s); three minis at 4 workers about
+  225 games an hour (est. ~265 with the harness's Mac speed-up), so a
+  5,000-game baseline is 19-22 h, not one night. Same-seed games are
+  identical across the Mac and all three minis (only seed 13's protection
+  label differs, as within one machine); pairs may span nodes. Stock 5 s
+  deadline on a mini at 4 workers: 66% of pairs match. Pkg max 85 C, no
+  throttling. Details `docs/2026-12-13-homelab-bench.md`.
 - Forge's event bus (Guava) logs and drops exceptions thrown by a
   listener; the recorder catches its own and fails the game instead.
 - Forge raises a player's per-turn draw count only after posting the

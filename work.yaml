@@ -117,8 +117,8 @@ tasks:
     status: ready
     group: phase-4
     blocked_by: [plan-reduce-core]
-    waiting: "homelab-bench in the homelab repo: cross-node mismatch rate and safe workers per mini"
     notes: |
+      2026-12-13 homelab-bench done (docs/2026-12-13-homelab-bench.md): cross-node mismatch 0 (pairs may span nodes), 4 workers per mini (75 games/h each, ~8 GB CT, cpuset-pin 4 cores), three minis ~225-265 games/h so the exit's "5,000-game baseline overnight" does not fit (19-22 h); the phase plan picks: accept a day-long baseline, add the office box (4th i5-10500T, ~300-350/h), or cloud-burst. Size the wall clock for 4-worker game times (p90 336 s), turn limit as the real cap
       2026-12-13 `plan` and `reduce` moved to plan-reduce-core; this task keeps what needs the minis and gets its own plan once homelab-bench closes
       2026-12-13 from phase 3: `plan` writes docs/jobs-jsonl.md schema 1; workers run `make sim` (or the loop in tools/phase3/exit.sh) per shard; `reduce` reads docs/events-jsonl.md (card names from the deck.json each game_start names; resolution is implied unless countered/fizzled; life lost to damage is in `damage`, not `life`). Event files ~8 KB/game gzipped; uncompressed max 100.7 KB is at the budget's edge, so watch long games
       2026-12-12 rubric adopted (docs/2026-12-12-rubric-and-role-balance-evaluation.md): `turns` gains the new snapshot columns; add a `milestones` table (game, deck, milestone id, turn reached or null) evaluated from decks/gameplans/

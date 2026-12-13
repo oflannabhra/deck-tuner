@@ -53,10 +53,13 @@ tasks:
     done: 2026-12-12
   - id: deck-preflight
     title: "Phase 2: `deck` (list -> deck.json with Scryfall IDs, slot, role tag; Forge .dck; MDFCs, split cards, partners, basics) and `preflight` in the Java harness (Forge's loader: unresolved names, AI:RemoveDeck:All cards); exit: every test and gauntlet deck passes preflight or has a known problem-card list"
-    status: ready
+    status: doing
     group: phase-2
     blocked_by: [prove-repeatability, pilot-audit]
+    plan: plans/2026-12-12-phase-2.md
+    branch: task/deck-preflight
     notes: |
+      2026-12-12 plan written. Ben: role tags come from the game plans' groups (schema 1 adds a roles: map to the fixed vocabulary). agy builds the Go side (steps 1-7), Claude the Java preflight (8-9)
       2026-12-12 rubric adopted (docs/2026-12-12-rubric-and-role-balance-evaluation.md): fix a multi-tag role vocabulary (land, ramp, draw, removal, wipe, counter, protection, threat, engine, utility land); fix the game-plan schema from the drafts in decks/gameplans/*.yaml (schema_version 0, check vocabulary in the doc's Tier 2) and validate each plan's card names against deck.json
       2026-12-12 from the pilot audit: AI:RemoveDeck:All predicted only 7 of 15 never-cast cards (Peregrine Drake, The One Ring are unflagged). preflight reports the flag; "drawn but never cast" needs phase 3 draw events and belongs in phase 5's report as untestable cards
       2026-12-12 `odds` moved to phase 6 (design: "Build phases")

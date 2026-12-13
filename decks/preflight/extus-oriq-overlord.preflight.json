@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "deck": "extus-oriq-overlord",
+  "deck_json": "decks/json/extus-oriq-overlord.deck.json",
+  "engine": {
+    "name": "forge",
+    "version": "2.0.16-SNAPSHOT-11.11",
+    "build": "2026-11-11 01:23:23",
+    "java": "17.0.21.1"
+  },
+  "status": "problems",
+  "cards_checked": 100,
+  "unresolved": [],
+  "ai_flagged_unplayable": [
+    {
+      "name": "Call the Coppercoats",
+      "slots": [
+        19
+      ]
+    },
+    {
+      "name": "Goblin Bombardment",
+      "slots": [
+        38
+      ]
+    },
+    {
+      "name": "Phyrexian Tower",
+      "slots": [
+        62
+      ]
+    },
+    {
+      "name": "Toxic Deluge",
+      "slots": [
+        88
+      ]
+    },
+    {
+      "name": "Viscera Seer",
+      "slots": [
+        93
+      ]
+    }
+  ],
+  "ai_random_deck_excluded": [
+    {
+      "name": "Tombstone Stairwell",
+      "slots": [
+        87
+      ]
+    }
+  ],
+  "conformance": null,
+  "dck": {
+    "path": "decks/forge/extus-oriq-overlord.dck",
+    "match": true,
+    "missing": [],
+    "extra": []
+  }
+}

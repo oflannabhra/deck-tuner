@@ -1,7 +1,7 @@
-# Game plan: Giada, Font of Hope. Draft format (schema_version 0); see
-# the-council-of-four.yaml for the pointer to the check vocabulary.
+# Game plan: Giada, Font of Hope. Schema 1; see
+# docs/gameplan-schema.md for the check kinds and the roles: map.
 # Not in the current pod (STATE.md); not yet audited under Forge.
-schema_version: 0
+schema_version: 1
 deck: giada-font-of-hope
 commander: Giada, Font of Hope   # 1W 2/2 flying vigilance. Other Angels enter with a +1/+1 counter per Angel you already control; taps for W for Angel spells.
 
@@ -32,6 +32,14 @@ groups:
   wipe_protection: [Flawless Maneuver, Akroma's Will, And They Shall Know No Fear, Brave the Elements, "Avacyn, Angel of Hope"]
   recursion: [Ascend from Avernus, Emeria Shepherd, "Bruna, the Fading Light"]
   own_wipes: [Damning Verdict, Sunblast Angel, Ondu Inversion]
+
+roles:
+  ramp: [ramp]
+  cost_reducers: [ramp]
+  lifegain_payoffs: [engine]
+  card_draw: [draw]
+  wipe_protection: [protection]
+  own_wipes: [wipe]
 
 milestones:
   - id: commander-early

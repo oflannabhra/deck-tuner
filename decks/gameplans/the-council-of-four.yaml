@@ -1,7 +1,7 @@
-# Game plan: The Council of Four. Draft format (schema_version 0); phase 2
-# fixes the schema. Check vocabulary: docs/2026-12-12-rubric-and-role-balance-evaluation.md
+# Game plan: The Council of Four. Schema 1: docs/gameplan-schema.md
+# (check kinds, roles: map). Background: docs/2026-12-12-rubric-and-role-balance-evaluation.md
 # ("Tier 2"). Card names are exactly as in decks/the-council-of-four.txt.
-schema_version: 0
+schema_version: 1
 deck: the-council-of-four
 commander: The Council of Four   # 3WU, 0/8. You draw when a player draws their 2nd card on their turn; a 2/2 Knight when a player casts their 2nd spell on their turn.
 
@@ -40,6 +40,14 @@ groups:
            Glasspool Mimic, See Double]
   removal: [Swords to Plowshares, Path to Exile, Rapid Hybridization, Generous Gift, Oblation,
             Heliod's Intervention, Loran of the Third Path]
+
+roles:
+  ramp: [ramp]
+  protect_commander: [protection]
+  group_draw: [draw, engine]
+  tax_opponents: [draw]
+  draw_threats: [threat]
+  removal: [removal]
 
 milestones:
   - id: commander-early

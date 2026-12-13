@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "deck": "pantlaza-sun-favored",
+  "deck_json": "decks/json/pantlaza-sun-favored.deck.json",
+  "engine": {
+    "name": "forge",
+    "version": "2.0.16-SNAPSHOT-11.11",
+    "build": "2026-11-11 01:23:23",
+    "java": "17.0.21.1"
+  },
+  "status": "problems",
+  "cards_checked": 100,
+  "unresolved": [],
+  "ai_flagged_unplayable": [
+    {
+      "name": "Marauding Raptor",
+      "slots": [
+        48
+      ]
+    },
+    {
+      "name": "Tranquil Frillback",
+      "slots": [
+        90
+      ]
+    }
+  ],
+  "ai_random_deck_excluded": [
+    {
+      "name": "Descendants' Path",
+      "slots": [
+        14
+      ]
+    },
+    {
+      "name": "Farseek",
+      "slots": [
+        21
+      ]
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "slots": [
+        98
+      ]
+    }
+  ],
+  "conformance": null,
+  "dck": {
+    "path": "decks/forge/pantlaza-sun-favored.dck",
+    "match": true,
+    "missing": [],
+    "extra": []
+  }
+}

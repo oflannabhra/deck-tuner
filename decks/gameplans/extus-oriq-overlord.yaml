@@ -1,6 +1,6 @@
-# Game plan: Extus, Oriq Overlord. Draft format (schema_version 0); see
-# the-council-of-four.yaml for the pointer to the check vocabulary.
-schema_version: 0
+# Game plan: Extus, Oriq Overlord. Schema 1; see
+# docs/gameplan-schema.md for the check kinds and the roles: map.
+schema_version: 1
 deck: extus-oriq-overlord
 commander: Extus, Oriq Overlord   # front 1WBB 2/4 double strike; back Awaken the Blood Avatar
 faces:
@@ -36,6 +36,14 @@ groups:
            Call the Coppercoats, "Elenda, the Dusk Rose", "Kambal, Profiteering Mayor"]
   recursion: [Reanimate, Unearth, Victimize, Agadeem's Awakening, Nine-Lives Familiar, Hourglass of the Lost]
   own_wipes: [Blasphemous Act, Toxic Deluge, The Meathook Massacre]
+
+roles:
+  free_outlets: [engine]
+  spell_outlets: [engine]
+  drain_payoffs: [engine, threat]
+  draw_payoffs: [draw]
+  doublers: [engine]
+  own_wipes: [wipe]
 
 milestones:
   - id: commander-front

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "name": "unresolved",
+  "commanders": [
+    {"name": "Extus, Oriq Overlord // Awaken the Blood Avatar", "faces": ["Extus, Oriq Overlord", "Awaken the Blood Avatar"]}
+  ],
+  "cards": [
+    {"slot": 1, "name": "Sol Rnig", "faces": []},
+    {"slot": 2, "name": "Plains", "faces": []}
+  ]
+}

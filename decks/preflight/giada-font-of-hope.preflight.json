@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "deck": "giada-font-of-hope",
+  "deck_json": "decks/json/giada-font-of-hope.deck.json",
+  "engine": {
+    "name": "forge",
+    "version": "2.0.16-SNAPSHOT-11.11",
+    "build": "2026-11-11 01:23:23",
+    "java": "17.0.21.1"
+  },
+  "status": "problems",
+  "cards_checked": 100,
+  "unresolved": [],
+  "ai_flagged_unplayable": [
+    {
+      "name": "Brave the Elements",
+      "slots": [
+        16
+      ]
+    }
+  ],
+  "ai_random_deck_excluded": [
+    {
+      "name": "Angelic Accord",
+      "slots": [
+        6
+      ]
+    },
+    {
+      "name": "Pearl Medallion",
+      "slots": [
+        52
+      ]
+    },
+    {
+      "name": "Urza's Incubator",
+      "slots": [
+        95
+      ]
+    }
+  ],
+  "conformance": null,
+  "dck": {
+    "path": "decks/forge/giada-font-of-hope.dck",
+    "match": true,
+    "missing": [],
+    "extra": []
+  }
+}

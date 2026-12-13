@@ -1,0 +1,2299 @@
+{
+  "schema_version": 1,
+  "name": "partner-pair",
+  "source": {
+    "path": "fixtures/partner-pair.txt",
+    "sha256": "5e5efb3a309ffe4fc7a8766758f3773d14095be48240042e346883aa73c59df6"
+  },
+  "card_data": {
+    "source": "scryfall",
+    "bulk_type": "oracle_cards",
+    "updated_at": "2026-12-12T22:02:43.775+00:00"
+  },
+  "gameplan": null,
+  "commanders": [
+    {
+      "name": "Thrasios, Triton Hero",
+      "scryfall_id": "21e27b91-c7f1-4709-aa0d-8b5d81b22a0a",
+      "oracle_id": "3d867016-2601-4a37-a73d-308898d3bd37",
+      "layout": "normal",
+      "faces": [
+        "Thrasios, Triton Hero"
+      ],
+      "type_line": "Legendary Creature — Merfolk Wizard",
+      "mana_value": 2,
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "name": "Tymna the Weaver",
+      "scryfall_id": "bc7cbe9b-324e-42b8-94e2-36e91cb32163",
+      "oracle_id": "d15642e4-e61c-4d29-af48-de837991245e",
+      "layout": "normal",
+      "faces": [
+        "Tymna the Weaver"
+      ],
+      "type_line": "Legendary Creature — Human Cleric",
+      "mana_value": 3,
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    }
+  ],
+  "cards": [
+    {
+      "slot": 1,
+      "name": "Arcane Signet",
+      "scryfall_id": "795df2ee-fbfc-4961-852c-e3ec50cc52da",
+      "oracle_id": "0bc7f093-bef0-4f1a-852c-4b75ebf54838",
+      "layout": "normal",
+      "faces": [
+        "Arcane Signet"
+      ],
+      "type_line": "Artifact",
+      "mana_value": 2,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 2,
+      "name": "Command Tower",
+      "scryfall_id": "a73297d2-580c-4174-a427-265f6916d09f",
+      "oracle_id": "0895c9b7-ae7d-4bb3-af17-3b75deb50a25",
+      "layout": "normal",
+      "faces": [
+        "Command Tower"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 3,
+      "name": "Fire // Ice",
+      "scryfall_id": "18303862-4726-4136-814f-157aa7006579",
+      "oracle_id": "ae92942b-919c-4ea9-b693-85fcef765d5a",
+      "layout": "split",
+      "faces": [
+        "Fire",
+        "Ice"
+      ],
+      "type_line": "Instant // Instant",
+      "mana_value": 4,
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 4,
+      "name": "Wear // Tear",
+      "scryfall_id": "e01cc65a-0e38-4f41-b9ed-796ef0355d0b",
+      "oracle_id": "9842734c-1eac-4509-a731-4c22017ae586",
+      "layout": "split",
+      "faces": [
+        "Wear",
+        "Tear"
+      ],
+      "type_line": "Instant // Instant",
+      "mana_value": 3,
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 5,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 6,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 7,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 8,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 9,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 10,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 11,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 12,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 13,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 14,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 15,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 16,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 17,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 18,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 19,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 20,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 21,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 22,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 23,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 24,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 25,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 26,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 27,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 28,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 29,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 30,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 31,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 32,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 33,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 34,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 35,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 36,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 37,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 38,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 39,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 40,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 41,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 42,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 43,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 44,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 45,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 46,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 47,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 48,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 49,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 50,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 51,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 52,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 53,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 54,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 55,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 56,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 57,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 58,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 59,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 60,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 61,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 62,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 63,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 64,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 65,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 66,
+      "name": "Swamp",
+      "scryfall_id": "b233b117-9369-45c1-80c5-cc857386b6be",
+      "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+      "layout": "normal",
+      "faces": [
+        "Swamp"
+      ],
+      "type_line": "Basic Land — Swamp",
+      "mana_value": 0,
+      "color_identity": [
+        "B"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 67,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 68,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 69,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 70,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 71,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 72,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 73,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 74,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 75,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 76,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 77,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 78,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 79,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 80,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 81,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 82,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 83,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 84,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 85,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 86,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 87,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 88,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 89,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 90,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 91,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 92,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 93,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 94,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 95,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 96,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 97,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 98,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    }
+  ],
+  "unresolved": []
+}

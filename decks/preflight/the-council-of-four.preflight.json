@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "deck": "the-council-of-four",
+  "deck_json": "decks/json/the-council-of-four.deck.json",
+  "engine": {
+    "name": "forge",
+    "version": "2.0.16-SNAPSHOT-11.11",
+    "build": "2026-11-11 01:23:23",
+    "java": "17.0.21.1"
+  },
+  "status": "problems",
+  "cards_checked": 100,
+  "unresolved": [],
+  "ai_flagged_unplayable": [
+    {
+      "name": "Misleading Signpost",
+      "slots": [
+        57
+      ]
+    },
+    {
+      "name": "Psychosis Crawler",
+      "slots": [
+        74
+      ]
+    },
+    {
+      "name": "Reins of Power",
+      "slots": [
+        76
+      ]
+    }
+  ],
+  "ai_random_deck_excluded": [
+    {
+      "name": "Loran of the Third Path",
+      "slots": [
+        49
+      ]
+    },
+    {
+      "name": "Mystic Remora",
+      "slots": [
+        59
+      ]
+    }
+  ],
+  "conformance": null,
+  "dck": {
+    "path": "decks/forge/the-council-of-four.dck",
+    "match": true,
+    "missing": [],
+    "extra": []
+  }
+}

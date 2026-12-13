@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "deck": "prosper-tome-bound",
+  "deck_json": "decks/json/prosper-tome-bound.deck.json",
+  "engine": {
+    "name": "forge",
+    "version": "2.0.16-SNAPSHOT-11.11",
+    "build": "2026-11-11 01:23:23",
+    "java": "17.0.21.1"
+  },
+  "status": "problems",
+  "cards_checked": 100,
+  "unresolved": [],
+  "ai_flagged_unplayable": [
+    {
+      "name": "Commune with Lava",
+      "slots": [
+        15
+      ]
+    },
+    {
+      "name": "Rakdos Charm",
+      "slots": [
+        66
+      ]
+    },
+    {
+      "name": "Throes of Chaos",
+      "slots": [
+        90
+      ]
+    }
+  ],
+  "ai_random_deck_excluded": [
+    {
+      "name": "Liquimetal Torque",
+      "slots": [
+        42
+      ]
+    },
+    {
+      "name": "Wild-Magic Sorcerer",
+      "slots": [
+        97
+      ]
+    },
+    {
+      "name": "Xorn",
+      "slots": [
+        98
+      ]
+    }
+  ],
+  "conformance": null,
+  "dck": {
+    "path": "decks/forge/prosper-tome-bound.dck",
+    "match": true,
+    "missing": [],
+    "extra": []
+  }
+}

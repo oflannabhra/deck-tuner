@@ -1,7 +1,7 @@
-# Game plan: Prosper, Tome-Bound. Draft format (schema_version 0); see
-# the-council-of-four.yaml for the pointer to the check vocabulary.
+# Game plan: Prosper, Tome-Bound. Schema 1; see
+# docs/gameplan-schema.md for the check kinds and the roles: map.
 # Card names are exactly as in decks/prosper-tome-bound.txt. Not in the pod.
-schema_version: 0
+schema_version: 1
 deck: prosper-tome-bound
 commander: "Prosper, Tome-Bound"   # 2BR 1/4 deathtouch. Your end step: exile the top card of your library, playable until the end of your next turn. Whenever you play a card from exile, create a Treasure.
 
@@ -51,6 +51,16 @@ groups:
   wipes: [Blasphemous Act, Volcanic Torrent, Delayed Blast Fireball]
   protect_commander: [Lightning Greaves, Swiftfoot Boots, Malakir Rebirth]
   tutors: [Profane Tutor]
+
+roles:
+  ramp: [ramp]
+  exile_play: [draw, engine]
+  treasure_makers: [ramp, engine]
+  artifact_drain: [engine, threat]
+  finishers: [threat]
+  removal: [removal]
+  wipes: [wipe]
+  protect_commander: [protection]
 
 milestones:
   - id: commander-early

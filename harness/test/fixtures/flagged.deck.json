@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "flagged",
+  "commanders": [
+    {"name": "Extus, Oriq Overlord // Awaken the Blood Avatar", "faces": ["Extus, Oriq Overlord", "Awaken the Blood Avatar"]}
+  ],
+  "cards": [
+    {"slot": 1, "name": "Viscera Seer", "faces": []},
+    {"slot": 2, "name": "Fire // Ice", "faces": ["Fire", "Ice"]},
+    {"slot": 3, "name": "Funeral Room // Awakening Hall", "faces": ["Funeral Room", "Awakening Hall"]},
+    {"slot": 4, "name": "Plains", "faces": []},
+    {"slot": 5, "name": "Plains", "faces": []}
+  ]
+}

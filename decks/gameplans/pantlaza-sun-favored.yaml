@@ -1,6 +1,6 @@
-# Game plan: Pantlaza, Sun-Favored. Draft format (schema_version 0); see
-# the-council-of-four.yaml for the pointer to the check vocabulary.
-schema_version: 0
+# Game plan: Pantlaza, Sun-Favored. Schema 1; see
+# docs/gameplan-schema.md for the check kinds and the roles: map.
+schema_version: 1
 deck: pantlaza-sun-favored
 commander: Pantlaza, Sun-Favored   # 2RGW 4/4. When it or another Dinosaur you control enters, discover X (X = that creature's toughness; hits a nonland card of mana value X or less), once each turn.
 
@@ -32,6 +32,14 @@ groups:
   wipe_protection: [Akroma's Will, Lae'zel's Acrobatics, Ephemerate, Temple Altisaur]
   card_draw: [Curious Altisaur, Earthshaker Dreadmaw, Ripjaw Raptor, Garruk's Uprising, Return of the Wildspeaker,
               Rishkar's Expertise, Up the Beanstalk, Runic Armasaur, Regal Behemoth]
+
+roles:
+  ramp: [ramp]
+  cost_reducers: [ramp]
+  free_casts: [engine]
+  big_dinos: [threat]
+  wipe_protection: [protection]
+  card_draw: [draw]
 
 milestones:
   - id: commander-early

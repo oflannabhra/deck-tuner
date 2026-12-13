@@ -102,11 +102,16 @@ tasks:
     done: 2026-12-13
   - id: plan-reduce-core
     title: "Phase 4 core (offline): `plan` (experiment.yaml -> jobs.jsonl; balanced baseline strata, package runs reusing baseline seeds plus 5% canaries) and `reduce` (events -> results.sqlite: games, game_seats, game_cards, turns, milestones); exit: a `plan` job plays in `sim`, and phase 3's 110 games reduce with consistency checks passing and deck health matching the pilot audit"
-    status: ready
+    status: done
     group: phase-4
-    plan: plans/2026-12-13-phase-4-plan-reduce-core.md
+    plan: plans/done/2026-12-13-phase-4-plan-reduce-core.md
     notes: |
+      2026-12-13 done: step 5 reduce built by agy (conversation 4c44ea02-5e34-4dc5-a881-9d730efcf429; reviewed, committed ed98fca, merged); step 7 exit run on 110 phase 3 games: all checks pass, deck health matches the audit except Pantlaza's commander median (7 vs 5, explained in docs/2026-12-13-phase-4-core-results.md)
+      2026-12-13 board branch merged into task branch; store committed (ee24cb2, agy conversation in scratchpad agy-2, reviewed); step 6 milestones committed (a32a417, all nine kinds, synthetic per-kind test). agy building step 5 reduce in worktree deck-tuner.wt/plan-reduce-core-reduce (branch task/plan-reduce-core-reduce, brief agy-brief-3.md); next: review it, merge into task branch, then step 7 exit run on all 110 games
+      2026-12-13 steps 3-4 committed on task/plan-reduce-core-board (7dbb19d, steps 1-2 merged in): fixtures + internal/board; phase 3: lands/lib/life agree on all 5130 snaps, hands on all after resync (5 Remand-style returns), creatures off on 84 (phasing via Ripples of Potential, control changes); agy building internal/store + docs/results-sqlite.md in the task worktree (brief in scratchpad agy-brief-2.md); next: step 6 milestones on the board branch, then merge into task branch once agy's store is reviewed
+      2026-12-13 steps 1-2 committed on task branch (19f9524; agy built them, conversation 79938bba-ce58-4d6d-991f-01d4521f65ec, reviewed): `plan` works, smoke-A-000000 played in sim with the job_id on its result line (hash equals phase 3 aa1-1). Steps 3-4 in progress in sibling worktree deck-tuner.wt/plan-reduce-core-board (branch task/plan-reduce-core-board): fixtures in internal/reduce/testdata, internal/board replay matches all 5130 phase 3 snaps on lands, lib and life; creatures off on ~120 snaps (phasing via Ripples of Potential, control changes), hands on 10; next: name the fixture exceptions, hand-made cases, then merge board branch into task branch and start step 5
       2026-12-13 split from plan-reduce so the offline half need not wait on homelab-bench (Ben). Decided: modernc.org/sqlite, distinct seeds balanced over (pod, seat), milestones table included, rows for every seat
+    done: 2026-12-13
   - id: plan-reduce
     title: "Phase 4 workers: worker LXCs on the three minis claiming jobs, sharded jobs and events (events/<exp>/<shard>.jsonl.gz), cross-node A-vs-A; exit: a 5,000-game baseline for one deck completes overnight and its deck-health numbers look like the deck"
     status: ready

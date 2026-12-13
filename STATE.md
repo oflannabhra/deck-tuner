@@ -2,6 +2,19 @@
 
 ## What exists
 
+- **Phase 4 core done: `plan` and `reduce` (offline).** `deck-tuner plan
+  EXPERIMENT.yaml [-o jobs.jsonl]` (`docs/experiment-yaml.md`: baseline
+  with distinct seeds balanced over (pod, test seat); package = an arm-B
+  job per baseline job on the same seed plus canaries, every 20th
+  baseline job again as arm A). `deck-tuner reduce --jobs ... --results
+  ... --out results.sqlite [--rebuild] [--gameplan-dir DIR] EVENTS...`
+  (`docs/results-sqlite.md`: `games`, `game_seats`, `game_cards`, `turns`,
+  `milestones`, view `deck_health`; pure-Go `modernc.org/sqlite`;
+  incremental by `job_id`, the last copy of a duplicated game wins).
+  `internal/board` replays a game into zones and battlefield;
+  `internal/milestone` evaluates the game plans. Exit run
+  `tools/phase4/exit.sh` + `checks.sql`; results
+  `docs/2026-12-13-phase-4-core-results.md`.
 - **Phase 3 done: `sim`.** In the Java harness: `harness sim --jobs
   JOBS.jsonl --events FILE[.gz] --results FILE [--deck-dir DIR]
   [--max-games N]` plays the jobs not yet in the results file, at most N
@@ -125,6 +138,23 @@
 
 ## Quirks
 
+- `reduce` numbers (M1 Mac, phase 3's pod): 4.5 s and 5.8 MB per 100
+  games (400 cards and about 47 `turns` and 36 `milestones` rows a game).
+  The board replay agrees with the engine's snaps on lands, library and
+  life always; creature counts are off on 1.6% of snaps (phasing and
+  control changes the events do not carry), hands on 0.1% (countered
+  spells returned to hand), corrected from the snap.
+- Event data quirks `reduce` relies on: Treasure tokens are named
+  `Treasure Token` (match the subtype); a spell's cost sacrifices are a
+  run of `sacrifice cost:true` records right before its `cast`, mixed with
+  Treasures sacrificed for mana; Awaken the Blood Avatar casts show mana
+  value 8. Discover is approximated (Pantlaza trigger then a free cast);
+  game-plan `sources: {keyword: ...}` is unsupported (no keywords in
+  deck.json; only Giada's `air-pressure` uses it).
+- Phase 3's Pantlaza casts its commander at a median own turn of 7, two
+  later than phase 1's audit (5); same counting, distinct games; likely
+  the 300 s AI deadline and pinned deals. Extus's Awaken rarely
+  sacrifices two creatures (2 of 110 games): Forge pays with mana.
 - Phase 1 numbers (M1 Mac, this pod): about 100 games an hour at 2 to 4
   workers; game time median 42 to 74 s, p90 140 to 273 s; 126 KB of
   text log per game. Phase 3 harness: 116 games an hour at 4 JVMs, median

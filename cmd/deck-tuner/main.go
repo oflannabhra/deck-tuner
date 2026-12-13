@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"context"
 	"encoding/json"
 	"errors"
@@ -17,7 +18,11 @@ import (
 	"github.com/oflannabhra/deck-tuner/internal/deckjson"
 	"github.com/oflannabhra/deck-tuner/internal/decklist"
 	"github.com/oflannabhra/deck-tuner/internal/events"
+	"github.com/oflannabhra/deck-tuner/internal/experiment"
 	"github.com/oflannabhra/deck-tuner/internal/gameplan"
+	"github.com/oflannabhra/deck-tuner/internal/jobs"
+	"github.com/oflannabhra/deck-tuner/internal/plan"
+	"github.com/oflannabhra/deck-tuner/internal/reduce"
 )
 
 func main() {
@@ -36,6 +41,10 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return runBulk(args[1:], stdout, stderr)
 	case "events":
 		return runEvents(args[1:], stdout, stderr)
+	case "plan":
+		return runPlan(args[1:], stdout, stderr)
+	case "reduce":
+		return runReduce(args[1:], stdout, stderr)
 	case "-h", "--help", "help":
 		printUsage(stdout)
 		return 0
@@ -56,6 +65,8 @@ func printUsage(w io.Writer) {
 	fmt.Fprintln(w, "  events check FILE...        validate event files and report size stats")
 	fmt.Fprintln(w, "  events hash FILE            print per-game SHA-256 hashes and sizes")
 	fmt.Fprintln(w, "  events diff [flags] A B     compare two event files game by game")
+	fmt.Fprintln(w, "  plan <exp.yaml> [-o PATH]   generate jobs.jsonl from an experiment file")
+	fmt.Fprintln(w, "  reduce [flags] EVENTS...    reduce event files into results.sqlite")
 }
 
 func runBulk(args []string, stdout, stderr io.Writer) int {
@@ -428,6 +439,250 @@ func runEventsDiff(args []string, stdout, stderr io.Writer) int {
 		return 1
 	}
 	return 0
+}
+
+func runPlan(args []string, stdout, stderr io.Writer) int {
+	if len(args) == 0 || args[0] == "-h" || args[0] == "--help" || args[0] == "help" {
+		fmt.Fprintln(stderr, "usage: deck-tuner plan <experiment.yaml> [-o jobs.jsonl]")
+		if len(args) == 0 {
+			return 2
+		}
+		return 0
+	}
+
+	fs := flag.NewFlagSet("plan", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	outPath := fs.String("o", "", "write jobs to PATH instead of stdout")
+
+	reordered := reorderFlags(args, map[string]bool{
+		"o": true,
+	})
+	if err := fs.Parse(reordered); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return 0
+		}
+		return 2
+	}
+	if fs.NArg() != 1 {
+		fmt.Fprintln(stderr, "usage: deck-tuner plan <experiment.yaml> [-o jobs.jsonl]")
+		return 2
+	}
+
+	exp, err := experiment.Load(fs.Arg(0))
+	if err != nil {
+		fmt.Fprintf(stderr, "error: %v\n", err)
+		return 1
+	}
+
+	var (
+		planned      []jobs.Job
+		primaryCount int
+		canaryCount  int
+		warns        []string
+	)
+	switch exp.Mode {
+	case experiment.ModeBaseline:
+		planned, err = plan.Baseline(exp)
+		if err != nil {
+			fmt.Fprintf(stderr, "error: %v\n", err)
+			return 1
+		}
+		primaryCount = len(planned)
+	case experiment.ModePackage:
+		baseJobs, err := jobs.ReadJobs(exp.BaselineJobs)
+		if err != nil {
+			fmt.Fprintf(stderr, "error: %v\n", err)
+			return 1
+		}
+		planned, err = plan.Package(exp, baseJobs, func(msg string) {
+			warns = append(warns, msg)
+		})
+		if err != nil {
+			fmt.Fprintf(stderr, "error: %v\n", err)
+			return 1
+		}
+		primaryCount = len(baseJobs)
+		canaryCount = len(planned) - primaryCount
+	default:
+		fmt.Fprintf(stderr, "error: unsupported mode %q\n", exp.Mode)
+		return 1
+	}
+
+	if *outPath == "" {
+		if err := jobs.WriteJobs(stdout, planned); err != nil {
+			fmt.Fprintf(stderr, "error: %v\n", err)
+			return 1
+		}
+	} else {
+		if err := writeJobsAtomic(*outPath, planned); err != nil {
+			fmt.Fprintf(stderr, "error: %v\n", err)
+			return 1
+		}
+	}
+
+	printPlanSummary(stderr, exp, planned, primaryCount, canaryCount, warns, *outPath)
+	return 0
+}
+
+type stringList []string
+
+func (s *stringList) String() string { return strings.Join(*s, ",") }
+
+func (s *stringList) Set(v string) error {
+	*s = append(*s, v)
+	return nil
+}
+
+const reduceUsage = "usage: deck-tuner reduce --jobs FILE [--jobs FILE ...] --results FILE [--results FILE ...] --out results.sqlite [--rebuild] [--gameplan-dir DIR] EVENTS..."
+
+func runReduce(args []string, stdout, stderr io.Writer) int {
+	if len(args) == 0 || args[0] == "-h" || args[0] == "--help" || args[0] == "help" {
+		fmt.Fprintln(stderr, reduceUsage)
+		if len(args) == 0 {
+			return 2
+		}
+		return 0
+	}
+
+	fs := flag.NewFlagSet("reduce", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+
+	var jobsFiles, resultsFiles stringList
+	fs.Var(&jobsFiles, "jobs", "jobs.jsonl file (may be repeated)")
+	fs.Var(&resultsFiles, "results", "results.jsonl file (may be repeated)")
+	outPath := fs.String("out", "", "output results.sqlite database path")
+	rebuild := fs.Bool("rebuild", false, "drop existing tables/views and rebuild database from scratch")
+	gameplanDir := fs.String("gameplan-dir", "", "directory of <deck name>.yaml game plans")
+
+	reordered := reorderFlags(args, map[string]bool{
+		"jobs":         true,
+		"results":      true,
+		"out":          true,
+		"gameplan-dir": true,
+	})
+	if err := fs.Parse(reordered); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return 0
+		}
+		return 2
+	}
+	if len(jobsFiles) == 0 || len(resultsFiles) == 0 || *outPath == "" || fs.NArg() < 1 {
+		fmt.Fprintln(stderr, reduceUsage)
+		return 2
+	}
+
+	summary, err := reduce.Run(reduce.Options{
+		JobsPaths:    jobsFiles,
+		ResultsPaths: resultsFiles,
+		EventsPaths:  fs.Args(),
+		OutPath:      *outPath,
+		Rebuild:      *rebuild,
+		GameplanDir:  *gameplanDir,
+	})
+	if err != nil {
+		fmt.Fprintf(stderr, "error: %v\n", err)
+		return 1
+	}
+
+	summary.WriteSummary(stderr)
+	if summary.Refused > 0 {
+		return 1
+	}
+	return 0
+}
+
+func writeJobsAtomic(path string, list []jobs.Job) error {
+	dir := filepath.Dir(path)
+	if dir != "" && dir != "." {
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			return fmt.Errorf("create output dir %s: %w", dir, err)
+		}
+	}
+	tmp, err := os.CreateTemp(dir, ".jobs-*.tmp")
+	if err != nil {
+		return fmt.Errorf("create temp file in %s: %w", dir, err)
+	}
+	tmpName := tmp.Name()
+	renamed := false
+	defer func() {
+		if !renamed {
+			_ = os.Remove(tmpName)
+		}
+	}()
+
+	bw := bufio.NewWriter(tmp)
+	if err := jobs.WriteJobs(bw, list); err != nil {
+		_ = tmp.Close()
+		return err
+	}
+	if err := bw.Flush(); err != nil {
+		_ = tmp.Close()
+		return fmt.Errorf("flush %s: %w", tmpName, err)
+	}
+	if err := tmp.Close(); err != nil {
+		return fmt.Errorf("close %s: %w", tmpName, err)
+	}
+	if err := os.Chmod(tmpName, 0o644); err != nil {
+		return fmt.Errorf("chmod %s: %w", tmpName, err)
+	}
+	if err := os.Rename(tmpName, path); err != nil {
+		return fmt.Errorf("rename %s -> %s: %w", tmpName, path, err)
+	}
+	renamed = true
+	return nil
+}
+
+func printPlanSummary(w io.Writer, exp *experiment.Experiment, planned []jobs.Job, primaryCount, canaryCount int, warns []string, outPath string) {
+	for _, msg := range warns {
+		fmt.Fprintf(w, "warning: %s\n", msg)
+	}
+	fmt.Fprintf(w, "plan: %s (mode=%s, arm=%s)\n", exp.Experiment, exp.Mode, exp.Arm)
+	if exp.Mode == experiment.ModePackage {
+		fmt.Fprintf(w, "jobs: %d (%d arm %s, %d canaries)\n", len(planned), primaryCount, exp.Arm, canaryCount)
+	} else {
+		fmt.Fprintf(w, "jobs: %d\n", len(planned))
+	}
+
+	primary := planned[:primaryCount]
+	if len(primary) > 0 {
+		minSeed, maxSeed := primary[0].Seed, primary[0].Seed
+		for _, j := range primary[1:] {
+			if j.Seed < minSeed {
+				minSeed = j.Seed
+			}
+			if j.Seed > maxSeed {
+				maxSeed = j.Seed
+			}
+		}
+		fmt.Fprintf(w, "seeds: %d..%d\n", minSeed, maxSeed)
+	}
+	if outPath != "" {
+		fmt.Fprintf(w, "wrote: %s\n", outPath)
+	}
+
+	var podOrder []string
+	counts := make(map[string][4]int)
+	podWidth := len("pod")
+	for _, j := range primary {
+		if _, ok := counts[j.Pod]; !ok {
+			podOrder = append(podOrder, j.Pod)
+			if len(j.Pod) > podWidth {
+				podWidth = len(j.Pod)
+			}
+		}
+		if j.TestSeat >= 1 && j.TestSeat <= 4 {
+			c := counts[j.Pod]
+			c[j.TestSeat-1]++
+			counts[j.Pod] = c
+		}
+	}
+
+	fmt.Fprintf(w, "%-*s  %5s  %5s  %5s  %5s  %6s\n", podWidth, "pod", "seat1", "seat2", "seat3", "seat4", "total")
+	for _, pod := range podOrder {
+		c := counts[pod]
+		total := c[0] + c[1] + c[2] + c[3]
+		fmt.Fprintf(w, "%-*s  %5d  %5d  %5d  %5d  %6d\n", podWidth, pod, c[0], c[1], c[2], c[3], total)
+	}
 }
 
 // reorderFlags moves known value-taking flags before positional args so users can write

@@ -272,7 +272,7 @@ derivations.
 | `graveyard_to_hand_or_battlefield` | `zone` from `graveyard` to `hand` or `battlefield` |
 | `sacrifice`, `sacrifice_artifact` | `sacrifice`; card type from `deck.json` or the `token` record's `types` |
 | `token_created_by_commander` | `token` with `by` a commander ref |
-| `token_created_treasure` | `token` with `name: Treasure` |
+| `token_created_treasure` | `token` whose `types` has the subtype Treasure (the engine names the token `Treasure Token`) |
 | `treasures_on_battlefield` | `token` Treasures less their `zone` records leaving the battlefield |
 | `discover` | Not a record. Approximated by `trigger` from Pantlaza (a commander; its only trigger is discover) followed by a `free` `cast`; exact counts need a keyword hook, not in schema 1 |
 | counter placed (rubric) | `counter` |

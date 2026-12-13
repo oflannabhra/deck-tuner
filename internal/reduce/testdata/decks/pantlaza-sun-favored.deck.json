@@ -1,0 +1,2363 @@
+{
+  "schema_version": 1,
+  "name": "pantlaza-sun-favored",
+  "source": {
+    "path": "decks/pantlaza-sun-favored.txt",
+    "sha256": "87f4cad0e8fa7b7ad8f1992785d521f8b33679c34ea8ef53a6128e7bc6cca66a"
+  },
+  "card_data": {
+    "source": "scryfall",
+    "bulk_type": "oracle_cards",
+    "updated_at": "2026-12-12T22:02:43.775+00:00"
+  },
+  "gameplan": {
+    "path": "decks/gameplans/pantlaza-sun-favored.yaml",
+    "schema_version": 1
+  },
+  "commanders": [
+    {
+      "name": "Pantlaza, Sun-Favored",
+      "scryfall_id": "2524645e-b066-4351-885b-10faa8d819d7",
+      "oracle_id": "b828ba28-e98d-498b-9ab4-d4aa7143e407",
+      "layout": "normal",
+      "faces": [
+        "Pantlaza, Sun-Favored"
+      ],
+      "type_line": "Legendary Creature — Dinosaur",
+      "mana_value": 5,
+      "color_identity": [
+        "G",
+        "R",
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    }
+  ],
+  "cards": [
+    {
+      "slot": 1,
+      "name": "Akroma's Will",
+      "scryfall_id": "608cdbdb-6f7e-438a-bab0-0e7782435f0f",
+      "oracle_id": "fd949f82-fc10-4e37-8aa9-6c7569fe3c55",
+      "layout": "normal",
+      "faces": [
+        "Akroma's Will"
+      ],
+      "type_line": "Instant",
+      "mana_value": 4,
+      "color_identity": [
+        "W"
+      ],
+      "basic": false,
+      "groups": [
+        "wipe_protection"
+      ],
+      "roles": [
+        "protection"
+      ],
+      "role_source": {
+        "protection": "gameplan"
+      }
+    },
+    {
+      "slot": 2,
+      "name": "Apex Altisaur",
+      "scryfall_id": "1e6beba4-128c-418e-83ed-8a82afc0c39e",
+      "oracle_id": "fc467fe5-85ab-4c95-8d21-49096778b107",
+      "layout": "normal",
+      "faces": [
+        "Apex Altisaur"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 9,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "big_dinos"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
+    },
+    {
+      "slot": 3,
+      "name": "Arcane Signet",
+      "scryfall_id": "795df2ee-fbfc-4961-852c-e3ec50cc52da",
+      "oracle_id": "0bc7f093-bef0-4f1a-852c-4b75ebf54838",
+      "layout": "normal",
+      "faces": [
+        "Arcane Signet"
+      ],
+      "type_line": "Artifact",
+      "mana_value": 2,
+      "color_identity": [],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 4,
+      "name": "Arid Mesa",
+      "scryfall_id": "25ac5405-df7b-4097-914a-022cb18e20d4",
+      "oracle_id": "c5acf2a5-40f4-433d-a74d-1cb56c521464",
+      "layout": "normal",
+      "faces": [
+        "Arid Mesa"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 5,
+      "name": "Atzocan Seer",
+      "scryfall_id": "985448b8-5852-4074-a4bd-1dee5192b104",
+      "oracle_id": "affced7f-797d-4e50-8a24-2da14de44e43",
+      "layout": "normal",
+      "faces": [
+        "Atzocan Seer"
+      ],
+      "type_line": "Creature — Human Druid",
+      "mana_value": 3,
+      "color_identity": [
+        "G",
+        "W"
+      ],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 6,
+      "name": "Blasphemous Act",
+      "scryfall_id": "7d4b1d44-126e-4987-9a9f-f0f9627a09cb",
+      "oracle_id": "7a2484a9-04fd-41a0-8224-610c1c07ed10",
+      "layout": "normal",
+      "faces": [
+        "Blasphemous Act"
+      ],
+      "type_line": "Sorcery",
+      "mana_value": 9,
+      "color_identity": [
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 7,
+      "name": "Bronzebeak Foragers",
+      "scryfall_id": "dadfcd91-3000-448e-a304-be425ff68644",
+      "oracle_id": "0f5f6f3e-1b3c-43e2-b11d-bd454366845c",
+      "layout": "normal",
+      "faces": [
+        "Bronzebeak Foragers"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 4,
+      "color_identity": [
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 8,
+      "name": "Canopy Vista",
+      "scryfall_id": "dbded07b-46d4-4efe-9ab1-00b8b1ae8e5a",
+      "oracle_id": "dcb7e046-f01b-497c-88e5-57794eb30ce5",
+      "layout": "normal",
+      "faces": [
+        "Canopy Vista"
+      ],
+      "type_line": "Land — Forest Plains",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 9,
+      "name": "Cinder Glade",
+      "scryfall_id": "ec93087a-5728-40e8-8625-a1d175d5252c",
+      "oracle_id": "dfac0258-e148-4d7d-8ded-fc2466d9caa6",
+      "layout": "normal",
+      "faces": [
+        "Cinder Glade"
+      ],
+      "type_line": "Land — Mountain Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 10,
+      "name": "Clifftop Retreat",
+      "scryfall_id": "f70e40ea-2cec-4896-bc22-3281aadcffe3",
+      "oracle_id": "d7faa3c8-46cf-46b2-bfa4-89000307cf18",
+      "layout": "normal",
+      "faces": [
+        "Clifftop Retreat"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 11,
+      "name": "Command Tower",
+      "scryfall_id": "a73297d2-580c-4174-a427-265f6916d09f",
+      "oracle_id": "0895c9b7-ae7d-4bb3-af17-3b75deb50a25",
+      "layout": "normal",
+      "faces": [
+        "Command Tower"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 12,
+      "name": "Cultivate",
+      "scryfall_id": "a78f5d3f-74d6-4ec1-89c4-e24639d3f4ba",
+      "oracle_id": "8b755881-a72d-4e21-a369-d2924eb4585a",
+      "layout": "normal",
+      "faces": [
+        "Cultivate"
+      ],
+      "type_line": "Sorcery",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 13,
+      "name": "Curious Altisaur",
+      "scryfall_id": "83fb87d8-d6f6-4cb0-aca1-49e6fcb181b1",
+      "oracle_id": "80686908-abb5-4728-a5f6-71baca27f467",
+      "layout": "normal",
+      "faces": [
+        "Curious Altisaur"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 4,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "card_draw"
+      ],
+      "roles": [
+        "draw"
+      ],
+      "role_source": {
+        "draw": "gameplan"
+      }
+    },
+    {
+      "slot": 14,
+      "name": "Descendants' Path",
+      "scryfall_id": "6edb20a3-31f5-4bf9-a5e3-943d8d5a1def",
+      "oracle_id": "ba13cbdb-8043-4c1b-8a85-084c86886ac8",
+      "layout": "normal",
+      "faces": [
+        "Descendants' Path"
+      ],
+      "type_line": "Enchantment",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "free_casts"
+      ],
+      "roles": [
+        "engine"
+      ],
+      "role_source": {
+        "engine": "gameplan"
+      }
+    },
+    {
+      "slot": 15,
+      "name": "Earthshaker Dreadmaw",
+      "scryfall_id": "cdcbba6f-aa54-44be-a3b0-f712fa8bd5ad",
+      "oracle_id": "454cbc6a-b7f0-445e-842c-5db267917a18",
+      "layout": "normal",
+      "faces": [
+        "Earthshaker Dreadmaw"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 6,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "big_dinos",
+        "card_draw"
+      ],
+      "roles": [
+        "draw",
+        "threat"
+      ],
+      "role_source": {
+        "draw": "gameplan",
+        "threat": "gameplan"
+      }
+    },
+    {
+      "slot": 16,
+      "name": "Ephemerate",
+      "scryfall_id": "2da5f3f8-5eef-498f-ba2c-2f3fbc3745aa",
+      "oracle_id": "0fd57894-b917-41c8-a394-360d1d31b236",
+      "layout": "normal",
+      "faces": [
+        "Ephemerate"
+      ],
+      "type_line": "Instant",
+      "mana_value": 1,
+      "color_identity": [
+        "W"
+      ],
+      "basic": false,
+      "groups": [
+        "wipe_protection"
+      ],
+      "roles": [
+        "protection"
+      ],
+      "role_source": {
+        "protection": "gameplan"
+      }
+    },
+    {
+      "slot": 17,
+      "name": "Etali, Primal Conqueror // Etali, Primal Sickness",
+      "scryfall_id": "95c14c4d-6c16-4826-8d93-d89ad04aee09",
+      "oracle_id": "7514e401-7aa1-405d-9f7a-312b4e630cc2",
+      "layout": "transform",
+      "faces": [
+        "Etali, Primal Conqueror",
+        "Etali, Primal Sickness"
+      ],
+      "type_line": "Legendary Creature — Elder Dinosaur // Legendary Creature — Phyrexian Elder Dinosaur",
+      "mana_value": 7,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [
+        "big_dinos",
+        "free_casts"
+      ],
+      "roles": [
+        "engine",
+        "threat"
+      ],
+      "role_source": {
+        "engine": "gameplan",
+        "threat": "gameplan"
+      }
+    },
+    {
+      "slot": 18,
+      "name": "Etali, Primal Storm",
+      "scryfall_id": "b6af9894-95b5-4c8e-902f-a9ba70f02e4a",
+      "oracle_id": "078def07-ae5d-4591-8db6-d156834aab97",
+      "layout": "normal",
+      "faces": [
+        "Etali, Primal Storm"
+      ],
+      "type_line": "Legendary Creature — Elder Dinosaur",
+      "mana_value": 6,
+      "color_identity": [
+        "R"
+      ],
+      "basic": false,
+      "groups": [
+        "big_dinos",
+        "free_casts"
+      ],
+      "roles": [
+        "engine",
+        "threat"
+      ],
+      "role_source": {
+        "engine": "gameplan",
+        "threat": "gameplan"
+      }
+    },
+    {
+      "slot": 19,
+      "name": "Evolving Wilds",
+      "scryfall_id": "6e01ec28-d815-47a8-ab0f-d383a4736ebe",
+      "oracle_id": "a75445d3-1303-4bb5-89ad-26ea93fecd48",
+      "layout": "normal",
+      "faces": [
+        "Evolving Wilds"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 20,
+      "name": "Exotic Orchard",
+      "scryfall_id": "0a4a51a3-fb8b-4611-8f94-fbcab547423c",
+      "oracle_id": "27b047e3-0d41-45e2-98e9-9391d7923a1e",
+      "layout": "normal",
+      "faces": [
+        "Exotic Orchard"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 21,
+      "name": "Farseek",
+      "scryfall_id": "dde15e36-ad2d-4438-9b51-78a04bc80779",
+      "oracle_id": "495e52e6-4c2b-4574-9474-eadbdcc8b4ac",
+      "layout": "normal",
+      "faces": [
+        "Farseek"
+      ],
+      "type_line": "Sorcery",
+      "mana_value": 2,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 22,
+      "name": "Fellwar Stone",
+      "scryfall_id": "3ef87948-0ad9-4757-a692-2262c8e24367",
+      "oracle_id": "95560508-7ac9-4be9-8a3f-3c7d5b52807b",
+      "layout": "normal",
+      "faces": [
+        "Fellwar Stone"
+      ],
+      "type_line": "Artifact",
+      "mana_value": 2,
+      "color_identity": [],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 23,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 24,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 25,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 26,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 27,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 28,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 29,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 30,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 31,
+      "name": "Garruk's Uprising",
+      "scryfall_id": "b58c4033-f764-42f6-966f-b7202a2babbf",
+      "oracle_id": "3127ae9b-a7a7-43ec-89d7-688f8445b33d",
+      "layout": "normal",
+      "faces": [
+        "Garruk's Uprising"
+      ],
+      "type_line": "Enchantment",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "card_draw"
+      ],
+      "roles": [
+        "draw"
+      ],
+      "role_source": {
+        "draw": "gameplan"
+      }
+    },
+    {
+      "slot": 32,
+      "name": "Generous Gift",
+      "scryfall_id": "fc70e127-ffc8-45ed-9ca3-7f9f926ac4d5",
+      "oracle_id": "fae37e28-e137-4177-b973-fa8b4dd8f409",
+      "layout": "normal",
+      "faces": [
+        "Generous Gift"
+      ],
+      "type_line": "Instant",
+      "mana_value": 3,
+      "color_identity": [
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 33,
+      "name": "Ghalta and Mavren",
+      "scryfall_id": "a9ec900f-1e31-4440-a75a-20b256734d5b",
+      "oracle_id": "756042c5-e444-45d7-8dc6-ae7c83c98438",
+      "layout": "normal",
+      "faces": [
+        "Ghalta and Mavren"
+      ],
+      "type_line": "Legendary Creature — Dinosaur Vampire",
+      "mana_value": 7,
+      "color_identity": [
+        "G",
+        "W"
+      ],
+      "basic": false,
+      "groups": [
+        "big_dinos"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
+    },
+    {
+      "slot": 34,
+      "name": "Ghalta, Stampede Tyrant",
+      "scryfall_id": "72e805e9-69be-45c1-aa04-f460641a0c1e",
+      "oracle_id": "b8f16311-be5a-4648-b024-849a61dff0bc",
+      "layout": "normal",
+      "faces": [
+        "Ghalta, Stampede Tyrant"
+      ],
+      "type_line": "Legendary Creature — Elder Dinosaur",
+      "mana_value": 8,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "big_dinos"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
+    },
+    {
+      "slot": 35,
+      "name": "Gishath, Sun's Avatar",
+      "scryfall_id": "bc4a65de-23b5-48f0-b8b7-94608eaced3e",
+      "oracle_id": "a311daab-40dc-4433-9ed8-feab7c558bbf",
+      "layout": "normal",
+      "faces": [
+        "Gishath, Sun's Avatar"
+      ],
+      "type_line": "Legendary Creature — Dinosaur Avatar",
+      "mana_value": 8,
+      "color_identity": [
+        "G",
+        "R",
+        "W"
+      ],
+      "basic": false,
+      "groups": [
+        "big_dinos"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
+    },
+    {
+      "slot": 36,
+      "name": "Herald's Horn",
+      "scryfall_id": "e8fcf84c-0c2e-42c4-b860-622227e3cde3",
+      "oracle_id": "c02c5547-b9c9-4b2d-9d12-e87bfba8f2d2",
+      "layout": "normal",
+      "faces": [
+        "Herald's Horn"
+      ],
+      "type_line": "Artifact",
+      "mana_value": 3,
+      "color_identity": [],
+      "basic": false,
+      "groups": [
+        "cost_reducers"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 37,
+      "name": "Hulking Raptor",
+      "scryfall_id": "45f763af-5a6a-404c-8e8c-4dbed71277bc",
+      "oracle_id": "9f2e7533-cfc1-4dd8-a9b8-09cdc712ef2f",
+      "layout": "normal",
+      "faces": [
+        "Hulking Raptor"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 4,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 38,
+      "name": "Invasion of Ikoria // Zilortha, Apex of Ikoria",
+      "scryfall_id": "5d59c8f2-f6af-40a6-8dfe-8cc45bf231ce",
+      "oracle_id": "21d90735-5e04-4a8c-a546-ff26d4d5998d",
+      "layout": "transform",
+      "faces": [
+        "Invasion of Ikoria",
+        "Zilortha, Apex of Ikoria"
+      ],
+      "type_line": "Battle — Siege // Legendary Creature — Dinosaur",
+      "mana_value": 2,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 39,
+      "name": "Ixalli's Lorekeeper",
+      "scryfall_id": "4bc94ded-458d-4458-9c0b-136d825b885d",
+      "oracle_id": "a3ce0fa9-8742-4e2c-a8a0-00fc009f998a",
+      "layout": "normal",
+      "faces": [
+        "Ixalli's Lorekeeper"
+      ],
+      "type_line": "Creature — Human Druid",
+      "mana_value": 1,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 40,
+      "name": "Jetmir's Garden",
+      "scryfall_id": "26d40e03-6de4-4373-9fbf-04c1dd79e995",
+      "oracle_id": "f5896356-5744-4f7e-a4e5-1cc36dde5958",
+      "layout": "normal",
+      "faces": [
+        "Jetmir's Garden"
+      ],
+      "type_line": "Land — Mountain Forest Plains",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "R",
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 41,
+      "name": "Jungle Shrine",
+      "scryfall_id": "0b1a84b6-4202-4413-80ed-4142c51e619a",
+      "oracle_id": "2e69537c-c898-4e13-a72d-ce3957a90304",
+      "layout": "normal",
+      "faces": [
+        "Jungle Shrine"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "R",
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 42,
+      "name": "Kessig Wolf Run",
+      "scryfall_id": "32da0d6c-64dd-4aec-b63e-953e96164603",
+      "oracle_id": "c6911265-54ef-4c16-bcf2-1ffb24b7d426",
+      "layout": "normal",
+      "faces": [
+        "Kessig Wolf Run"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 43,
+      "name": "Kinjalli's Sunwing",
+      "scryfall_id": "04421508-b5ac-4466-9f77-dfef478d3cc2",
+      "oracle_id": "b9243163-b726-432e-830f-86132aa7f34a",
+      "layout": "normal",
+      "faces": [
+        "Kinjalli's Sunwing"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 3,
+      "color_identity": [
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 44,
+      "name": "Kodama's Reach",
+      "scryfall_id": "90c423cc-1264-4067-9c50-e7c88c68ef2d",
+      "oracle_id": "1593ea18-2f2f-4ab4-83fb-6ccc0bec8a90",
+      "layout": "normal",
+      "faces": [
+        "Kodama's Reach"
+      ],
+      "type_line": "Sorcery — Arcane",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 45,
+      "name": "Lae'zel's Acrobatics",
+      "scryfall_id": "0d102241-4463-437f-b2bb-f574d9dbbd1e",
+      "oracle_id": "3efe6ac8-f92e-4108-913b-077e41c0a841",
+      "layout": "normal",
+      "faces": [
+        "Lae'zel's Acrobatics"
+      ],
+      "type_line": "Instant",
+      "mana_value": 4,
+      "color_identity": [
+        "W"
+      ],
+      "basic": false,
+      "groups": [
+        "wipe_protection"
+      ],
+      "roles": [
+        "protection"
+      ],
+      "role_source": {
+        "protection": "gameplan"
+      }
+    },
+    {
+      "slot": 46,
+      "name": "Legion's Initiative",
+      "scryfall_id": "e41f950f-b818-4150-af71-b53a502ca0d5",
+      "oracle_id": "7b23bceb-1b82-4c9c-b7c1-8e8ef4643fb0",
+      "layout": "normal",
+      "faces": [
+        "Legion's Initiative"
+      ],
+      "type_line": "Enchantment",
+      "mana_value": 2,
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 47,
+      "name": "Lurking Predators",
+      "scryfall_id": "9952da7c-3cfc-413f-8849-0f10e9c8dceb",
+      "oracle_id": "15fbb7b1-c62d-4f82-9f35-2c10299779f4",
+      "layout": "normal",
+      "faces": [
+        "Lurking Predators"
+      ],
+      "type_line": "Enchantment",
+      "mana_value": 6,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "free_casts"
+      ],
+      "roles": [
+        "engine"
+      ],
+      "role_source": {
+        "engine": "gameplan"
+      }
+    },
+    {
+      "slot": 48,
+      "name": "Marauding Raptor",
+      "scryfall_id": "0b5cf2aa-f6dd-47d2-a57f-0ae2308c0f9a",
+      "oracle_id": "b3fe2f61-c58e-4ebc-a5e3-99d6b6f62caf",
+      "layout": "normal",
+      "faces": [
+        "Marauding Raptor"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 2,
+      "color_identity": [
+        "R"
+      ],
+      "basic": false,
+      "groups": [
+        "cost_reducers"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 49,
+      "name": "Monster Manual // Zoological Study",
+      "scryfall_id": "27223ee4-970a-438a-beff-a1b13b14aff4",
+      "oracle_id": "6d4e7943-1fdf-4085-8af0-658badbd0cb8",
+      "layout": "adventure",
+      "faces": [
+        "Monster Manual",
+        "Zoological Study"
+      ],
+      "type_line": "Artifact — Book // Sorcery — Adventure",
+      "mana_value": 4,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "free_casts"
+      ],
+      "roles": [
+        "engine"
+      ],
+      "role_source": {
+        "engine": "gameplan"
+      }
+    },
+    {
+      "slot": 50,
+      "name": "Mosswort Bridge",
+      "scryfall_id": "fbf2148a-e8d8-453f-9901-2941bf0d15d4",
+      "oracle_id": "7cb9e29f-835f-4155-a2a5-4b778866c773",
+      "layout": "normal",
+      "faces": [
+        "Mosswort Bridge"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 51,
+      "name": "Mountain",
+      "scryfall_id": "85177bd7-6c50-48da-b692-ae5fe7bd357c",
+      "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+      "layout": "normal",
+      "faces": [
+        "Mountain"
+      ],
+      "type_line": "Basic Land — Mountain",
+      "mana_value": 0,
+      "color_identity": [
+        "R"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 52,
+      "name": "Nature's Lore",
+      "scryfall_id": "6a55cafa-cb5c-482c-b3c9-1b1f4f0c698d",
+      "oracle_id": "78826359-fe63-44ad-adc4-a17ffcd710e4",
+      "layout": "normal",
+      "faces": [
+        "Nature's Lore"
+      ],
+      "type_line": "Sorcery",
+      "mana_value": 2,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 53,
+      "name": "Otepec Huntmaster",
+      "scryfall_id": "00a87f71-8dbe-44e1-b69b-a03f6ab62055",
+      "oracle_id": "41623eab-38b5-4058-8de2-e6b8706de7a2",
+      "layout": "normal",
+      "faces": [
+        "Otepec Huntmaster"
+      ],
+      "type_line": "Creature — Human Shaman",
+      "mana_value": 2,
+      "color_identity": [
+        "R"
+      ],
+      "basic": false,
+      "groups": [
+        "cost_reducers",
+        "haste"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 54,
+      "name": "Palani's Hatcher",
+      "scryfall_id": "86ff73c7-428c-469c-b564-6aa9f4eeca14",
+      "oracle_id": "ce6b6869-e4d7-4156-b66d-57fc224e4b20",
+      "layout": "normal",
+      "faces": [
+        "Palani's Hatcher"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 5,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [
+        "haste"
+      ],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 55,
+      "name": "Path of Ancestry",
+      "scryfall_id": "4ac05a29-0722-4d8b-80e9-a46c38491c14",
+      "oracle_id": "b473e293-59e3-4e04-acf2-622604aeb25f",
+      "layout": "normal",
+      "faces": [
+        "Path of Ancestry"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 56,
+      "name": "Path to Exile",
+      "scryfall_id": "cba7cf86-a9e7-4022-bb46-d9b0f136f3ca",
+      "oracle_id": "d683d985-9888-4d21-8b5f-69e69ce4a03b",
+      "layout": "normal",
+      "faces": [
+        "Path to Exile"
+      ],
+      "type_line": "Instant",
+      "mana_value": 1,
+      "color_identity": [
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 57,
+      "name": "Plains",
+      "scryfall_id": "09ac862f-0a51-44dd-b86f-9412b8218b13",
+      "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+      "layout": "normal",
+      "faces": [
+        "Plains"
+      ],
+      "type_line": "Basic Land — Plains",
+      "mana_value": 0,
+      "color_identity": [
+        "W"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 58,
+      "name": "Plains",
+      "scryfall_id": "09ac862f-0a51-44dd-b86f-9412b8218b13",
+      "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+      "layout": "normal",
+      "faces": [
+        "Plains"
+      ],
+      "type_line": "Basic Land — Plains",
+      "mana_value": 0,
+      "color_identity": [
+        "W"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 59,
+      "name": "Plains",
+      "scryfall_id": "09ac862f-0a51-44dd-b86f-9412b8218b13",
+      "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+      "layout": "normal",
+      "faces": [
+        "Plains"
+      ],
+      "type_line": "Basic Land — Plains",
+      "mana_value": 0,
+      "color_identity": [
+        "W"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 60,
+      "name": "Progenitor's Icon",
+      "scryfall_id": "55a7f877-dc7c-4c1b-b233-900958c9e8f5",
+      "oracle_id": "747f6d0f-3c10-4fef-b7ae-f578c8964ab5",
+      "layout": "normal",
+      "faces": [
+        "Progenitor's Icon"
+      ],
+      "type_line": "Artifact",
+      "mana_value": 3,
+      "color_identity": [],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 61,
+      "name": "Quartzwood Crasher",
+      "scryfall_id": "d39e00aa-9af9-4e53-8540-3fb56009c9b4",
+      "oracle_id": "178a79e2-64fd-4777-95fe-98b7834a642a",
+      "layout": "normal",
+      "faces": [
+        "Quartzwood Crasher"
+      ],
+      "type_line": "Creature — Dinosaur Beast",
+      "mana_value": 5,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [
+        "big_dinos"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
+    },
+    {
+      "slot": 62,
+      "name": "Rampaging Brontodon",
+      "scryfall_id": "ea3f71d6-e333-4e50-9545-deb73749413c",
+      "oracle_id": "bfea2229-a1ca-40c1-aaad-5f97add3f079",
+      "layout": "normal",
+      "faces": [
+        "Rampaging Brontodon"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 7,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "big_dinos"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
+    },
+    {
+      "slot": 63,
+      "name": "Rampant Growth",
+      "scryfall_id": "099c081d-06ae-4ca5-ab3b-f70d01509258",
+      "oracle_id": "8539f295-5d58-4436-a73a-b9277c4c7795",
+      "layout": "normal",
+      "faces": [
+        "Rampant Growth"
+      ],
+      "type_line": "Sorcery",
+      "mana_value": 2,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 64,
+      "name": "Ranging Raptors",
+      "scryfall_id": "7d4f04bc-30ee-4948-9905-774f532ac811",
+      "oracle_id": "2a86b70b-34ca-45df-8aa1-c3fb2da72dc3",
+      "layout": "normal",
+      "faces": [
+        "Ranging Raptors"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 65,
+      "name": "Regal Behemoth",
+      "scryfall_id": "e3a8bdfa-a39c-4ca7-b591-1c6aca4cc5ac",
+      "oracle_id": "797c2b1c-c373-4735-b397-f561559c7c61",
+      "layout": "normal",
+      "faces": [
+        "Regal Behemoth"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 6,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "big_dinos",
+        "card_draw"
+      ],
+      "roles": [
+        "draw",
+        "threat"
+      ],
+      "role_source": {
+        "draw": "gameplan",
+        "threat": "gameplan"
+      }
+    },
+    {
+      "slot": 66,
+      "name": "Regisaur Alpha",
+      "scryfall_id": "2a3c6780-8ac2-489c-a347-19dbe977df43",
+      "oracle_id": "0673f4e0-66ff-458c-b4ba-eb067e560cce",
+      "layout": "normal",
+      "faces": [
+        "Regisaur Alpha"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 5,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [
+        "haste"
+      ],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 67,
+      "name": "Return of the Wildspeaker",
+      "scryfall_id": "2fa1dac5-51ba-403e-b48b-d2c0d23a8146",
+      "oracle_id": "2b76f9e9-cd28-4eaf-8674-215c34263f96",
+      "layout": "normal",
+      "faces": [
+        "Return of the Wildspeaker"
+      ],
+      "type_line": "Instant",
+      "mana_value": 5,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "card_draw"
+      ],
+      "roles": [
+        "draw"
+      ],
+      "role_source": {
+        "draw": "gameplan"
+      }
+    },
+    {
+      "slot": 68,
+      "name": "Rhythm of the Wild",
+      "scryfall_id": "c2a6453e-a373-44ec-807a-15c0c8b1af57",
+      "oracle_id": "acfa77fd-3610-4f12-9c3c-bd860ce91700",
+      "layout": "normal",
+      "faces": [
+        "Rhythm of the Wild"
+      ],
+      "type_line": "Enchantment",
+      "mana_value": 3,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 69,
+      "name": "Ripjaw Raptor",
+      "scryfall_id": "ec01de20-8f78-47dd-8735-5e3981013708",
+      "oracle_id": "80bb9ce4-1f3c-42ca-b75f-9a6b2f42073b",
+      "layout": "normal",
+      "faces": [
+        "Ripjaw Raptor"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 4,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "card_draw"
+      ],
+      "roles": [
+        "draw"
+      ],
+      "role_source": {
+        "draw": "gameplan"
+      }
+    },
+    {
+      "slot": 70,
+      "name": "Rishkar's Expertise",
+      "scryfall_id": "efa9d2dc-b3b8-4475-bbfc-2db457ee4ffd",
+      "oracle_id": "97407cd0-2bd2-4074-94d3-4ec3d243fa78",
+      "layout": "normal",
+      "faces": [
+        "Rishkar's Expertise"
+      ],
+      "type_line": "Sorcery",
+      "mana_value": 6,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "card_draw"
+      ],
+      "roles": [
+        "draw"
+      ],
+      "role_source": {
+        "draw": "gameplan"
+      }
+    },
+    {
+      "slot": 71,
+      "name": "Rogue's Passage",
+      "scryfall_id": "c84f49bb-3780-4f92-8db2-b27605ceefed",
+      "oracle_id": "f29dc596-2121-4421-8463-15f6c2e8b9b3",
+      "layout": "normal",
+      "faces": [
+        "Rogue's Passage"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 72,
+      "name": "Rootbound Crag",
+      "scryfall_id": "42d174e5-b8c2-45eb-8e08-1b94fc27cbee",
+      "oracle_id": "9516c4c1-d72d-434f-97e1-6a862434a169",
+      "layout": "normal",
+      "faces": [
+        "Rootbound Crag"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 73,
+      "name": "Runic Armasaur",
+      "scryfall_id": "17913fb0-ef73-4b20-8625-b84d4e62178a",
+      "oracle_id": "48e8ae59-a234-498e-9dae-bac8d1424ea5",
+      "layout": "normal",
+      "faces": [
+        "Runic Armasaur"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "card_draw"
+      ],
+      "roles": [
+        "draw"
+      ],
+      "role_source": {
+        "draw": "gameplan"
+      }
+    },
+    {
+      "slot": 74,
+      "name": "Sacred Foundry",
+      "scryfall_id": "a7758cc6-4e18-48a5-8720-5f42b5cd9d31",
+      "oracle_id": "45181cb8-2090-4471-ba90-e5a8f04d525f",
+      "layout": "normal",
+      "faces": [
+        "Sacred Foundry"
+      ],
+      "type_line": "Land — Mountain Plains",
+      "mana_value": 0,
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 75,
+      "name": "Scion of Calamity",
+      "scryfall_id": "75db3c02-7a03-4de5-a70e-220777227dd3",
+      "oracle_id": "75fddffb-68f4-4b65-bf3b-4e2ada62a522",
+      "layout": "normal",
+      "faces": [
+        "Scion of Calamity"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 5,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "big_dinos"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
+    },
+    {
+      "slot": 76,
+      "name": "Secluded Courtyard",
+      "scryfall_id": "c0d17d04-cf0b-4918-bfec-b34b0d98a602",
+      "oracle_id": "79ba18fd-f184-43c1-86df-56ee18ce806c",
+      "layout": "normal",
+      "faces": [
+        "Secluded Courtyard"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 77,
+      "name": "Sol Ring",
+      "scryfall_id": "fc817e07-c1f3-469f-9cf7-0945dea7400f",
+      "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+      "layout": "normal",
+      "faces": [
+        "Sol Ring"
+      ],
+      "type_line": "Artifact",
+      "mana_value": 1,
+      "color_identity": [],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 78,
+      "name": "Spectator Seating",
+      "scryfall_id": "4c62dcfc-4bc8-4551-b3c7-9eec26be3362",
+      "oracle_id": "cf6d10ed-85c3-48f2-8ba0-2960e03b408b",
+      "layout": "normal",
+      "faces": [
+        "Spectator Seating"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 79,
+      "name": "Spire Garden",
+      "scryfall_id": "48444c3e-2068-4961-a9cd-9398052e5bd6",
+      "oracle_id": "45fe016e-1a09-410c-bbe3-4663ba06c5b7",
+      "layout": "normal",
+      "faces": [
+        "Spire Garden"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 80,
+      "name": "Stomping Ground",
+      "scryfall_id": "1ee8255a-44f6-4faa-9843-15432bf751ea",
+      "oracle_id": "16052b52-ade1-406f-a06b-ce7ea607fb63",
+      "layout": "normal",
+      "faces": [
+        "Stomping Ground"
+      ],
+      "type_line": "Land — Mountain Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 81,
+      "name": "Sunfrill Imitator",
+      "scryfall_id": "f1ac22a3-6edb-4f3e-b473-8166529eb769",
+      "oracle_id": "2f618a4a-8b76-4c87-baa7-fb6a17f6f51c",
+      "layout": "normal",
+      "faces": [
+        "Sunfrill Imitator"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 82,
+      "name": "Swords to Plowshares",
+      "scryfall_id": "4645eebf-c9fc-4ee7-b646-61dc1205b4b0",
+      "oracle_id": "b1544f21-7e98-461b-aed5-e748b0168c52",
+      "layout": "normal",
+      "faces": [
+        "Swords to Plowshares"
+      ],
+      "type_line": "Instant",
+      "mana_value": 1,
+      "color_identity": [
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 83,
+      "name": "Temple Altisaur",
+      "scryfall_id": "83c1ba83-c394-4ff1-b2ba-56907403162a",
+      "oracle_id": "1f499d39-b963-45c0-9604-d3cab98c9e05",
+      "layout": "normal",
+      "faces": [
+        "Temple Altisaur"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 5,
+      "color_identity": [
+        "W"
+      ],
+      "basic": false,
+      "groups": [
+        "wipe_protection"
+      ],
+      "roles": [
+        "protection"
+      ],
+      "role_source": {
+        "protection": "gameplan"
+      }
+    },
+    {
+      "slot": 84,
+      "name": "Temple Garden",
+      "scryfall_id": "b9b0589d-f327-46a7-8bac-06b7654c547a",
+      "oracle_id": "f413a83d-a40d-434c-b20a-4c707c0527fa",
+      "layout": "normal",
+      "faces": [
+        "Temple Garden"
+      ],
+      "type_line": "Land — Forest Plains",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 85,
+      "name": "Thrashing Brontodon",
+      "scryfall_id": "592364bf-68b5-4ea0-97d6-c7cadce940fd",
+      "oracle_id": "60bc63dc-ac9f-4a2f-aef5-c90d0aa31553",
+      "layout": "normal",
+      "faces": [
+        "Thrashing Brontodon"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 86,
+      "name": "Three Visits",
+      "scryfall_id": "99bf792f-963e-4509-8d3c-7db129c6a77f",
+      "oracle_id": "1b882a0e-0ede-4d1a-bd1a-9b7cffbcde8e",
+      "layout": "normal",
+      "faces": [
+        "Three Visits"
+      ],
+      "type_line": "Sorcery",
+      "mana_value": 2,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 87,
+      "name": "Thunderherd Migration",
+      "scryfall_id": "5b71c6bd-db67-46ca-9c96-119e89f8ef69",
+      "oracle_id": "006bbd8b-2007-419d-8b84-9ff73f2f95b7",
+      "layout": "normal",
+      "faces": [
+        "Thunderherd Migration"
+      ],
+      "type_line": "Sorcery",
+      "mana_value": 2,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 88,
+      "name": "Topiary Stomper",
+      "scryfall_id": "420a077c-1660-4921-9c0c-724ca8e33916",
+      "oracle_id": "e3fc10d2-2733-4265-8275-112c285fd11a",
+      "layout": "normal",
+      "faces": [
+        "Topiary Stomper"
+      ],
+      "type_line": "Creature — Plant Dinosaur",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 89,
+      "name": "Touch the Spirit Realm",
+      "scryfall_id": "e16ab44e-4257-4c0c-b705-8ac1e9c1d835",
+      "oracle_id": "52f0dcbd-ccf3-4525-8e55-2d38b4991834",
+      "layout": "normal",
+      "faces": [
+        "Touch the Spirit Realm"
+      ],
+      "type_line": "Enchantment",
+      "mana_value": 3,
+      "color_identity": [
+        "W"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 90,
+      "name": "Tranquil Frillback",
+      "scryfall_id": "5b647377-d47e-4630-8ccc-933ef6127880",
+      "oracle_id": "e87a4461-f3d1-443f-ad4c-dba91a993809",
+      "layout": "normal",
+      "faces": [
+        "Tranquil Frillback"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 91,
+      "name": "Unclaimed Territory",
+      "scryfall_id": "d3782952-3839-4a94-95bc-716611d3ece6",
+      "oracle_id": "584b15f2-6ae9-413a-8b8d-9244dbea4878",
+      "layout": "normal",
+      "faces": [
+        "Unclaimed Territory"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 92,
+      "name": "Up the Beanstalk",
+      "scryfall_id": "2d5e991f-23b2-4db0-a452-7755125b1fd2",
+      "oracle_id": "050f5733-7c0b-4991-9a6c-7ea12ccf0ca9",
+      "layout": "normal",
+      "faces": [
+        "Up the Beanstalk"
+      ],
+      "type_line": "Enchantment",
+      "mana_value": 2,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "card_draw"
+      ],
+      "roles": [
+        "draw"
+      ],
+      "role_source": {
+        "draw": "gameplan"
+      }
+    },
+    {
+      "slot": 93,
+      "name": "Wakening Sun's Avatar",
+      "scryfall_id": "820b6327-2cbf-4054-bc33-4baf9c26dd70",
+      "oracle_id": "3c2aec69-ffd9-4a34-888c-58adbbb99bb5",
+      "layout": "normal",
+      "faces": [
+        "Wakening Sun's Avatar"
+      ],
+      "type_line": "Creature — Dinosaur Avatar",
+      "mana_value": 8,
+      "color_identity": [
+        "W"
+      ],
+      "basic": false,
+      "groups": [
+        "big_dinos"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
+    },
+    {
+      "slot": 94,
+      "name": "Wayward Swordtooth",
+      "scryfall_id": "95a5d742-187a-4eba-82e4-7a4cc5c4e6f3",
+      "oracle_id": "3875aef0-3102-4fbf-be90-e4139f7a2348",
+      "layout": "normal",
+      "faces": [
+        "Wayward Swordtooth"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [
+        "ramp"
+      ],
+      "roles": [
+        "ramp"
+      ],
+      "role_source": {
+        "ramp": "gameplan"
+      }
+    },
+    {
+      "slot": 95,
+      "name": "Windswept Heath",
+      "scryfall_id": "bd1d13f7-fd38-4f0b-a8e0-1eac78668117",
+      "oracle_id": "29737a60-3ebd-40d9-b935-c4f54b90d45d",
+      "layout": "normal",
+      "faces": [
+        "Windswept Heath"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 96,
+      "name": "Wooded Foothills",
+      "scryfall_id": "4e11ea8a-f895-438d-a3b7-f070238e4161",
+      "oracle_id": "6587a463-a108-4854-b6d1-944e89b8c8a4",
+      "layout": "normal",
+      "faces": [
+        "Wooded Foothills"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 97,
+      "name": "Wrathful Raptors",
+      "scryfall_id": "49243e92-93e3-4090-b4f7-86fa4ca2fef5",
+      "oracle_id": "1ba92b64-d821-4c24-aed6-fc90d0c63c10",
+      "layout": "normal",
+      "faces": [
+        "Wrathful Raptors"
+      ],
+      "type_line": "Creature — Dinosaur",
+      "mana_value": 5,
+      "color_identity": [
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 98,
+      "name": "Yavimaya, Cradle of Growth",
+      "scryfall_id": "4e4b6e22-93b2-4896-bba5-0ceaa5d8ea3c",
+      "oracle_id": "8dd5f5af-d2d8-4356-8617-8381081b930c",
+      "layout": "normal",
+      "faces": [
+        "Yavimaya, Cradle of Growth"
+      ],
+      "type_line": "Legendary Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 99,
+      "name": "Zacama, Primal Calamity",
+      "scryfall_id": "05c5a9a8-badd-43ab-8408-a13e75407681",
+      "oracle_id": "23270e4a-a222-4ffb-a946-d0e20d665187",
+      "layout": "normal",
+      "faces": [
+        "Zacama, Primal Calamity"
+      ],
+      "type_line": "Legendary Creature — Elder Dinosaur",
+      "mana_value": 9,
+      "color_identity": [
+        "G",
+        "R",
+        "W"
+      ],
+      "basic": false,
+      "groups": [
+        "big_dinos"
+      ],
+      "roles": [
+        "threat"
+      ],
+      "role_source": {
+        "threat": "gameplan"
+      }
+    }
+  ],
+  "unresolved": []
+}

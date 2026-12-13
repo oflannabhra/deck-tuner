@@ -21,6 +21,8 @@ are ignored so later phases can add fields without breaking older readers.
 | `experiment` | no | string | `""` | Free label, copied to the result line. |
 | `arm` | no | string | `""` | Free label (`A`, `B`, `control`), copied to the result line. |
 | `seed` | yes | integer (int64) | | The game seed. Same seed, same seats, same decks: same game. |
+| `pod` | no | string | `""` | Written by `plan`: the experiment's pod id. `sim` ignores it. |
+| `test_seat` | no | integer | `0` | Written by `plan`: the seat holding the deck under test, `1` to `4`. `sim` ignores it. |
 | `seats` | yes | array of 4 objects | | Seat 1 to 4 in order. Seat order is turn order; the first player comes from the seed. |
 | `seats[].deck` | yes | string | | Path to a `deck.json` (schema 1), relative to the working directory or `sim --deck-dir`. |
 | `seats[].ai_profile` | no | string | `""` | Engine AI profile name; `""` is the engine default. |

@@ -1,0 +1,85 @@
+# Game plan: Pantlaza, Sun-Favored. Schema 1; see
+# docs/gameplan-schema.md for the check kinds and the roles: map.
+schema_version: 1
+deck: pantlaza-sun-favored
+commander: Pantlaza, Sun-Favored   # 2RGW 4/4. When it or another Dinosaur you control enters, discover X (X = that creature's toughness; hits a nonland card of mana value X or less), once each turn.
+
+summary: |
+  A very aggressive deck in which Pantlaza overwhelms the board through
+  discover and other free casts. The dinosaurs are big, many have trample,
+  and combat is the normal way to win. Pantlaza's value lets the deck
+  rebuild quickly after a board wipe.
+
+  Added in review: the deck's "cascade" is discover (Pantlaza), Etali's
+  free casts from the top of each library, Lurking Predators, Descendants'
+  Path and Monster Manual. Discover hits a nonland card of mana value X or
+  less, and Pantlaza sets X to the entering Dinosaur's toughness (not its
+  mana value), so cheap high-toughness dinosaurs discover above their own
+  cost. The deck can protect its board from
+  wipes (Akroma's Will, Lae'zel's Acrobatics, Ephemerate, Temple Altisaur)
+  and has one-sided wipes of its own (Wakening Sun's Avatar).
+
+groups:
+  ramp: [Cultivate, Kodama's Reach, Farseek, Nature's Lore, Three Visits, Rampant Growth, Sol Ring, Arcane Signet,
+         Fellwar Stone, Atzocan Seer, Ixalli's Lorekeeper, Hulking Raptor, Topiary Stomper, Ranging Raptors,
+         Wayward Swordtooth, Thunderherd Migration, Progenitor's Icon]
+  cost_reducers: [Herald's Horn, Otepec Huntmaster, Marauding Raptor]
+  free_casts: ["Etali, Primal Conqueror", "Etali, Primal Storm", Lurking Predators, Descendants' Path, Monster Manual]
+  big_dinos: [Apex Altisaur, Earthshaker Dreadmaw, "Etali, Primal Conqueror", "Etali, Primal Storm", Ghalta and Mavren,
+              "Ghalta, Stampede Tyrant", "Gishath, Sun's Avatar", Rampaging Brontodon, Regal Behemoth, Wakening Sun's Avatar,
+              "Zacama, Primal Calamity", Quartzwood Crasher, Scion of Calamity]
+  haste: [Regisaur Alpha, Palani's Hatcher, Otepec Huntmaster]
+  wipe_protection: [Akroma's Will, Lae'zel's Acrobatics, Ephemerate, Temple Altisaur]
+  card_draw: [Curious Altisaur, Earthshaker Dreadmaw, Ripjaw Raptor, Garruk's Uprising, Return of the Wildspeaker,
+              Rishkar's Expertise, Up the Beanstalk, Runic Armasaur, Regal Behemoth]
+  removal: [Swords to Plowshares, Path to Exile, Generous Gift, Bronzebeak Foragers, Touch the Spirit Realm,
+            Thrashing Brontodon, Tranquil Frillback]
+  own_wipes: [Blasphemous Act, Wakening Sun's Avatar]   # the Avatar is also in big_dinos
+
+roles:
+  ramp: [ramp]
+  cost_reducers: [ramp]
+  free_casts: [engine]
+  big_dinos: [threat]
+  wipe_protection: [protection]
+  card_draw: [draw]
+  removal: [removal]
+  own_wipes: [wipe]
+
+milestones:
+  - id: commander-early
+    what: Pantlaza resolved by own turn 5 (the audit median)
+    check: {cast: commander, by_turn: 5}
+    opportunity: 6 mana including R, G and W, or 5 with a cost reducer, by own turn 5
+  - id: discover-engine
+    what: discover triggers per round while Pantlaza is out
+    check: {rate: discover, per: round, while: commander}
+  - id: free-deploys
+    what: spells cast without paying their mana cost, per game
+    check: {rate: cast_free, per: game}
+  - id: big-board
+    what: two big dinosaurs on the battlefield together
+    check: {on_battlefield: big_dinos, count: 2, by_turn: 8}
+  - id: pressure
+    what: combat damage to opponents per round from own turn 5
+    check: {rate: combat_damage_dealt, per: round, from_turn: 5}
+  - id: recovery
+    what: after losing three or more creatures at once, rounds until board power is back to half its earlier level
+    check: {recovery_rounds: {loss_at_least: 3, back_to: 0.5}}
+
+win_routes:
+  intended: [combat, combat_trample]
+  fallback: [Kessig Wolf Run]
+
+weaknesses:
+  - id: drain
+    signal: share of life lost to non-combat sources; eliminations by drain
+  - id: commander-tax
+    signal: Pantlaza removed before its first discover; recasts and tax paid; turn of the last recast
+
+pilot_limits:
+  never_cast: []
+  note: |
+    The audit's cleanest pilot: every card cast at least once, 50% wins. Its
+    rubric is the control for validating the rubric itself: if milestones
+    don't track place for Pantlaza, they won't for the others.

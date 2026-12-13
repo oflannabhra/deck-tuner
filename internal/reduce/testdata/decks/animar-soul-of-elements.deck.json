@@ -1,0 +1,2086 @@
+{
+  "schema_version": 1,
+  "name": "animar-soul-of-elements",
+  "source": {
+    "path": "decks/animar-soul-of-elements.txt",
+    "sha256": "2b5b586075bd2ef804ef509ae744d581580a78e3ee7c88f445160facad42afd6"
+  },
+  "card_data": {
+    "source": "scryfall",
+    "bulk_type": "oracle_cards",
+    "updated_at": "2026-12-12T22:02:43.775+00:00"
+  },
+  "gameplan": null,
+  "commanders": [
+    {
+      "name": "Animar, Soul of Elements",
+      "scryfall_id": "a3da57d0-1ae3-4f05-a52d-eb76ad56cae7",
+      "oracle_id": "725880b2-1675-414f-b61b-cf6533797dbf",
+      "layout": "normal",
+      "faces": [
+        "Animar, Soul of Elements"
+      ],
+      "type_line": "Legendary Creature — Elemental",
+      "mana_value": 3,
+      "color_identity": [
+        "G",
+        "R",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    }
+  ],
+  "cards": [
+    {
+      "slot": 1,
+      "name": "Aberrant",
+      "scryfall_id": "49dfee68-c242-4579-94b1-c23238f8c87d",
+      "oracle_id": "46b5f12e-9fe5-44f6-b895-ee8c33205521",
+      "layout": "normal",
+      "faces": [
+        "Aberrant"
+      ],
+      "type_line": "Creature — Tyranid Mutant",
+      "mana_value": 2,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 2,
+      "name": "Arcane Signet",
+      "scryfall_id": "795df2ee-fbfc-4961-852c-e3ec50cc52da",
+      "oracle_id": "0bc7f093-bef0-4f1a-852c-4b75ebf54838",
+      "layout": "normal",
+      "faces": [
+        "Arcane Signet"
+      ],
+      "type_line": "Artifact",
+      "mana_value": 2,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 3,
+      "name": "Artisan of Kozilek",
+      "scryfall_id": "9312fada-fc31-46ac-b6a1-cfffd776856f",
+      "oracle_id": "19409704-09c4-4a4b-a5a7-f95120b425db",
+      "layout": "normal",
+      "faces": [
+        "Artisan of Kozilek"
+      ],
+      "type_line": "Creature — Eldrazi",
+      "mana_value": 9,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 4,
+      "name": "Beast Whisperer",
+      "scryfall_id": "daf4bcd2-3ae4-4803-9ea1-3bcc3de5ca59",
+      "oracle_id": "5da7eea8-bb9e-47ce-a554-8a1ee058bd7a",
+      "layout": "normal",
+      "faces": [
+        "Beast Whisperer"
+      ],
+      "type_line": "Creature — Elf Druid",
+      "mana_value": 4,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 5,
+      "name": "Beast Within",
+      "scryfall_id": "1929cf4b-0d18-4f7d-a631-621a378ff015",
+      "oracle_id": "7735eeba-693b-47e2-bd51-414379cf1016",
+      "layout": "normal",
+      "faces": [
+        "Beast Within"
+      ],
+      "type_line": "Instant",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 6,
+      "name": "Blasphemous Act",
+      "scryfall_id": "7d4b1d44-126e-4987-9a9f-f0f9627a09cb",
+      "oracle_id": "7a2484a9-04fd-41a0-8224-610c1c07ed10",
+      "layout": "normal",
+      "faces": [
+        "Blasphemous Act"
+      ],
+      "type_line": "Sorcery",
+      "mana_value": 9,
+      "color_identity": [
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 7,
+      "name": "Broodlord",
+      "scryfall_id": "a5e700b9-ea2f-47a0-8a18-6231c8f2e1e9",
+      "oracle_id": "e3a73311-25f7-4bd7-af1d-ab7b83ad01f2",
+      "layout": "normal",
+      "faces": [
+        "Broodlord"
+      ],
+      "type_line": "Creature — Tyranid",
+      "mana_value": 4,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 8,
+      "name": "Chaos Warp",
+      "scryfall_id": "fb8d8106-b9bd-405c-886e-72fc301c65e1",
+      "oracle_id": "07a0cba9-8768-4fd9-a3d5-b0f83b4bf8e8",
+      "layout": "normal",
+      "faces": [
+        "Chaos Warp"
+      ],
+      "type_line": "Instant",
+      "mana_value": 3,
+      "color_identity": [
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 9,
+      "name": "Cinder Glade",
+      "scryfall_id": "ec93087a-5728-40e8-8625-a1d175d5252c",
+      "oracle_id": "dfac0258-e148-4d7d-8ded-fc2466d9caa6",
+      "layout": "normal",
+      "faces": [
+        "Cinder Glade"
+      ],
+      "type_line": "Land — Mountain Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 10,
+      "name": "Command Tower",
+      "scryfall_id": "a73297d2-580c-4174-a427-265f6916d09f",
+      "oracle_id": "0895c9b7-ae7d-4bb3-af17-3b75deb50a25",
+      "layout": "normal",
+      "faces": [
+        "Command Tower"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 11,
+      "name": "Cultivate",
+      "scryfall_id": "a78f5d3f-74d6-4ec1-89c4-e24639d3f4ba",
+      "oracle_id": "8b755881-a72d-4e21-a369-d2924eb4585a",
+      "layout": "normal",
+      "faces": [
+        "Cultivate"
+      ],
+      "type_line": "Sorcery",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 12,
+      "name": "Dreamroot Cascade",
+      "scryfall_id": "ef662b92-5a7f-48c9-bcc1-14b55e091aef",
+      "oracle_id": "dd8538e6-cd5f-4a88-aff5-eb5e76ce8ddb",
+      "layout": "normal",
+      "faces": [
+        "Dreamroot Cascade"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 13,
+      "name": "Elemental Bond",
+      "scryfall_id": "8efbc925-54ac-4dda-82af-9091b1cf2fda",
+      "oracle_id": "d9a7e5a6-3e41-4fc6-987a-18fe1b9d67dd",
+      "layout": "normal",
+      "faces": [
+        "Elemental Bond"
+      ],
+      "type_line": "Enchantment",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 14,
+      "name": "Elven Chorus",
+      "scryfall_id": "616cfb94-3faf-44fe-bf04-e90643765e48",
+      "oracle_id": "4d5df2d9-06bf-4bec-9be0-dabe75a858fb",
+      "layout": "normal",
+      "faces": [
+        "Elven Chorus"
+      ],
+      "type_line": "Enchantment",
+      "mana_value": 4,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 15,
+      "name": "Elvish Mystic",
+      "scryfall_id": "08b9a296-3b76-4f8f-9d71-7c9af92bb3b4",
+      "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+      "layout": "normal",
+      "faces": [
+        "Elvish Mystic"
+      ],
+      "type_line": "Creature — Elf Druid",
+      "mana_value": 1,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 16,
+      "name": "Evolving Wilds",
+      "scryfall_id": "6e01ec28-d815-47a8-ab0f-d383a4736ebe",
+      "oracle_id": "a75445d3-1303-4bb5-89ad-26ea93fecd48",
+      "layout": "normal",
+      "faces": [
+        "Evolving Wilds"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 17,
+      "name": "Exotic Orchard",
+      "scryfall_id": "0a4a51a3-fb8b-4611-8f94-fbcab547423c",
+      "oracle_id": "27b047e3-0d41-45e2-98e9-9391d7923a1e",
+      "layout": "normal",
+      "faces": [
+        "Exotic Orchard"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 18,
+      "name": "Fierce Empath",
+      "scryfall_id": "28a1dd7f-2e42-4062-a941-b489b98a49fc",
+      "oracle_id": "5104053a-d394-4b00-82a4-60fd9f051a6e",
+      "layout": "normal",
+      "faces": [
+        "Fierce Empath"
+      ],
+      "type_line": "Creature — Elf",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 19,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 20,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 21,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 22,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 23,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 24,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 25,
+      "name": "Forest",
+      "scryfall_id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "layout": "normal",
+      "faces": [
+        "Forest"
+      ],
+      "type_line": "Basic Land — Forest",
+      "mana_value": 0,
+      "color_identity": [
+        "G"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 26,
+      "name": "Forgotten Ancient",
+      "scryfall_id": "f8c9d744-8294-4747-ae7e-99be2b6e7479",
+      "oracle_id": "2ef75cf3-30dc-4852-a6d1-1d6391fad022",
+      "layout": "normal",
+      "faces": [
+        "Forgotten Ancient"
+      ],
+      "type_line": "Creature — Elemental",
+      "mana_value": 4,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 27,
+      "name": "Frontier Bivouac",
+      "scryfall_id": "48810b27-0646-4ff9-9d4d-c6d09b2e0267",
+      "oracle_id": "e4cf6c2f-0f1e-4980-9ef9-e4eabcae42a9",
+      "layout": "normal",
+      "faces": [
+        "Frontier Bivouac"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "R",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 28,
+      "name": "Gaea's Gift",
+      "scryfall_id": "5503186a-46fe-4956-8ae3-5ab3343f8a93",
+      "oracle_id": "2cb95721-56c8-4008-8055-579a5a97fc8b",
+      "layout": "normal",
+      "faces": [
+        "Gaea's Gift"
+      ],
+      "type_line": "Instant",
+      "mana_value": 2,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 29,
+      "name": "Game Trail",
+      "scryfall_id": "2a84a604-7b05-4716-bcd8-40d2acdb76e8",
+      "oracle_id": "00de57d2-7cb6-4337-9bc6-f6711e4dfabf",
+      "layout": "normal",
+      "faces": [
+        "Game Trail"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 30,
+      "name": "Garruk's Uprising",
+      "scryfall_id": "b58c4033-f764-42f6-966f-b7202a2babbf",
+      "oracle_id": "3127ae9b-a7a7-43ec-89d7-688f8445b33d",
+      "layout": "normal",
+      "faces": [
+        "Garruk's Uprising"
+      ],
+      "type_line": "Enchantment",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 31,
+      "name": "Gruul Turf",
+      "scryfall_id": "f19d2b68-1415-4a0c-bb68-cfacb611c4d2",
+      "oracle_id": "657243dd-e479-4f4b-99d2-09b55d833a35",
+      "layout": "normal",
+      "faces": [
+        "Gruul Turf"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 32,
+      "name": "Gwenna, Eyes of Gaea",
+      "scryfall_id": "7ee387b7-18e4-41b7-aefe-f2b5954e3051",
+      "oracle_id": "7d95e72a-461e-4993-a190-847466a4b17c",
+      "layout": "normal",
+      "faces": [
+        "Gwenna, Eyes of Gaea"
+      ],
+      "type_line": "Legendary Creature — Elf Druid Scout",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 33,
+      "name": "Hardened Scales",
+      "scryfall_id": "99cfd1a8-49fd-4cc0-96f2-f9f159ce5d55",
+      "oracle_id": "a1f3da21-af6d-450e-bf0b-985d158418e6",
+      "layout": "normal",
+      "faces": [
+        "Hardened Scales"
+      ],
+      "type_line": "Enchantment",
+      "mana_value": 1,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 34,
+      "name": "Heroic Intervention",
+      "scryfall_id": "2ed6abbe-3ec0-48a9-94ad-e62660a63de0",
+      "oracle_id": "24882fa2-3fe9-4c1b-aa3d-0e6488b9db27",
+      "layout": "normal",
+      "faces": [
+        "Heroic Intervention"
+      ],
+      "type_line": "Instant",
+      "mana_value": 2,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 35,
+      "name": "Hinterland Harbor",
+      "scryfall_id": "be99af65-ca51-48f4-a004-baf21e267cc8",
+      "oracle_id": "fb5a3403-7f0b-406c-8c4f-d693be010ca6",
+      "layout": "normal",
+      "faces": [
+        "Hinterland Harbor"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 36,
+      "name": "Hydra's Growth",
+      "scryfall_id": "5112ee2a-a6f3-4280-a915-000a97a9cdef",
+      "oracle_id": "559903cd-5cba-47a5-8b5b-7067e393e76a",
+      "layout": "normal",
+      "faces": [
+        "Hydra's Growth"
+      ],
+      "type_line": "Enchantment — Aura",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 37,
+      "name": "Hydroid Krasis",
+      "scryfall_id": "52e5d3fe-46bc-4014-9819-5aa7c7e64838",
+      "oracle_id": "6bd872b2-5c40-4e11-9a7f-0136a51b0642",
+      "layout": "normal",
+      "faces": [
+        "Hydroid Krasis"
+      ],
+      "type_line": "Creature — Jellyfish Hydra Beast",
+      "mana_value": 2,
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 38,
+      "name": "Invigorating Surge",
+      "scryfall_id": "472ff365-4c52-42be-9024-c3569014e25d",
+      "oracle_id": "5daac63a-1534-4194-8cb7-506508e364f4",
+      "layout": "normal",
+      "faces": [
+        "Invigorating Surge"
+      ],
+      "type_line": "Instant",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 39,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 40,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 41,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 42,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 43,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 44,
+      "name": "Island",
+      "scryfall_id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "layout": "normal",
+      "faces": [
+        "Island"
+      ],
+      "type_line": "Basic Land — Island",
+      "mana_value": 0,
+      "color_identity": [
+        "U"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 45,
+      "name": "Kami of Whispered Hopes",
+      "scryfall_id": "0be4e5f6-a1fc-4a91-aafe-f963878cd1b3",
+      "oracle_id": "f122624f-f30d-444e-a62a-939829241045",
+      "layout": "normal",
+      "faces": [
+        "Kami of Whispered Hopes"
+      ],
+      "type_line": "Creature — Spirit",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 46,
+      "name": "Karplusan Forest",
+      "scryfall_id": "67198b97-bac2-480f-aea8-12841e8884de",
+      "oracle_id": "bd912666-f37f-4767-af6f-9e6d0fcccacf",
+      "layout": "normal",
+      "faces": [
+        "Karplusan Forest"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 47,
+      "name": "Khalni Ambush // Khalni Territory",
+      "scryfall_id": "99535539-aa73-41ed-86ab-21c97b92620d",
+      "oracle_id": "37a55560-6e32-4f54-b9a8-fd157aea6eb5",
+      "layout": "modal_dfc",
+      "faces": [
+        "Khalni Ambush",
+        "Khalni Territory"
+      ],
+      "type_line": "Instant // Land",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 48,
+      "name": "Last March of the Ents",
+      "scryfall_id": "7f1b99e0-ffb7-4f98-8ee5-4357bb79dd2e",
+      "oracle_id": "3999cd64-ff5c-4e2c-8aa6-d14f9f8a2b4c",
+      "layout": "normal",
+      "faces": [
+        "Last March of the Ents"
+      ],
+      "type_line": "Sorcery",
+      "mana_value": 8,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 49,
+      "name": "Lifecrafter's Bestiary",
+      "scryfall_id": "cfb90c0c-50e7-4602-a64b-eeba9ec32e17",
+      "oracle_id": "5f2a3797-28aa-4c7a-ba2b-fd243a1747fd",
+      "layout": "normal",
+      "faces": [
+        "Lifecrafter's Bestiary"
+      ],
+      "type_line": "Artifact",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 50,
+      "name": "Lightning Greaves",
+      "scryfall_id": "659ef698-96ea-4fa9-b63c-0da93a2d1e78",
+      "oracle_id": "ca204b66-8d0c-431a-8d34-282f7c2d17da",
+      "layout": "normal",
+      "faces": [
+        "Lightning Greaves"
+      ],
+      "type_line": "Artifact — Equipment",
+      "mana_value": 2,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 51,
+      "name": "Llanowar Elves",
+      "scryfall_id": "6a0b230b-d391-4998-a3f7-7b158a0ec2cd",
+      "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3",
+      "layout": "normal",
+      "faces": [
+        "Llanowar Elves"
+      ],
+      "type_line": "Creature — Elf Druid",
+      "mana_value": 1,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 52,
+      "name": "Maelstrom Wanderer",
+      "scryfall_id": "5685b28a-b943-4143-b9ed-4796c1ffbf9c",
+      "oracle_id": "ad9b7fbc-61c8-43ee-a65c-99206fd1e4df",
+      "layout": "normal",
+      "faces": [
+        "Maelstrom Wanderer"
+      ],
+      "type_line": "Legendary Creature — Elemental",
+      "mana_value": 8,
+      "color_identity": [
+        "G",
+        "R",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 53,
+      "name": "Mawloc",
+      "scryfall_id": "bbec97ff-bb84-4496-9e09-d4fc1570c516",
+      "oracle_id": "e5d928dc-b465-4cf7-ab11-d5bd3328f8e7",
+      "layout": "normal",
+      "faces": [
+        "Mawloc"
+      ],
+      "type_line": "Creature — Tyranid",
+      "mana_value": 2,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 54,
+      "name": "Mountain",
+      "scryfall_id": "85177bd7-6c50-48da-b692-ae5fe7bd357c",
+      "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+      "layout": "normal",
+      "faces": [
+        "Mountain"
+      ],
+      "type_line": "Basic Land — Mountain",
+      "mana_value": 0,
+      "color_identity": [
+        "R"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 55,
+      "name": "Mountain",
+      "scryfall_id": "85177bd7-6c50-48da-b692-ae5fe7bd357c",
+      "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+      "layout": "normal",
+      "faces": [
+        "Mountain"
+      ],
+      "type_line": "Basic Land — Mountain",
+      "mana_value": 0,
+      "color_identity": [
+        "R"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 56,
+      "name": "Mountain",
+      "scryfall_id": "85177bd7-6c50-48da-b692-ae5fe7bd357c",
+      "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+      "layout": "normal",
+      "faces": [
+        "Mountain"
+      ],
+      "type_line": "Basic Land — Mountain",
+      "mana_value": 0,
+      "color_identity": [
+        "R"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 57,
+      "name": "Mountain",
+      "scryfall_id": "85177bd7-6c50-48da-b692-ae5fe7bd357c",
+      "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+      "layout": "normal",
+      "faces": [
+        "Mountain"
+      ],
+      "type_line": "Basic Land — Mountain",
+      "mana_value": 0,
+      "color_identity": [
+        "R"
+      ],
+      "basic": true,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 58,
+      "name": "Mulldrifter",
+      "scryfall_id": "3de308cc-14ac-407e-99e7-568572ecd0e7",
+      "oracle_id": "24d0f5e7-0d9e-4b76-900e-a7274e80312d",
+      "layout": "normal",
+      "faces": [
+        "Mulldrifter"
+      ],
+      "type_line": "Creature — Elemental",
+      "mana_value": 5,
+      "color_identity": [
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 59,
+      "name": "Mutational Advantage",
+      "scryfall_id": "4a778448-bcdd-4294-a947-fcadbffaac56",
+      "oracle_id": "2daa5b89-e772-4a2b-ad52-bbbf148c7b2f",
+      "layout": "normal",
+      "faces": [
+        "Mutational Advantage"
+      ],
+      "type_line": "Instant",
+      "mana_value": 3,
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 60,
+      "name": "Overwhelming Stampede",
+      "scryfall_id": "6996b9c4-e78c-4970-91c7-9025a0a4f670",
+      "oracle_id": "e1e96802-fd0c-41f1-aa21-3287d75a0e88",
+      "layout": "normal",
+      "faces": [
+        "Overwhelming Stampede"
+      ],
+      "type_line": "Sorcery",
+      "mana_value": 5,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 61,
+      "name": "Peregrine Drake",
+      "scryfall_id": "611c8fa2-b53f-483b-9efa-759ac59dc30f",
+      "oracle_id": "0bd67481-6bd9-48d6-92bd-8933b5ea1eae",
+      "layout": "normal",
+      "faces": [
+        "Peregrine Drake"
+      ],
+      "type_line": "Creature — Drake",
+      "mana_value": 5,
+      "color_identity": [
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 62,
+      "name": "Pongify",
+      "scryfall_id": "299aa687-97a4-4fdd-8e73-2069e20fae43",
+      "oracle_id": "05849bd6-8f38-4031-be2b-e2aa03beb8cc",
+      "layout": "normal",
+      "faces": [
+        "Pongify"
+      ],
+      "type_line": "Instant",
+      "mana_value": 1,
+      "color_identity": [
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 63,
+      "name": "Power Fist",
+      "scryfall_id": "9e8f7fbc-bf2a-43c1-a88d-807c1e7dab69",
+      "oracle_id": "bdfcf7df-8c06-4abe-af41-eccabb9fc2c8",
+      "layout": "normal",
+      "faces": [
+        "Power Fist"
+      ],
+      "type_line": "Artifact — Equipment",
+      "mana_value": 2,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 64,
+      "name": "Rattleclaw Mystic",
+      "scryfall_id": "4fb6c2e0-eeaa-4d60-aab7-2b8c739a9278",
+      "oracle_id": "84c9d8b8-8dd9-41fc-a2b6-af1ffb9090f9",
+      "layout": "normal",
+      "faces": [
+        "Rattleclaw Mystic"
+      ],
+      "type_line": "Creature — Human Shaman",
+      "mana_value": 2,
+      "color_identity": [
+        "G",
+        "R",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 65,
+      "name": "Reliquary Tower",
+      "scryfall_id": "13caa07e-3b72-4ee2-92c6-f119d02341f9",
+      "oracle_id": "c23e5b80-08d2-4e24-9908-fe2aa4f30f6f",
+      "layout": "normal",
+      "faces": [
+        "Reliquary Tower"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 66,
+      "name": "Repulsive Mutation",
+      "scryfall_id": "71701c28-f113-4d38-8fd3-a19cd9749661",
+      "oracle_id": "611bfaa6-b098-48d9-9e49-1e7dc8687f15",
+      "layout": "normal",
+      "faces": [
+        "Repulsive Mutation"
+      ],
+      "type_line": "Instant",
+      "mana_value": 2,
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 67,
+      "name": "Return of the Wildspeaker",
+      "scryfall_id": "2fa1dac5-51ba-403e-b48b-d2c0d23a8146",
+      "oracle_id": "2b76f9e9-cd28-4eaf-8674-215c34263f96",
+      "layout": "normal",
+      "faces": [
+        "Return of the Wildspeaker"
+      ],
+      "type_line": "Instant",
+      "mana_value": 5,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 68,
+      "name": "Rhythm of the Wild",
+      "scryfall_id": "c2a6453e-a373-44ec-807a-15c0c8b1af57",
+      "oracle_id": "acfa77fd-3610-4f12-9c3c-bd860ce91700",
+      "layout": "normal",
+      "faces": [
+        "Rhythm of the Wild"
+      ],
+      "type_line": "Enchantment",
+      "mana_value": 3,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 69,
+      "name": "Ripples of Potential",
+      "scryfall_id": "8e724c6d-3922-406f-b9e6-e478e1039416",
+      "oracle_id": "45bcebd0-5e93-4433-b92f-b4c161d04bd6",
+      "layout": "normal",
+      "faces": [
+        "Ripples of Potential"
+      ],
+      "type_line": "Instant",
+      "mana_value": 2,
+      "color_identity": [
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 70,
+      "name": "Rishkar, Peema Renegade",
+      "scryfall_id": "e81eddc2-8311-4618-849d-3717cdf83681",
+      "oracle_id": "761021ce-4559-464e-aa03-85c2fe78e267",
+      "layout": "normal",
+      "faces": [
+        "Rishkar, Peema Renegade"
+      ],
+      "type_line": "Legendary Creature — Elf Druid",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 71,
+      "name": "Rockfall Vale",
+      "scryfall_id": "e3c8a8b6-23ba-45ad-80d1-8e2dc79897f7",
+      "oracle_id": "185c70c1-8403-4ae5-b45d-3679d4ee092a",
+      "layout": "normal",
+      "faces": [
+        "Rockfall Vale"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 72,
+      "name": "Rogue's Passage",
+      "scryfall_id": "c84f49bb-3780-4f92-8db2-b27605ceefed",
+      "oracle_id": "f29dc596-2121-4421-8463-15f6c2e8b9b3",
+      "layout": "normal",
+      "faces": [
+        "Rogue's Passage"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 73,
+      "name": "Rootbound Crag",
+      "scryfall_id": "42d174e5-b8c2-45eb-8e08-1b94fc27cbee",
+      "oracle_id": "9516c4c1-d72d-434f-97e1-6a862434a169",
+      "layout": "normal",
+      "faces": [
+        "Rootbound Crag"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 74,
+      "name": "Shivan Reef",
+      "scryfall_id": "9fb3938c-9ecf-46cc-865a-0091455419f9",
+      "oracle_id": "0fe16212-66c3-4e45-a641-7391e9b2e304",
+      "layout": "normal",
+      "faces": [
+        "Shivan Reef"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 75,
+      "name": "Simic Growth Chamber",
+      "scryfall_id": "212d97c5-c144-483b-b42e-00623477e928",
+      "oracle_id": "046f5783-cc7b-416a-8cf6-2bcef9c2cc1a",
+      "layout": "normal",
+      "faces": [
+        "Simic Growth Chamber"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 76,
+      "name": "Sol Ring",
+      "scryfall_id": "fc817e07-c1f3-469f-9cf7-0945dea7400f",
+      "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+      "layout": "normal",
+      "faces": [
+        "Sol Ring"
+      ],
+      "type_line": "Artifact",
+      "mana_value": 1,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 77,
+      "name": "Solemn Simulacrum",
+      "scryfall_id": "daafd816-f7c1-4630-9e5c-a1e5db570a35",
+      "oracle_id": "00c0543c-2a1f-4425-8283-4062d74a1637",
+      "layout": "normal",
+      "faces": [
+        "Solemn Simulacrum"
+      ],
+      "type_line": "Artifact Creature — Golem",
+      "mana_value": 4,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 78,
+      "name": "Solidarity of Heroes",
+      "scryfall_id": "b782186a-79d9-4e95-9d3d-7670fefde43c",
+      "oracle_id": "3319b2df-7354-44b5-afa1-b9bc4a577254",
+      "layout": "normal",
+      "faces": [
+        "Solidarity of Heroes"
+      ],
+      "type_line": "Instant",
+      "mana_value": 2,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 79,
+      "name": "Soul of the Harvest",
+      "scryfall_id": "d7ce9104-0ad3-4d3d-bb2c-c456c25030f6",
+      "oracle_id": "6b9194dd-2296-4879-ac5e-f89b18431df6",
+      "layout": "normal",
+      "faces": [
+        "Soul of the Harvest"
+      ],
+      "type_line": "Creature — Elemental",
+      "mana_value": 6,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 80,
+      "name": "Sporocyst",
+      "scryfall_id": "72101d5f-f3a4-4490-a6f5-c320f3aeb242",
+      "oracle_id": "ed58a617-cf86-4c2e-8044-1af37b1a1465",
+      "layout": "normal",
+      "faces": [
+        "Sporocyst"
+      ],
+      "type_line": "Creature — Tyranid",
+      "mana_value": 1,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 81,
+      "name": "Stonecoil Serpent",
+      "scryfall_id": "4909ee20-f84e-480e-8215-78946cedf877",
+      "oracle_id": "78124cd1-2658-43f3-a339-0755d84154d2",
+      "layout": "normal",
+      "faces": [
+        "Stonecoil Serpent"
+      ],
+      "type_line": "Artifact Creature — Snake",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 82,
+      "name": "Sulfur Falls",
+      "scryfall_id": "9ea843a3-3bed-4d34-ab23-967d8ff5b584",
+      "oracle_id": "6a6c5e17-6465-4a1f-9d63-8a3ce2edc522",
+      "layout": "normal",
+      "faces": [
+        "Sulfur Falls"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 83,
+      "name": "Swiftfoot Boots",
+      "scryfall_id": "3b69b12e-ef29-455c-8939-eacf44c6c3f6",
+      "oracle_id": "c8b143ad-43ec-4e0d-a440-e348daa31391",
+      "layout": "normal",
+      "faces": [
+        "Swiftfoot Boots"
+      ],
+      "type_line": "Artifact — Equipment",
+      "mana_value": 2,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 84,
+      "name": "Temple of Abandon",
+      "scryfall_id": "d2ce0759-6b24-41a6-8a24-16cf44dfc162",
+      "oracle_id": "3baa8e38-ef93-435d-b63e-f781d5bfcc68",
+      "layout": "normal",
+      "faces": [
+        "Temple of Abandon"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 85,
+      "name": "Temple of Epiphany",
+      "scryfall_id": "cc63cd97-de9e-4d31-babb-aaad1277169e",
+      "oracle_id": "79f94050-d850-41ca-b1db-5ae0cf743f0a",
+      "layout": "normal",
+      "faces": [
+        "Temple of Epiphany"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 86,
+      "name": "Temple of Mystery",
+      "scryfall_id": "d6389dee-0095-4e35-98fb-ba36aec8b8c4",
+      "oracle_id": "7e26f0b7-20e6-46d5-8130-d98c14d6aa29",
+      "layout": "normal",
+      "faces": [
+        "Temple of Mystery"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 87,
+      "name": "Terramorphic Expanse",
+      "scryfall_id": "58ebd718-982d-4370-b4af-ef49b978d97d",
+      "oracle_id": "1bd3e453-aa21-4ee6-95c2-d6d920ee8e7a",
+      "layout": "normal",
+      "faces": [
+        "Terramorphic Expanse"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 88,
+      "name": "Tervigon",
+      "scryfall_id": "50909e0e-0bed-423a-beb4-a24b14e95edc",
+      "oracle_id": "a82842b8-cc2e-44fa-b869-7bccc16ca74f",
+      "layout": "normal",
+      "faces": [
+        "Tervigon"
+      ],
+      "type_line": "Creature — Tyranid",
+      "mana_value": 2,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 89,
+      "name": "The Goose Mother",
+      "scryfall_id": "a094fa16-256f-4fb1-9738-3025085d1941",
+      "oracle_id": "de595f1b-3f7d-45e0-a31b-ed23e5d1ee48",
+      "layout": "normal",
+      "faces": [
+        "The Goose Mother"
+      ],
+      "type_line": "Legendary Creature — Bird Hydra",
+      "mana_value": 2,
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 90,
+      "name": "Trygon Prime",
+      "scryfall_id": "f6a419b2-6586-4abf-9751-eabe568066ab",
+      "oracle_id": "6b2d1d7b-a4b4-46c3-a50b-df7e60f39ee2",
+      "layout": "normal",
+      "faces": [
+        "Trygon Prime"
+      ],
+      "type_line": "Creature — Tyranid",
+      "mana_value": 4,
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 91,
+      "name": "Tyranid Prime",
+      "scryfall_id": "6f6546f2-0db3-4969-b7d9-2e2138997155",
+      "oracle_id": "12a43da3-57aa-4394-8cce-e53ec7e3538e",
+      "layout": "normal",
+      "faces": [
+        "Tyranid Prime"
+      ],
+      "type_line": "Creature — Tyranid",
+      "mana_value": 3,
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 92,
+      "name": "Tyrant Guard",
+      "scryfall_id": "4e785abe-ae43-4e6b-9d6d-56e39ea348ef",
+      "oracle_id": "560e6fd6-c061-44ba-b5c5-814d6a14e469",
+      "layout": "normal",
+      "faces": [
+        "Tyrant Guard"
+      ],
+      "type_line": "Creature — Tyranid",
+      "mana_value": 3,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 93,
+      "name": "Vizier of the Menagerie",
+      "scryfall_id": "14ab742a-89dc-4c01-99e3-21fc609128f2",
+      "oracle_id": "4f890d42-e4f1-4eed-aa6c-718865de8927",
+      "layout": "normal",
+      "faces": [
+        "Vizier of the Menagerie"
+      ],
+      "type_line": "Creature — Snake Cleric",
+      "mana_value": 4,
+      "color_identity": [
+        "G"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 94,
+      "name": "Warstorm Surge",
+      "scryfall_id": "dbe1bfe0-0be7-496d-94db-e8028d4d9493",
+      "oracle_id": "42fb1a1c-ab3d-4cdc-a6ff-a591f7481583",
+      "layout": "normal",
+      "faces": [
+        "Warstorm Surge"
+      ],
+      "type_line": "Enchantment",
+      "mana_value": 6,
+      "color_identity": [
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 95,
+      "name": "Wave Goodbye",
+      "scryfall_id": "8fb141d9-addd-47ad-bfc1-b5b376d4c950",
+      "oracle_id": "06ef46c6-00ba-40e6-b866-d0095ab83749",
+      "layout": "normal",
+      "faces": [
+        "Wave Goodbye"
+      ],
+      "type_line": "Sorcery",
+      "mana_value": 4,
+      "color_identity": [
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 96,
+      "name": "Where Ancients Tread",
+      "scryfall_id": "abf25a2a-961c-42ef-8d76-aa089720b12c",
+      "oracle_id": "fca2fcab-4f17-448d-bf6d-f6c913159df8",
+      "layout": "normal",
+      "faces": [
+        "Where Ancients Tread"
+      ],
+      "type_line": "Enchantment",
+      "mana_value": 5,
+      "color_identity": [
+        "R"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 97,
+      "name": "Winged Hive Tyrant",
+      "scryfall_id": "58b0df1c-d7ce-4883-b0d1-23069770514d",
+      "oracle_id": "6f0d8900-8460-4b31-8b67-eb4e470c3317",
+      "layout": "normal",
+      "faces": [
+        "Winged Hive Tyrant"
+      ],
+      "type_line": "Creature — Tyranid",
+      "mana_value": 5,
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    },
+    {
+      "slot": 98,
+      "name": "Yavimaya Coast",
+      "scryfall_id": "f4c1500b-1f4c-4d33-810c-25e3bb0a4666",
+      "oracle_id": "40b36bc6-c185-4bda-99e7-0118953c2c97",
+      "layout": "normal",
+      "faces": [
+        "Yavimaya Coast"
+      ],
+      "type_line": "Land",
+      "mana_value": 0,
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [
+        "land"
+      ],
+      "role_source": {
+        "land": "type_line"
+      }
+    },
+    {
+      "slot": 99,
+      "name": "Zoanthrope",
+      "scryfall_id": "a71d6605-4a8a-473b-9f8d-0ba2f70a34e0",
+      "oracle_id": "e7d79fbe-b02c-41c7-8b0a-6477feb1da7a",
+      "layout": "normal",
+      "faces": [
+        "Zoanthrope"
+      ],
+      "type_line": "Creature — Tyranid",
+      "mana_value": 2,
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "basic": false,
+      "groups": [],
+      "roles": [],
+      "role_source": {}
+    }
+  ],
+  "unresolved": []
+}

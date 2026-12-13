@@ -143,8 +143,11 @@ tasks:
 
   # ---------------------------------------------------------------- ideas
   - id: goldfish-sim
-    title: Custom goldfish simulator (no opponents, thousands of games a second) for mana-base questions only
-    status: idea
+    title: "`deck-tuner goldfish`: solo simulator for mana-base, ramp and draw-vs-ramp questions (Scryfall-inferred mana model plus decks/goldfish/ overrides, paired seeds); exit: hypergeometric known answer, Council near phase 3's Forge numbers on the same deals, 36-vs-38-land paired comparison"
+    status: ready
+    plan: plans/2026-12-13-goldfish-sim.md
+    notes: |
+      2026-12-13 planned with Ben: Go subcommand in the existing binary, no homelab; card model inferred from Scryfall plus a per-deck overrides file; draw only from overrides; seat from seed, keep 7 with 2-5 lands, free first mulligan then London, turns 1-10; exit is maths + Forge check
   - id: real-game-log
     title: Log real table games into the `games` table (free to do, but not a calibration source; dozens of games a year carry ±15-20 point intervals)
     status: idea

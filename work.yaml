@@ -59,6 +59,7 @@ tasks:
     plan: plans/2026-12-12-phase-2.md
     branch: task/deck-preflight
     notes: |
+      2026-12-12 harness preflight built and self-tested on branch task/deck-preflight-harness (worktree deck-tuner.wt/deck-preflight-harness, commit dcceaf8): resolves MDFC/split/room/basics, flags Viscera Seer, catches misspellings and .dck mismatches. agy running steps 1-7 in deck-tuner.wt/deck-preflight; next: review agy's diff, merge the harness branch in, exit run (step 10)
       2026-12-12 plan written. Ben: role tags come from the game plans' groups (schema 1 adds a roles: map to the fixed vocabulary). agy builds the Go side (steps 1-7), Claude the Java preflight (8-9)
       2026-12-12 rubric adopted (docs/2026-12-12-rubric-and-role-balance-evaluation.md): fix a multi-tag role vocabulary (land, ramp, draw, removal, wipe, counter, protection, threat, engine, utility land); fix the game-plan schema from the drafts in decks/gameplans/*.yaml (schema_version 0, check vocabulary in the doc's Tier 2) and validate each plan's card names against deck.json
       2026-12-12 from the pilot audit: AI:RemoveDeck:All predicted only 7 of 15 never-cast cards (Peregrine Drake, The One Ring are unflagged). preflight reports the flag; "drawn but never cast" needs phase 3 draw events and belongs in phase 5's report as untestable cards

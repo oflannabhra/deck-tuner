@@ -29,6 +29,22 @@
   `internal/milestone` evaluates the game plans. Exit run
   `tools/phase4/exit.sh` + `checks.sql`; results
   `docs/2026-12-13-phase-4-core-results.md`.
+- **Phase 4 workers done: runs on forge-1/2/3.** `tools/workers/`:
+  `stage.sh EXPERIMENT.yaml OUT_DIR [--push]` (Mac: plan, copy decks and
+  game plans, split into 25-job chunks, rsync to forge-1), `run.sh RUN_DIR
+  [--slots LIST] [--detach]` (coordinator forge-1: GNU parallel over SSH,
+  default `4/:,4/forge-2,4/forge-3`, resumable; ends with status and
+  reduce), `run-chunk.sh` (worker: one JVM per chunk, resumes, moves a
+  torn chunk to `attempts/`), `status.sh`, `reduce.sh` (builds SQLite on
+  local disk, runs `checks.sql` into `checks.txt`), `deploy.sh [HOST]`
+  (clean tree only; linux binary, harness jar and scripts to
+  `/srv/deck-tuner/bin/<sha>/`, repoints `current`). Run layout: plan
+  "Layout on the share" (`plans/done/2026-12-13-phase-4-workers.md`); the
+  share is `/srv/deck-tuner` on every forge CT (UNAS `decktuner`). Reach
+  forge-1 from the Mac by IP, `forge@10.0.40.68`. Exit run `council-base`
+  (5,000 games): `docs/2026-12-14-phase-4-workers-results.md`; its
+  `results.sqlite` at `~/.local/share/deck-tuner/runs/council-base-2026-12-14/`,
+  events on the share.
 - **Goldfish screen in `plan` package mode.** Before writing a package
   run's jobs, `plan` plays the baseline and package test decks solo on
   20,000 seeded shuffles and writes `goldfish.json` beside the jobs
@@ -192,9 +208,12 @@
   drawn. Its mana estimate (`turns.mana`) does count a rock once it's out,
   but runs a little below the land count (non-land mana −0.19 at own turn
   5).
-- Forge mulligans often: Council in 33 of 69 distinct phase 3 deals
-  (`deck_health` mulligan rate 0.51). The rubric doc's "keeps 7 almost
-  always" does not hold.
+- Forge mulligans often, and the first is free: over 5,000 games Council
+  mulligans in 50% but keeps 7 in 75%, Animar mulligans in 20% and keeps 7
+  in 96%. The decision follows the land count of the first seven (always at
+  0-1 lands, almost never at 4); at 2 lands it depends on the deck
+  (Council 84%, Extus 66%, Pantlaza 57%, Animar 4%). "Keeps 7" (audit,
+  rubric doc) means kept size, not no mulligan.
 - Scryfall oracle text says "This land enters tapped." (or the card's own
   name, as on Minas Tirith), and gives a basic land's mana as reminder text
   in parentheses. Goldfish's inference reads both forms.
@@ -204,7 +223,11 @@
   The board replay agrees with the engine's snaps on lands, library and
   life always; creature counts are off on 1.6% of snaps (phasing and
   control changes the events do not carry), hands on 0.1% (countered
-  spells returned to hand), corrected from the snap.
+  spells returned to hand), corrected from the snap. At 5,000 games on
+  forge-1: 432 s, 371 MB. A countered spell returned to hand and recast
+  before the next snap is marked in hand by the cast (`ce3c2dd`).
+- Events past the 100 KB budget: 229 of council-base's 5,000 games (4.6%),
+  largest 192 KB; median 58 KB, 8.5 KB gzipped.
 - Event data quirks `reduce` relies on: Treasure tokens are named
   `Treasure Token` (match the subtype); a spell's cost sacrifices are a
   run of `sacrifice cost:true` records right before its `cast`, mixed with
@@ -212,19 +235,26 @@
   value 8. Discover is approximated (Pantlaza trigger then a free cast);
   game-plan `sources: {keyword: ...}` is unsupported (no keywords in
   deck.json; only Giada's `air-pressure` uses it).
-- Phase 3's Pantlaza casts its commander at a median own turn of 7, two
-  later than phase 1's audit (5); same counting, distinct games; likely
-  the 300 s AI deadline and pinned deals. Extus's Awaken rarely
-  sacrifices two creatures (2 of 110 games): Forge pays with mana.
+- Pantlaza's commander median is own turn 6 over 5,000 games (quartiles 5
+  and 8); the audit's 5 and phase 3's 7 were small samples inside that
+  spread. Extus's Awaken rarely sacrifices two creatures (3% of games):
+  Forge pays with mana.
+- The pod over 5,000 games (council-base): wins Pantlaza 43%, Extus 21%,
+  Council 20% (17.7-22.7% by seat), Animar 16%. Council draws 24.6 cards
+  a game from effects and decks itself in 5.9% of games (Pantlaza 2%).
+  Median 12 rounds, max 21. Details and the dead cards per deck:
+  `docs/2026-12-14-phase-4-workers-results.md`.
 - Phase 1 numbers (M1 Mac, this pod): about 100 games an hour at 2 to 4
   workers; game time median 42 to 74 s, p90 140 to 273 s; 126 KB of
   text log per game. Phase 3 harness: 116 games an hour at 4 JVMs, median
   56 s, p90 137 s, max 492 s; events median 58 KB (max 100.7 KB), ~8 KB
   gzipped. Minis (i5-10500T, probe with fresh JVM per game, AI deadline
   300 s): 4 workers per mini is the knee (games/h 49 at 2, 75 at 4, 80 at
-  5, 82 at 6; game median 67/96/113/138 s); three minis at 4 workers about
-  225 games an hour (est. ~265 with the harness's Mac speed-up), so a
-  5,000-game baseline is 19-22 h, not one night. Same-seed games are
+  5, 82 at 6; game median 67/96/113/138 s). Measured with the harness
+  (council-base, 2026-12-14): 346 games an hour on the three minis at 4
+  workers each (116-121 per mini; game median 72 s, p90 226 s), so a
+  5,000-game baseline takes about 14.5 h, evening to next afternoon;
+  1.2% censored at a 900 s clock. Same-seed games are
   identical across the Mac and all three minis (only seed 13's protection
   label differs, as within one machine); pairs may span nodes. Stock 5 s
   deadline on a mini at 4 workers: 66% of pairs match. Pkg max 85 C, no
@@ -251,11 +281,12 @@
   `GuiBase.setInterface(new GuiDesktop())` before `FModel.initialize`.
 - Forge logs Animar's protection keywords in an order the seed does not
   fix (`Replacement Effect: Protection from white/black`).
-- Forge's AI keeps 7 almost always (Animar 77 of 80 games). The
-  `AI:RemoveDeck:All` flag is weak evidence both ways: most flagged cards
-  are never cast, but Beast Within, Marauding Raptor, Tranquil Frillback
-  and Phyrexian Tower's ability were used, and unflagged cards (Peregrine
-  Drake, The One Ring) are never cast.
+- Forge's AI almost never casts an `AI:RemoveDeck:All` card from hand.
+  Over 5,000 games most of their casts come from other zones or free
+  casts: Marauding Raptor was cast 450 times, 1 from hand (Pantlaza's
+  discover), and Tranquil Frillback 484 times, 12 from hand. Unflagged
+  cards (Peregrine Drake, The One Ring) are never cast either, so the
+  flag is weak evidence of a dead card.
 - Driving Forge from any working directory: override
   `GuiDesktop.getAssetsDir()` to the install path before `FModel.initialize`
   (`harness/.../ForgeBoot.java`). Forge reports its version as

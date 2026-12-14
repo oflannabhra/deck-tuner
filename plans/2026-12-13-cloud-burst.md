@@ -1,7 +1,8 @@
 # Cloud burst: a whole run on GCP T2D Spot
 
 Task `cloud-burst` (work.yaml). The homelab plays a 5,000-game run in
-about 20 h (`plans/2026-12-13-phase-4-workers.md`). This task adds an
+about 14.5 h (measured: `docs/2026-12-14-phase-4-workers-results.md`;
+layout in `plans/done/2026-12-13-phase-4-workers.md`). This task adds an
 opt-in target that plays a whole staged run on GCP Spot VMs in about 2 h,
 then brings it home, where `status.sh`, `reduce.sh` and the checks work
 unchanged. The homelab stays the default.

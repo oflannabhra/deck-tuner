@@ -128,12 +128,12 @@ tasks:
     done: 2026-12-13
   - id: plan-reduce
     title: "Phase 4 workers: stage/run-chunk/run/status/reduce scripts (GNU parallel over SSH from forge-1, 25-job chunks, events on the UNAS share), harness replay of phase 3 seeds on each mini; exit: a 5,000-game baseline for one deck completes unattended within 24 h on forge-1/2/3 and its deck-health numbers look like the deck"
-    status: doing
+    status: done
     group: phase-4
     blocked_by: [plan-reduce-core]
-    plan: plans/2026-12-13-phase-4-workers.md
-    branch: task/plan-reduce
+    plan: plans/done/2026-12-13-phase-4-workers.md
     notes: |
+      2026-12-14 done, merged 28f0c08: step 9 written (docs/2026-12-14-phase-4-workers-results.md: the run, throughput per host 116-121 games/h against the bench's 75, censoring, events, replay, deck health); STATE.md has the workers, measured 346 games/h, the 5,000-game deck numbers. Found: 229 games (4.6%) past the 100 KB event budget (max 192 KB), the budget is Ben's to revisit
       2026-12-14 step 8 drafted (agy not used: analysis, not a build): "Deck health" section of docs/2026-12-14-phase-4-workers-results.md in the worktree, uncommitted; council-base results.sqlite/status/checks/jobs copied to ~/.local/share/deck-tuner/runs/council-base-2026-12-14/ (step 9's copy done). All four decks look like themselves. Findings: free first mulligan, so "keeps 7" != no mulligan (Council kept 7 in 75%); mulligans follow first-7 land count; Council seat spread 17.7-22.7% (the audit's seat-1 10% was sample size); Council decks itself in 5.9% of games, Pantlaza in 2%; Pantlaza cmdr median settles at 6 (Q 5/8); dead cards = the audit's list (flagged cards are never cast from hand); Animar `chain` 0.23 vs phase 3 0.35. next: Ben reads step 8, commit the doc on the branch, then step 9 (throughput/wall/censoring/replay sections of the same doc; STATE.md workers + measured 346 games/h)
       2026-12-14 step 7 done: council-base 5000/5000 unattended (no run.sh rerun, joblog 0 nonzero exits, no attempts/), last game ~12:37Z, 14.4 h; 346 games/h overall (forge-1/2/3 1675/1625/1700; bench estimate was 225-265); censored 59 (1.18%: clock 57, ai_deadline 2). First reduce (26b1d91) failed one check, cards cast from hand never in hand = 18 (11 commanders, 7 spells): each countered back to hand (Remand; no zone record) and recast before the next snap. Fixed in reduce (a cast from hand marks the card in hand; fixture case from A-003076), ce3c2dd on the branch, deployed; full re-reduce on forge-1 (old db kept as results.26b1d91.sqlite / checks.26b1d91.txt): all checks pass, 432 s. Deck health unchanged: Council win 0.198 mull 0.498 cmdr turn 6; Pantlaza win 0.433. next: step 8 (read deck health vs phase 3 and the pilot audit)
       2026-12-13 step 7 started (Ben said go): experiments/council-base.yaml committed on the branch (6a14f32; bin on the share stays 26b1d91, the diff is only the yaml); staged 5000 jobs / 200 chunks (1250 per seat, chunks concat byte-equal to jobs) and pushed; run.sh --detach on forge-1 at 2026-12-13 22:11Z (17:11 EST), pid 73323, 4 JVMs on each of forge-1/2/3. 24 h deadline: 2026-12-14 22:11Z. next: status only, Monday morning and afternoon (`ssh forge@10.0.40.68 /srv/deck-tuner/bin/current/tools/status.sh /srv/deck-tuner/runs/council-base`); no reruns of run.sh (hand-holding; record it if one happens); then verify checks.txt passes and censored < 2%, then step 8
@@ -148,6 +148,7 @@ tasks:
       2026-12-12 rubric adopted (docs/2026-12-12-rubric-and-role-balance-evaluation.md): `turns` gains the new snapshot columns; add a `milestones` table (game, deck, milestone id, turn reached or null) evaluated from decks/gameplans/
       2026-12-12 homelab-bench moved to the homelab repo; blocked_by became `waiting:`, drop it when that task closes
       2026-12-12 where the workers run: docs/2026-12-12-hosting-evaluation.md recommends pinned worker LXCs on the homelab (an `area: cluster` task in homelab), with GCP T2D Spot as burst only if phase 1 measures >60 s/game or load-induced mismatches. Decide from phase 1's numbers.
+    done: 2026-12-14
   - id: stats-digest
     title: "Phase 5: `stats` (McNemar package verdict, Wilcoxon on place, (pod, seat)-stratified permutation signal check, 17Lands-style card table led by in-hand-by-turn-6 lift, duplicate/basic aggregation, Empirical Bayes shrinkage, role pooling, forced placement with delivery rate, validity checks -> report.json) and `digest`; exit: the known-answer tests in the design pass"
     status: ready

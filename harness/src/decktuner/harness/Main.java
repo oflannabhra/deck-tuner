@@ -26,7 +26,7 @@ public final class Main {
 
     private static final String USAGE = String.join("\n",
             "usage: harness preflight [--forge-dir DIR] [--out-dir DIR] [--dck-dir DIR] DECK.deck.json...",
-            "       harness sim --jobs JOBS.jsonl --events FILE[.gz] --results FILE [--deck-dir DIR] [--max-games N] [--forge-dir DIR]",
+            "       harness sim --jobs JOBS.jsonl --events FILE[.gz] --results FILE [--deck-dir DIR] [--max-games N] [--host NAME] [--forge-dir DIR]",
             "",
             "preflight  check that Forge can play each deck: every card resolves, which cards",
             "           flagged as unplayable by the AI, the Commander deck check. Writes <name>.preflight.json",
@@ -36,7 +36,8 @@ public final class Main {
             "sim        play the jobs (docs/jobs-jsonl.md) not yet in --results, at most --max-games",
             "           (default 100) in this JVM. Appends event records (docs/events-jsonl.md) to --events",
             "           and one result line per game to --results. Exit 0 when no job remains, 3 when",
-            "           some do (rerun to continue; this recycles the JVM).",
+            "           some do (rerun to continue; this recycles the JVM). --host is copied to each",
+            "           result line (which machine played it).",
             "",
             "--forge-dir defaults to $FORGE_DIR, then " + DEFAULT_FORGE_DIR + ".");
 
@@ -133,6 +134,7 @@ public final class Main {
         Path results = null;
         Path deckDir = null;
         int maxGames = 100;
+        String host = null;
         for (int i = 0; i < args.size(); i++) {
             final String a = args.get(i);
             switch (a) {
@@ -141,6 +143,7 @@ public final class Main {
                 case "--events" -> events = Path.of(value(args, ++i, a));
                 case "--results" -> results = Path.of(value(args, ++i, a));
                 case "--deck-dir" -> deckDir = Path.of(value(args, ++i, a));
+                case "--host" -> host = value(args, ++i, a);
                 case "--max-games" -> {
                     try {
                         maxGames = Integer.parseInt(value(args, ++i, a));
@@ -158,7 +161,7 @@ public final class Main {
             throw new UsageException("sim needs --jobs, --events and --results");
         }
         final File forge = new File(forgeDir);
-        return Sim.run(jobs, events, results, deckDir, maxGames, () -> {
+        return Sim.run(jobs, events, results, deckDir, maxGames, host, () -> {
             ForgeBoot.boot(forge);
             return new CardResolver();
         }, engine(forge), err);

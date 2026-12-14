@@ -88,6 +88,22 @@ func TestReduceHandFixturesAndIncrementalRebuild(t *testing.T) {
 		t.Errorf("hand-countered 1.22 = %+v, want casts=1 first_left=exiled targeted=1", c122)
 	}
 
+	// 1.1 (Arcane Denial): exiled from seat 1's library and cast by seat 3,
+	// countered back to its owner's hand (no zone record: events carry no
+	// stack moves), then cast from hand before any snap. The cast from hand
+	// is the only evidence it was in hand.
+	var c11Casts, c11FromHand, c11EverInHand, c11ByT6 int
+	if err := raw.QueryRow(`
+		SELECT casts, casts_from_hand, ever_in_hand, in_hand_by_turn_6
+		FROM game_cards WHERE job_id = 'hand-countered' AND ref = '1.1'`,
+	).Scan(&c11Casts, &c11FromHand, &c11EverInHand, &c11ByT6); err != nil {
+		t.Fatalf("query 1.1: %v", err)
+	}
+	if c11Casts != 2 || c11FromHand != 1 || c11EverInHand != 1 || c11ByT6 != 1 {
+		t.Errorf("hand-countered 1.1 casts=%d from_hand=%d ever_in_hand=%d by_t6=%d, want 2 1 1 1",
+			c11Casts, c11FromHand, c11EverInHand, c11ByT6)
+	}
+
 	// 1.84 (Sol Ring): own_turns_on_battlefield 2 (seat 1's turns at t=5 and t=9).
 	c184 := queryCard("hand-countered", "1.84")
 	if c184.ownTurnsBF != 2 {

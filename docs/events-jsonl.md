@@ -236,6 +236,7 @@ still alive at a draw, cap or stop share the top places in seat order.
 | `censored` | `true` when the wall clock stopped the game (`censor_reason: clock`), any AI decision came within 10% of its deadline (`ai_deadline`; the engine can swallow an expiry silently, so near-misses count), or the game errored (`error`). |
 | `jvm_game_index` | 1 for the first game the process played, 2 for the next, ... (for cross-position checks). |
 | `events_sha256` | SHA-256 over the game's event lines after `game_start` (which names the job), exactly as written, each with its trailing `\n`, uncompressed. Two jobs with the same seed, seats and decks have the same hash; the A-versus-A and cross-position checks compare these. |
+| `end_ms`, `host` | Bookkeeping for the workers' status report: when the line was written (Unix ms) and `sim --host` (omitted without it). Neither is hashed or compared; readers may ignore them. |
 | `events_bytes`, `events_count` | Uncompressed size and line count of the game's records. Budget: 100 KB per game uncompressed, 15 KB gzipped (Ben, 2026-12-13; phase 3 measured 58-75 KB, about 9 KB gzipped). |
 
 ## Comparing two games

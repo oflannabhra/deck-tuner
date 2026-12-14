@@ -372,6 +372,11 @@ func Game(in GameInput) (*GameRows, error) {
 						ct.manaSpent += r.Paid
 						if r.From == board.Hand {
 							ct.castsFromHand++
+							// A cast from hand proves the card was there, even when
+							// no record moved it in: a countered spell returned to
+							// hand (Remand) writes no zone record, and a recast
+							// before the next snap escapes the snap resync.
+							markInHand(ct, own)
 						}
 					}
 					if board.RefCommander(r.C) > 0 {

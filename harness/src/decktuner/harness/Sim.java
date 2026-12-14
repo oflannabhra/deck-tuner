@@ -31,7 +31,7 @@ final class Sim {
 
     private Sim() {}
 
-    static int run(Path jobsFile, Path eventsFile, Path resultsFile, Path deckDir, int maxGames,
+    static int run(Path jobsFile, Path eventsFile, Path resultsFile, Path deckDir, int maxGames, String host,
             CardResolverFactory boot, Map<String, Object> engine, PrintStream err) throws IOException {
         final List<Job> jobs = Job.readAll(jobsFile, deckDir);
         final Set<String> ids = new HashSet<>();
@@ -55,10 +55,15 @@ final class Sim {
         int played = 0;
         for (Job job : pending) {
             final GameRunner.Played p = runner.play(job, played + 1);
-            appendEvents(eventsFile, p.events());
-            appendLine(resultsFile, GSON.toJson(p.result()));
-            played++;
             final Map<String, Object> r = p.result();
+            // Run bookkeeping for the workers' status report; never hashed or compared.
+            r.put("end_ms", System.currentTimeMillis());
+            if (host != null) {
+                r.put("host", host);
+            }
+            appendEvents(eventsFile, p.events());
+            appendLine(resultsFile, GSON.toJson(r));
+            played++;
             err.printf("sim: %s seed %d %s winner=%s turns=%s censored=%s %d ms %s bytes%n", job.jobId(), job.seed(),
                     r.get("end_reason"), r.get("winner"), r.get("turns"), r.get("censored"), (Long) r.get("wall_ms"),
                     r.get("events_bytes"));

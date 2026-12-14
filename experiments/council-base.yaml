@@ -1,0 +1,19 @@
+schema_version: 1
+# Phase 4 exit run (plans/2026-12-13-phase-4-workers.md step 7): the pod,
+# 5,000 games, each (pod, test seat) stratum 1,250 times. The turn limit is
+# the cap; the clock is a backstop (bench: 4-worker p90 336 s).
+experiment: council-base
+mode: baseline
+test_deck: decks/json/the-council-of-four.deck.json
+pods:
+  - id: p1
+    opponents:
+      - decks/json/animar-soul-of-elements.deck.json
+      - decks/json/pantlaza-sun-favored.deck.json
+      - decks/json/extus-oriq-overlord.deck.json
+seeds:
+  start: 1
+  count: 5000
+turn_limit_rounds: 30
+clock_sec: 900
+ai_timeout_sec: 300

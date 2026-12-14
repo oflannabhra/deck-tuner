@@ -15,13 +15,17 @@
 {"k":"draw","t":3,"ph":"draw","seat":3,"c":"3.2"}
 {"k":"snap","t":3,"ph":"main1","seat":3,"lands":0,"mana":0,"hand":["3.2","3.23","3.51","3.57","3.82"],"lib":94,"creatures":0,"power":0,"cmdr_castable":false,"life":[40,40,40,40]}
 {"k":"land","t":3,"ph":"main1","seat":3,"c":"3.23"}
+{"k":"zone","t":3,"ph":"main1","c":"1.1","from":"library","to":"exile","by":"3.c1"}
+{"k":"cast","t":3,"ph":"main1","seat":3,"c":"1.1","from":"exile","mv":2,"paid":0,"free":true}
+{"k":"countered","t":3,"ph":"main1","c":"1.1"}
+{"k":"cast","t":3,"ph":"main1","seat":1,"c":"1.1","from":"hand","mv":2,"paid":2}
 {"k":"turn","t":4,"ph":"untap","seat":4,"own":1}
 {"k":"draw","t":4,"ph":"draw","seat":4,"c":"4.2"}
 {"k":"snap","t":4,"ph":"main1","seat":4,"lands":0,"mana":0,"hand":["4.2","4.13","4.20","4.56","4.76"],"lib":94,"creatures":0,"power":0,"cmdr_castable":false,"life":[40,40,40,40]}
 {"k":"land","t":4,"ph":"main1","seat":4,"c":"4.76"}
 {"k":"turn","t":5,"ph":"untap","seat":1,"own":2}
 {"k":"draw","t":5,"ph":"draw","seat":1,"c":"1.3"}
-{"k":"snap","t":5,"ph":"main1","seat":1,"lands":1,"mana":1,"hand":["1.2","1.3","1.22","1.65","1.85"],"lib":92,"creatures":0,"power":0,"cmdr_castable":false,"life":[40,40,40,40]}
+{"k":"snap","t":5,"ph":"main1","seat":1,"lands":1,"mana":1,"hand":["1.2","1.3","1.22","1.65","1.85"],"lib":91,"creatures":0,"power":0,"cmdr_castable":false,"life":[40,40,40,40]}
 {"k":"land","t":5,"ph":"main1","seat":1,"c":"1.65"}
 {"k":"cast","t":5,"ph":"main1","seat":1,"c":"1.22","from":"hand","mv":2,"paid":2}
 {"k":"turn","t":6,"ph":"untap","seat":2,"own":2}
@@ -39,5 +43,5 @@
 {"k":"snap","t":8,"ph":"main1","seat":4,"lands":1,"mana":1,"hand":["4.2","4.3","4.13","4.20","4.56"],"lib":93,"creatures":0,"power":0,"cmdr_castable":false,"life":[42,40,40,40]}
 {"k":"turn","t":9,"ph":"untap","seat":1,"own":3}
 {"k":"draw","t":9,"ph":"draw","seat":1,"c":"1.4"}
-{"k":"snap","t":9,"ph":"main1","seat":1,"lands":2,"mana":2,"hand":["1.2","1.3","1.4","1.85"],"lib":91,"creatures":0,"power":0,"cmdr_castable":false,"life":[42,40,40,40]}
+{"k":"snap","t":9,"ph":"main1","seat":1,"lands":2,"mana":2,"hand":["1.2","1.3","1.4","1.85"],"lib":90,"creatures":0,"power":0,"cmdr_castable":false,"life":[42,40,40,40]}
 {"k":"game_end","t":9,"end_reason":"turn_cap","winner":null,"places":[1,2,3,4],"rounds":3}

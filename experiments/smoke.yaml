@@ -1,0 +1,18 @@
+schema_version: 1
+# 16-game smoke run for the workers (plans/2026-12-13-phase-4-workers.md
+# steps 1-5): the pod, each (pod, test seat) stratum 4 times.
+experiment: smoke
+mode: baseline
+test_deck: decks/json/the-council-of-four.deck.json
+pods:
+  - id: p1
+    opponents:
+      - decks/json/animar-soul-of-elements.deck.json
+      - decks/json/pantlaza-sun-favored.deck.json
+      - decks/json/extus-oriq-overlord.deck.json
+seeds:
+  start: 1
+  count: 16
+turn_limit_rounds: 30
+clock_sec: 900
+ai_timeout_sec: 300

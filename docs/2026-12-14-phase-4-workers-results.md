@@ -1,6 +1,6 @@
 # Phase 4 workers results: the 5,000-game baseline (2026-12-14)
 
-Task `plan-reduce`, plan `plans/2026-12-13-phase-4-workers.md`. Run
+Task `plan-reduce`, plan `plans/done/2026-12-13-phase-4-workers.md`. Run
 `council-base` (`experiments/council-base.yaml`): the pod, 5,000 seeds,
 1,250 per Council seat, played on forge-1/2/3. Its `results.sqlite`,
 `checks.txt` and `status.txt` are at

@@ -1,5 +1,5 @@
 schema_version: 1
-# Phase 4 exit run (plans/2026-12-13-phase-4-workers.md step 7): the pod,
+# Phase 4 exit run (plans/done/2026-12-13-phase-4-workers.md step 7): the pod,
 # 5,000 games, each (pod, test seat) stratum 1,250 times. The turn limit is
 # the cap; the clock is a backstop (bench: 4-worker p90 336 s).
 experiment: council-base

@@ -1,5 +1,5 @@
 schema_version: 1
-# 16-game smoke run for the workers (plans/2026-12-13-phase-4-workers.md
+# 16-game smoke run for the workers (plans/done/2026-12-13-phase-4-workers.md
 # steps 1-5): the pod, each (pod, test seat) stratum 4 times.
 experiment: smoke
 mode: baseline
